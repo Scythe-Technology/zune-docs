@@ -604,14 +604,23 @@ local function generatePage(library: any, summary: any)
     return table.concat(page, "\n");
 end
 
+if (
+    fs.stat(`./src/content/docs/v{prep.version}`).kind == "none"
+    or fs.stat(`./src/content/docs/v{prep.version}/api`).kind == "none"
+    or fs.stat(`./src/content/docs/v{prep.version}/objects`).kind == "none"
+) then
+    fs.makeDir(`./src/content/docs/v{prep.version}/api`, true);
+    fs.makeDir(`./src/content/docs/v{prep.version}/objects`, true);
+end
+
 for library, type in libraries do
     print(`Generating page for {library}...`);
-    fs.writeFile(`./src/content/docs/v0.5.0/api/{library}.mdx`, generatePage(type, assert(summaries[library])));
+    fs.writeFile(`./src/content/docs/v{prep.version}/api/{library}.mdx`, generatePage(type, assert(summaries[library])));
 end
 
 for class, type in classes do
     print(`Generating page for object {class}...`);
-    fs.writeFile(`./src/content/docs/v0.5.0/objects/{class}.mdx`, generatePage({name = class, type = type.type, kind = "class"}, assert(documentations[class].docs)));
+    fs.writeFile(`./src/content/docs/v{prep.version}/objects/{class}.mdx`, generatePage({name = class, type = type.type, kind = "class"}, assert(documentations[class].docs)));
 end
 
 print("Pages Generated!");

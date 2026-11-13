@@ -13,7 +13,7 @@ export default {
         type: 'menu',
         items: {
             'v0.5.0': {
-                title: 'v0.5.0',
+                title: 'v0.5.x',
                 href: '/docs/v0.5.0'
             },
             'v0.4.2': {

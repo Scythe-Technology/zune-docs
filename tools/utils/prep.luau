@@ -4,7 +4,15 @@ local fs = zune.fs;
 local luau = zune.luau;
 local process = zune.process;
 
-local docs_path = process.args[2] or error("No documentation path provided");
+local version = process.args[2] or error("No version provided");
+
+local remapped = {
+    ["0.5.x"] = "0.5.0"
+}
+
+local version_name = remapped[version] or version;
+
+local docs_path = fs.path.join("types", version)
 
 assert(fs.stat(docs_path).kind == "directory", "The provided path is not a directory");
 
@@ -130,6 +138,7 @@ for type_name, type_value in types do
 end
 
 return {
+    version = version_name,
     types = types,
     libraries = libraries,
     declarations = declarations,

@@ -318,7 +318,7 @@ local function generateTypeDocsFile(): string
         local doc = type_docs[`@zune/globaltype/{lib_info.type.name.text}`];
         local sum_docs = parseDocumentation(summary);
         doc.documentation = sum_docs["summary"] or ""
-        doc.learn_more_link = `https://zune.sh/docs/v0.5.0/api/{library}`;
+        doc.learn_more_link = `https://zune.sh/docs/v{prep.version}/api/{library}`;
     end
 
     local result: {string} = {"{\n  "};
