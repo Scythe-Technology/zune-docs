@@ -174,7 +174,7 @@ local function parseDocumentation(docs: { string }): any
             end
             value = value2;
             if (tag == "return" or tag == "returns") then
-                local ret_name, real = value:match("^%[([%w_.]+)%]%s*(.*)$");
+                local ret_name, real = value:match("^%[([^%]]+)%]%s*(.*)$");
                 if (not ret_name) then
                     real = value;
                 end

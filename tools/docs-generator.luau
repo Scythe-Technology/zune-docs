@@ -39,7 +39,7 @@ local function parseDocumentation(docs: { string }): any
             end
             value = value2;
             if (tag == "return" or tag == "returns") then
-                local ret_name, real = value:match("^%[([%w_.]+)%]%s*(.*)$");
+                local ret_name, real = value:match("^%[([^%]]+)%]%s*(.*)$");
                 if (not ret_name) then
                     real = value;
                 end
@@ -513,8 +513,9 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
         for i, ret in ordered_returns do
             local type_name, raw_type, optional = combinedTypeName(ret.types);
             local ret_doc = return_docs[i];
+            local full_type = `{type_name}{if (#fn_types ~= #ret.types and not optional) then "?" else ""}`;
             local label = if (ret_doc and ret_doc.name) then `{ret_doc.name}: ` else "";
-            table.insert(doc, `- \`{label}{type_name}{if (#fn_types ~= #ret.types and not optional) then "?" else ""}\{:luau}\`{
+            table.insert(doc, `- \`{label}{full_type}\{:luau}\`{
                 if (ret_doc and ret_doc.docs ~= "") then
                     ` - {ret_doc.docs:gsub("\n", "\n  ")}`
                 else
@@ -557,7 +558,8 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
                 local res_type_name = combinedTypeName({return_vararg.type});
                 type_name ..= `...{res_type_name}`;
             end
-            local ret_doc = return_docs[#ordered_returns + 1];
+            local idx = #ordered_returns + 1;
+            local ret_doc = return_docs[idx];
             local label = if (ret_doc and ret_doc.name) then `{ret_doc.name}: ` else "";
             table.insert(doc, `- \`{label}{type_name}\{:luau}\`{
                 if (ret_doc and ret_doc.docs ~= "") then
