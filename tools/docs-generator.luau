@@ -1,7 +1,7 @@
 --!strict
 ---!native
 
-local fs = zune.fs;
+local fs = require("@zune/fs");
 
 local writer = require("./utils/writer");
 local printer = require("./utils/printer");
@@ -15,7 +15,7 @@ local summaries = prep.summaries;
 local classes = prep.classes;
 
 local function parseDocumentation(docs: { string }): any
-    local result: {[string]: string} = {};
+    local result: {[string]: any} = {};
     local current: string = "@base";
     for _, doc in docs do
         local tag = doc:match("%-%-%-%s*@([%w_]+)");
@@ -23,10 +23,36 @@ local function parseDocumentation(docs: { string }): any
         if (tag) then
             local _, value2 = doc:match("%-%-%-%s*@([%w_]+)%s(.+)");
             if (not value2) then
+                if (tag == "return" or tag == "returns") then
+                    if (not result["@returns"]) then
+                        result["@returns"] = {};
+                    end
+                    table.insert(result["@returns"], {
+                        name = nil,
+                        docs = "",
+                    });
+                    current = "@returns";
+                    continue;
+                end
                 current = tag;
                 continue;
             end
             value = value2;
+            if (tag == "return" or tag == "returns") then
+                local ret_name, real = value:match("^%[([%w_.]+)%]%s*(.*)$");
+                if (not ret_name) then
+                    real = value;
+                end
+                if (not result["@returns"]) then
+                    result["@returns"] = {};
+                end
+                table.insert(result["@returns"], {
+                    name = ret_name,
+                    docs = real or "",
+                });
+                current = "@returns";
+                continue;
+            end
             if (tag == "param" or tag == "default_param") then
                 local param_name, real = value:match("^([%w_.]+)%s*(.*)");
                 if (not param_name) then
@@ -37,10 +63,29 @@ local function parseDocumentation(docs: { string }): any
             end
             current = tag;
         else
-            value = doc:match("%-%-%-%s*(.+)") :: any;
+            value = doc:match("%-%-%-%s(.+)") or doc:match("%-%-%-%s*(.+)") :: any;
             if (not value) then
                 if (doc:match("%-%-%-.*")) then
-                    result[current] = (result[current] or "") .. `\n`;
+                    if (current == "@returns") then
+                        local list = result["@returns"];
+                        if (list and #list > 0) then
+                            list[#list].docs ..= `\n`;
+                        end
+                    else
+                        result[current] = (result[current] or "") .. `\n`;
+                    end
+                end
+                continue;
+            end
+            if (current == "@returns") then
+                local list = result["@returns"];
+                if (list and #list > 0) then
+                    local last = list[#list];
+                    if (last.docs == "") then
+                        last.docs = value :: string;
+                    else
+                        last.docs ..= `\n{value :: string}`;
+                    end
                 end
                 continue;
             end
@@ -89,6 +134,42 @@ local function captureFunctionTypes(type_token: any, types: {any}): ()
     for _, value in type_token do
         captureFunctionTypes(value, types);
     end
+end
+
+local function appendThrows(doc: {string}, throws: string): ()
+    local order: {string} = {};
+    local groups: {[string]: {string}} = {};
+    for _, line in throws:split("\n") do
+        if (line == "") then
+            continue;
+        end
+        local category, message = line:match("^%[(.-)%]%s*(.*)$");
+        if (not category) then
+            category = line;
+            message = nil;
+        elseif (message == "") then
+            message = nil;
+        end
+        if (not groups[category :: string]) then
+            groups[category :: string] = {};
+            table.insert(order, category :: string);
+        end
+        if (message) then
+            table.insert(groups[category :: string], message);
+        end
+    end
+    table.insert(doc, `<details>`);
+    table.insert(doc, `<summary>Throws</summary>`);
+    table.insert(doc, "");
+    for _, category in order do
+        table.insert(doc, `<h4>{category}</h4>`);
+        table.insert(doc, "");
+        for _, message in groups[category] do
+            table.insert(doc, message);
+            table.insert(doc, "");
+        end
+    end
+    table.insert(doc, `</details>`);
 end
 
 local function generatePageProperty(name: string, type: any, docs: {[string]: string}, extension: string?): string
@@ -145,10 +226,14 @@ local function generatePageProperty(name: string, type: any, docs: {[string]: st
         table.insert(doc, "```");
     end
 
+    if (docs["throws"]) then
+        appendThrows(doc, docs["throws"]);
+    end
+
     return table.concat(doc, "\n");
 end
 
-local function generatePageFunction(library: any, name: string, fn_types: {any}, docs: {[string]: string}, extension: string?): string
+local function generatePageFunction(library: any, name: string, fn_types: {any}, docs: {[string]: any}, extension: string?): string
     local doc = {};
 
     if (docs["@base"]) then
@@ -161,6 +246,8 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
 
     local ordered_params = {};
     local vararg;
+    local ordered_returns = {};
+    local return_vararg;
 
     for overload, type in fn_types do
         local index = `{if (extension) then `{extension}.` else ""}{name}`;
@@ -222,6 +309,21 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
         func ..= `)`;
         func ..= `: {writer.printTypePack(type.returnTypes, capture, {offset = #func + 2, params_depth = 1})}`;
 
+        if (type.returnTypes.tag == "explicit") then
+            for i, ret in type.returnTypes.types do
+                local ordered_return = ordered_returns[i] or {
+                    types = {},
+                };
+                table.insert(ordered_return.types, ret.node);
+                ordered_returns[i] = ordered_return;
+            end
+            if (type.returnTypes.tailType) then
+                return_vararg = type.returnTypes.tailType;
+            end
+        else
+            return_vararg = type.returnTypes;
+        end
+
         for start, type_data in hover_data do
             local tname = type_data.type;
             if (not types[tname]) then
@@ -266,49 +368,49 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
     end
     table.insert(doc, "```");
     
-    if (#ordered_params > 0 or vararg) then
-        local function combinedTypeName(types: {any})
-            local type_name = "";
-            local raw_type: string? = nil;
-            local optional = false;
-            local unique = false;
-            for i, type in types do
-                local type_text = "";
-                if (type.tag == "reference") then
-                    type_text = type.name.text;
-                    raw_type = type_text;
-                elseif (type.tag == "union") then
-                    if (
-                        type.types[1].node.tag ~= "reference"
-                        or type.types[1].seperator
-                        or type.types[2].node.tag ~= "optional"
-                    ) then
-                        type_text = printer.printType(type):gsub("^%s+", "");
-                        optional = type_text:find("?$") ~= nil;
-                    else
-                        raw_type = type.types[1].node.name.text;
-                        type_text = `{raw_type}?`;
-                        optional = true;
-                    end
-                else
+    local function combinedTypeName(types: {any})
+        local type_name = "";
+        local raw_type: string? = nil;
+        local optional = false;
+        local unique = false;
+        for i, type in types do
+            local type_text = "";
+            if (type.tag == "reference") then
+                type_text = type.name.text;
+                raw_type = type_text;
+            elseif (type.tag == "union") then
+                if (
+                    type.types[1].node.tag ~= "reference"
+                    or type.types[1].seperator
+                    or type.types[2].node.tag ~= "optional"
+                ) then
                     type_text = printer.printType(type):gsub("^%s+", "");
                     optional = type_text:find("?$") ~= nil;
+                else
+                    raw_type = type.types[1].node.name.text;
+                    type_text = `{raw_type}?`;
+                    optional = true;
                 end
-                if (type_text == type_name) then
-                    continue;
-                end
-                if (i > 1) then
-                    unique = true;
-                    type_name ..= ` | `;
-                end
-                type_name ..= type_text;
+            else
+                type_text = printer.printType(type):gsub("^%s+", "");
+                optional = type_text:find("?$") ~= nil;
             end
-            if (#types == 0 or unique) then
-                raw_type = nil;
+            if (type_text == type_name) then
+                continue;
             end
-            return type_name, raw_type, optional;
+            if (i > 1) then
+                unique = true;
+                type_name ..= ` | `;
+            end
+            type_name ..= type_text;
         end
+        if (#types == 0 or unique) then
+            raw_type = nil;
+        end
+        return type_name, raw_type, optional;
+    end
 
+    if (#ordered_params > 0 or vararg) then
         if (docs["warning"]) then
             for _, warning in docs["warning"]:split("\n") do
                 table.insert(doc, `<Callout type="warning">{warning}</Callout>`);
@@ -333,7 +435,7 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
                 continue;
             end
             local ref_type = types[raw_type];
-            if (not ref_type or ref_type.type.tag ~= "table" or not documentations[raw_type]) then
+            if (not ref_type or ref_type.type.tag ~= "table" or classes[raw_type] or not documentations[raw_type]) then
                 continue;
             end
             local d = documentations[raw_type] :: any;
@@ -342,7 +444,7 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
                     continue;
                 end
                 local key = entry.key.text;
-                local sub_docs = d.fields[key] or {};
+                local sub_docs = (d.fields and d.fields[key]) or {};
                 local parsed = if (sub_docs.docs) then parseDocumentation(sub_docs.docs) else {};
                 table.insert(doc, `  - \`{key}: {writer.printType(entry.value, nil, {params_depth = 1})}\{:luau}\`{
                     if (parsed["@base"]) then
@@ -404,13 +506,71 @@ local function generatePageFunction(library: any, name: string, fn_types: {any},
         table.insert(doc, `</details>`);
     end
 
-    if (docs["throws"]) then
-        table.insert(doc, `<details>`);
-        table.insert(doc, `<summary>Throws</summary>`);
-        for _, throw in docs["throws"]:split("\n") do
-            table.insert(doc, `- {throw}`);
+    local return_docs = docs["@returns"];
+    if (return_docs and #return_docs > 0 and (#ordered_returns > 0 or return_vararg)) then
+        table.insert(doc, `<details open>`);
+        table.insert(doc, `<summary>Returns</summary>`);
+        for i, ret in ordered_returns do
+            local type_name, raw_type, optional = combinedTypeName(ret.types);
+            local ret_doc = return_docs[i];
+            local label = if (ret_doc and ret_doc.name) then `{ret_doc.name}: ` else "";
+            table.insert(doc, `- \`{label}{type_name}{if (#fn_types ~= #ret.types and not optional) then "?" else ""}\{:luau}\`{
+                if (ret_doc and ret_doc.docs ~= "") then
+                    ` - {ret_doc.docs:gsub("\n", "\n  ")}`
+                else
+                    ""
+            }`);
+            if (not raw_type) then
+                continue;
+            end
+            local ref_type = types[raw_type];
+            if (not ref_type or ref_type.type.tag ~= "table" or classes[raw_type] or not documentations[raw_type]) then
+                continue;
+            end
+            local d = documentations[raw_type] :: any;
+            for _, entry in ref_type.type.entries do
+                if (entry.kind ~= "property") then
+                    continue;
+                end
+                local key = entry.key.text;
+                local sub_docs = (d.fields and d.fields[key]) or {};
+                local parsed = if (sub_docs.docs) then parseDocumentation(sub_docs.docs) else {};
+                table.insert(doc, `  - \`{key}: {writer.printType(entry.value, nil, {params_depth = 1})}\{:luau}\`{
+                    if (parsed["@base"]) then
+                        ` - {parsed["@base"]:gsub("\n", "\n    ")}`
+                    else
+                        ""
+                }`);
+                for tag, value in parsed do
+                    if (tag == "@base" or tag == "@returns") then
+                        continue;
+                    end
+                    table.insert(doc, `    - {tag}: \`{value}\{:luau}\``);
+                end
+            end
+        end
+        if (return_vararg) then
+            local type_name = "";
+            if (return_vararg.tag == "generic") then
+                type_name ..= `{return_vararg.name.text}...`;
+            else
+                local res_type_name = combinedTypeName({return_vararg.type});
+                type_name ..= `...{res_type_name}`;
+            end
+            local ret_doc = return_docs[#ordered_returns + 1];
+            local label = if (ret_doc and ret_doc.name) then `{ret_doc.name}: ` else "";
+            table.insert(doc, `- \`{label}{type_name}\{:luau}\`{
+                if (ret_doc and ret_doc.docs ~= "") then
+                    ` - {ret_doc.docs:gsub("\n", "\n  ")}`
+                else
+                    ""
+            }`);
         end
         table.insert(doc, `</details>`);
+    end
+
+    if (docs["throws"]) then
+        appendThrows(doc, docs["throws"]);
     end
 
     table.insert(doc, '');

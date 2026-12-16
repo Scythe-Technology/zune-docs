@@ -1,6 +1,6 @@
 --!strict
 
-local fs = zune.fs;
+local fs = require("@zune/fs");
 local serde = zune.serde;
 
 local writer = require("./utils/writer");
@@ -150,7 +150,7 @@ end
 preprocessTypes();
 
 local function parseDocumentation(docs: { string }): any
-    local result: {[string]: string} = {};
+    local result: {[string]: any} = {};
     local current: string = "@base";
     for _, doc in docs do
         local tag = doc:match("%-%-%-%s*@([%w_]+)");
@@ -158,10 +158,36 @@ local function parseDocumentation(docs: { string }): any
         if (tag) then
             local _, value2 = doc:match("%-%-%-%s*@([%w_]+)%s(.+)");
             if (not value2) then
+                if (tag == "return" or tag == "returns") then
+                    if (not result["@returns"]) then
+                        result["@returns"] = {};
+                    end
+                    table.insert(result["@returns"], {
+                        name = nil,
+                        docs = "",
+                    });
+                    current = "@returns";
+                    continue;
+                end
                 current = tag;
                 continue;
             end
             value = value2;
+            if (tag == "return" or tag == "returns") then
+                local ret_name, real = value:match("^%[([%w_.]+)%]%s*(.*)$");
+                if (not ret_name) then
+                    real = value;
+                end
+                if (not result["@returns"]) then
+                    result["@returns"] = {};
+                end
+                table.insert(result["@returns"], {
+                    name = ret_name,
+                    docs = real or "",
+                });
+                current = "@returns";
+                continue;
+            end
             if (tag == "param" or tag == "default_param") then
                 local param_name, real = value:match("^([%w_.]+)%s*(.*)");
                 if (not param_name) then
@@ -175,7 +201,26 @@ local function parseDocumentation(docs: { string }): any
             value = doc:match("%-%-%-%s(.+)") or doc:match("%-%-%-%s*(.+)") :: any;
             if (not value) then
                 if (doc:match("%-%-%-.*")) then
-                    result[current] = (result[current] or "") .. `\n`;
+                    if (current == "@returns") then
+                        local list = result["@returns"];
+                        if (list and #list > 0) then
+                            list[#list].docs ..= `\n`;
+                        end
+                    else
+                        result[current] = (result[current] or "") .. `\n`;
+                    end
+                end
+                continue;
+            end
+            if (current == "@returns") then
+                local list = result["@returns"];
+                if (list and #list > 0) then
+                    local last = list[#list];
+                    if (last.docs == "") then
+                        last.docs = value :: string;
+                    else
+                        last.docs ..= `\n{value :: string}`;
+                    end
                 end
                 continue;
             end
@@ -271,19 +316,83 @@ local function generateTypeDoc(name: string, type: any, docs: any): ()
             end
         end
         doc.params = params;
+        local returns_doc = writtenDocs["@returns"];
+        if (returns_doc and #returns_doc > 0) then
+            doc.documentation ..= "\n\n**Returns**\n";
+            for _, ret in returns_doc do
+                if (ret.name) then
+                    if (ret.docs ~= "") then
+                        doc.documentation ..= `- \`{ret.name}\`: {ret.docs}\n`;
+                    else
+                        doc.documentation ..= `- \`{ret.name}\`\n`;
+                    end
+                elseif (ret.docs ~= "") then
+                    doc.documentation ..= `- {ret.docs}\n`;
+                end
+            end
+        end
         local returns = {};
         if (type.returnTypes.tag == "explicit") then
             for i, return_type in type.returnTypes.types do
-                generateTypeDoc(`{name}/return/{i - 1}`, return_type.node, {docs = {}, fields = {}});
+                local ret_doc = if (returns_doc) then returns_doc[i] else nil;
+                generateTypeDoc(`{name}/return/{i - 1}`, return_type.node, {docs = {}, raw = if (ret_doc and ret_doc.docs ~= "") then ret_doc.docs else nil, fields = {}});
                 table.insert(returns, `@zune/{name}/return/{i - 1}`);
             end
         end
         doc.returns = returns;
 
         if (writtenDocs["throws"]) then
-            doc.documentation ..= "\n\n**Throws**\n";
+            local seen: {[string]: boolean} = {};
+            local categories: {string} = {};
             for _, line in writtenDocs["throws"]:split("\n") do
-                doc.documentation ..= `- {line}\n`;
+                if (line ~= "") then
+                    local category = line:match("^%[(.-)%]") or line;
+                    if (not seen[category]) then
+                        seen[category] = true;
+                        table.insert(categories, category);
+                    end
+                end
+            end
+            if (#categories > 0) then
+                doc.documentation ..= "\n\n**Throws**\n";
+                for _, category in categories do
+                    doc.documentation ..= `- {category}\n`;
+                end
+            end
+        end
+    elseif (type.tag == "intersection") then
+        local returns_doc = writtenDocs["@returns"];
+        if (returns_doc and #returns_doc > 0) then
+            doc.documentation ..= "\n\n**Returns**\n";
+            for _, ret in returns_doc do
+                if (ret.name) then
+                    if (ret.docs ~= "") then
+                        doc.documentation ..= `- \`{ret.name}\`: {ret.docs}\n`;
+                    else
+                        doc.documentation ..= `- \`{ret.name}\`\n`;
+                    end
+                elseif (ret.docs ~= "") then
+                    doc.documentation ..= `- {ret.docs}\n`;
+                end
+            end
+        end
+        if (writtenDocs["throws"]) then
+            local seen: {[string]: boolean} = {};
+            local categories: {string} = {};
+            for _, line in writtenDocs["throws"]:split("\n") do
+                if (line ~= "") then
+                    local category = line:match("^%[(.-)%]") or line;
+                    if (not seen[category]) then
+                        seen[category] = true;
+                        table.insert(categories, category);
+                    end
+                end
+            end
+            if (#categories > 0) then
+                doc.documentation ..= "\n\n**Throws**\n";
+                for _, category in categories do
+                    doc.documentation ..= `- {category}\n`;
+                end
             end
         end
     else
@@ -333,9 +442,11 @@ local function generateTypeDocsFile(): string
         end
         count += 1;
         local serialized_doc = serde.json.encode(doc, {
-            pretty_indent = serde.json.indents.two_spaces,
+            pretty_indent = 1,
+            base_indent = 1,
+            sort = true,
         });
-        table.insert(result, `"{field}": {serialized_doc:gsub("\n", "\n  ")}`);
+        table.insert(result, `"{field}": {serialized_doc}`);
     end
     table.insert(result, "\n}");
 

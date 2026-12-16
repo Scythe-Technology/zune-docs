@@ -1,6 +1,6 @@
 --!strict
 
-local fs = zune.fs;
+local fs = require("@zune/fs");
 
 local writer = require("./utils/writer");
 local visitor = require("./utils/visitor");
