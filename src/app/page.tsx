@@ -51,7 +51,7 @@ export default async function Page(props) {
             <div className="mt-5 flex items-center justify-center gap-5">
               <div className="text-white h-full">
                 <a href="https://github.com/Scythe-Technology/zune" target="_blank"
-                  className="inline-flex justify-center items-center rounded-md bg-black px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
+                  className="inline-flex justify-center items-center bg-black px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
                   rel="noreferrer" style={{ textDecoration: "none", color: "inherit" }} ><svg className="w-4 h-4 mr-2 text-gray-300 dark:text-gray-200" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 496 512">
                     <path
@@ -61,7 +61,7 @@ export default async function Page(props) {
               </div>
               <div className="text-white dark:text-black h-full">
                 <a href="/docs/v0.6.x"
-                  className="rounded-md h-full inline-block bg-black dark:bg-white px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 dark:hover:bg-neutral-400 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400 dark:focus-visible:outline-neutral-900"
+                  className="h-full inline-block bg-black dark:bg-white px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 dark:hover:bg-neutral-400 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400 dark:focus-visible:outline-neutral-900"
                   rel="noreferrer" style={{ textDecoration: "none", color: "inherit" }} >Get Started</a>
               </div>
             </div>
