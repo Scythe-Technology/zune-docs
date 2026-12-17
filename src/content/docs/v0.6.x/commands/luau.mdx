@@ -1,0 +1,19 @@
+# `luau`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Shows the embedded [Luau](https://luau.org/) version and visible runtime fast flags.
+
+## Usage
+
+```bash
+zune luau <list-fflags | version>
+```
+
+## Subcommands
+
+| Subcommand | Description |
+| --- | --- |
+| `list-fflags` | Prints all visible Luau fast flags with their types (`int` or `bool`) and current values. You can override flags under `[runtime.luau.fflags]` in [`zune.toml`](/docs/v0.6.x/configuration). |
+| `version` | Prints the embedded Luau `major.minor` version (such as `0.750`). |

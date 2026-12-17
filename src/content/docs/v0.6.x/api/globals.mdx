@@ -1,0 +1,181 @@
+# Globals
+
+---
+
+Globals are available in every module.
+The listed globals are added or modified by zune. See the [Luau globals](https://luau.org/library#global-functions) for the rest.
+
+## Variables
+
+### zune
+Global table holding all enabled built-in zune APIs.
+When running inside a bundled executable, `zune.compiled` contains the build's compiler settings and mode (`"debug"` or `"release"`), otherwise it is `nil`.
+```luau tooltips
+-- @hover: (8,13)[<table> = {
+    compiled: {
+        optimize: number,
+        debug: number,
+        mode: "debug" | "release",
+    }?,
+-- @link: (9,22)[/docs/v0.6.x/api/fs]
+    fs: FileSystemLib,
+-- @link: (14,24)[/docs/v0.6.x/api/process]
+    process: ProcessLib,
+-- @link: (14,24)[/docs/v0.6.x/api/testing]
+    testing: TestingLib,
+-- @link: (11,18)[/docs/v0.6.x/api/task]
+    task: TaskLib,
+-- @link: (10,20)[/docs/v0.6.x/api/net]
+    net: NetworkLib,
+-- @link: (11,18)[/docs/v0.6.x/api/luau]
+    luau: LuauLib,
+-- @link: (12,20)[/docs/v0.6.x/api/serde]
+    serde: SerdeLib,
+-- @link: (9,14)[/docs/v0.6.x/api/io]
+    io: IoLib,
+-- @link: (13,22)[/docs/v0.6.x/api/crypto]
+    crypto: CryptoLib,
+-- @link: (12,20)[/docs/v0.6.x/api/regex]
+    regex: RegexLib,
+-- @link: (11,18)[/docs/v0.6.x/api/time]
+    time: TimeLib,
+-- @link: (8,12)[/docs/v0.6.x/api/c]
+    c: CLib,
+-- @link: (14,24)[/docs/v0.6.x/api/require]
+    require: RequireLib,
+-- @link: (13,22)[/docs/v0.6.x/api/random]
+    random: RandomLib,
+-- @link: (13,22)[/docs/v0.6.x/api/thread]
+    thread: ThreadLib,
+-- @link: (10,16)[/docs/v0.6.x/api/mem]
+    mem: MemLib,
+-- @link: (15,26)[/docs/v0.6.x/api/platform]
+    platform: PlatformLib,
+-- @link: (13,22)[/docs/v0.6.x/api/config]
+    config: ConfigLib,
+-- @link: (12,20)[/docs/v0.6.x/api/debug]
+    debug: DebugLib,
+-- @link: (10,16)[/docs/v0.6.x/api/fmt]
+    fmt: FmtLib,
+-- @link: (11,18)[/docs/v0.6.x/api/gpio]
+    gpio: GPIOLib,
+-- @link: (12,20)[/docs/v0.6.x/api/ascii]
+    ascii: AsciiLib,
+-- @link: (11,18)[/docs/v0.6.x/api/hash]
+    hash: HashLib,
+}]
+zune: <table>
+```
+
+### _RUNTIME
+Runtime name and version info for zune.
+Prefer `_RUNTIME` over parsing `_VERSION` when checking the zune version in code.
+```luau tooltips
+-- @hover: (12,17)[<table> = {
+    name: "zune",
+    version: {
+        display: string,
+        semantic: {
+            major: number,
+            minor: number,
+            patch: number,
+            build: string?,
+        },
+    },
+}]
+_RUNTIME: <table>
+```
+
+### _LUAU
+Version info for the embedded Luau runtime.
+```luau tooltips
+-- @hover: (9,14)[<table> = {
+    version: {
+        display: string,
+        major: number,
+        minor: number,
+    },
+}]
+_LUAU: <table>
+```
+
+### _VERSION
+Formatted runtime version string in the form `zune <major>.<minor>.<patch>[-buildtag]+<luau_major>.<luau_minor>`.
+
+Examples:
+- `zune 0.6.0+0.750`
+- `zune 0.6.0-dev.8479eb1+0.750`
+```luau
+_VERSION: string
+```
+<details>
+<summary>Example: Parsing <code>_VERSION</code></summary>
+
+```luau filename="detect_zune.luau" showLineNumbers
+local pattern = "zune (%d+%.%d+%.%d+)%-?([%.%w%d]*)%+(%d+%.%d+)"
+
+local zuneVersion, buildTag, luauVersion = string.match(_VERSION, pattern)
+
+if zuneVersion then
+    print(`zune: {zuneVersion}{if buildTag ~= "" then `-{buildTag}` else ""}`)
+    print(`luau: {luauVersion}`)
+end
+```
+
+</details>
+
+### _FILE
+Info for the currently running module (`main` is `true` for the entrypoint script).
+May be absent when running Luau in a custom environment (such as [`zune.luau.load`](/docs/v0.6.x/api/luau#load)).
+```luau tooltips
+-- @hover: (9,14)[<table> = {
+    main: boolean,
+}]
+_FILE: <table>
+```
+
+## Functions
+
+### print
+Write formatted values to `stderr` using [`zune.fmt`](/docs/v0.6.x/api/fmt) when formatting is enabled.
+To write to standard output, use [`zune.io.stdout`](/docs/v0.6.x/api/io#stdout).
+```luau
+print(...any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `...any{:luau}` - Values to format and write to `stderr`.
+</details>
+
+### require
+Load and cache a Luau module following [Amended Require Resolution](https://rfcs.luau.org/amended-require-resolution.html).
+
+- Relative paths must start with `./` or `../`.
+- Alias paths start with `@<alias>/...` and resolve via `.config.luau` or `.luaurc` (having both in the same directory is an error).
+- Required modules must explicitly return a value (even `nil`).
+
+Examples:
+- `require("./module"){:luau}`
+- `require("../shared/utils"){:luau}`
+- `require("@zune/fs"){:luau}`
+```luau
+require(path: string): any
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}` - Relative (`./`, `../`) or aliased (`@alias/...`) module path.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the resolved module file cannot be read.
+
+<h4>Require Error</h4>
+
+Throws if the path prefix or alias is invalid, both `.config.luau` and `.luaurc` exist in the same directory, or the module does not return a value.
+
+<h4>Memory Error</h4>
+
+</details>

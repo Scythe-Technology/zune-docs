@@ -1,0 +1,173 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# BufferArray
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A growable byte buffer with a read/write cursor and optional capacity limit.
+
+```luau
+local arr = zune.io.createBufferArray()
+arr:write("hello")
+arr:seekTo(0)
+local out = buffer.create(arr.len)
+arr:read(out)
+print(buffer.tostring(out)) -- "hello"
+```
+
+## Properties
+### len
+Number of bytes currently stored (not the allocated capacity).
+```luau tooltips
+len: number
+```
+### offset
+Current read/write cursor position, in bytes.
+```luau tooltips
+offset: number
+```
+## Methods
+### seekTo
+Move the read/write cursor to `offset`, clamping to `len`.
+```luau tooltips
+:seekTo(offset: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+</details>
+
+### grow
+Append `size` zero bytes to the buffer.
+```luau tooltips
+:grow(size: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number{:luau}` - Number of zero bytes to append (does nothing when `0`).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `limit exceeded` if growing would exceed `limit`.
+
+</details>
+
+### append
+Append bytes from `src` to the end without moving `offset`.
+```luau tooltips
+:append(src: buffer | string, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: buffer | string{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if it would exceed `limit`.
+- `error: string?{:luau}` - `"limit exceeded"` on overflow, or `nil` on success.
+</details>
+
+### read
+Copy bytes starting at `offset` into `dest` and advance `offset`.
+```luau tooltips
+:read(dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes copied.
+- `error: string?{:luau}` - Error message on failure, or `nil` on success.
+</details>
+
+### readPositional
+Copy bytes starting at `offset` into `dest` without moving the cursor.
+```luau tooltips
+:readPositional(offset: number, dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes copied, or `0` if `offset` is past `len`.
+- `error: string?{:luau}` - `"out of bounds"` if `offset` is past `len`, or `nil` on success.
+</details>
+
+### write
+Write bytes from `src` at the current cursor and advance `offset`.
+```luau tooltips
+:write(src: buffer | string, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: buffer | string{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if it would exceed `limit`.
+- `error: string?{:luau}` - `"limit exceeded"` on overflow, or `nil` on success.
+</details>
+
+### writePositional
+Write bytes from `src` at `offset` without moving the cursor, zero-filling any gap past `len`.
+```luau tooltips
+:writePositional(offset: number, src: buffer | string, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `src: buffer | string{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if `offset` is past `limit`.
+- `error: string?{:luau}` - `"out of bounds"` if `offset` is past `limit`, or `nil` on success.
+</details>
+
+### dropFront
+Remove `min(n, len)` bytes from the front of the buffer and clamp `offset` to the new length.
+```luau tooltips
+:dropFront(n: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `n: number{:luau}`
+</details>
+
+### clear
+Remove all stored bytes and reset `offset` to `0`.
+```luau tooltips
+:clear(): ()
+```
+
+### dupe
+Clone the buffer into a new `BufferArray` with a copy of its bytes and `offset` reset to `0`.
+```luau tooltips
+-- @link: (10,21)[../objects/BufferArray]
+:dupe(): BufferArray
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>

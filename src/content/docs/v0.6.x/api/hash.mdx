@@ -1,0 +1,89 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Hashing
+`zune.hash`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Fast non-cryptographic checksums and 32-bit hashes.
+For cryptographic hashes, see [crypto](/docs/v0.6.x/api/crypto).
+
+## Functions
+### crc32
+Get the CRC-32 checksum of `data`.
+```luau tooltips
+crc32(data: string | buffer, crc: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `crc: number?{:luau}` - Previous checksum to continue hashing across chunks.
+</details>
+
+### crc32c
+Get the CRC-32C (Castagnoli) checksum of `data`.
+```luau tooltips
+crc32c(data: string | buffer, crc: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `crc: number?{:luau}` - Previous checksum to continue hashing across chunks.
+</details>
+
+### adler32
+Get the Adler-32 checksum of `data`.
+```luau tooltips
+adler32(data: string | buffer, sum: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `sum: number?{:luau}` - Previous checksum to continue hashing across chunks.
+</details>
+
+### fnv1a32
+Get the 32-bit FNV-1a hash of `data`.
+```luau tooltips
+fnv1a32(data: string | buffer, sum: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `sum: number?{:luau}` - Previous hash to continue hashing across chunks.
+</details>
+
+### xxhash32
+Get the 32-bit xxHash of `data`.
+```luau tooltips
+xxhash32(data: string | buffer, seed: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `seed: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### murmur32
+Get the 32-bit MurmurHash3 of `data`.
+```luau tooltips
+murmur32(data: string | buffer, seed: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+- `seed: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### cityhash32
+Get the 32-bit CityHash of `data`.
+```luau tooltips
+cityhash32(data: string | buffer): number
+```
+<details open>
+<summary>Parameters</summary>
+- `data: string | buffer{:luau}`
+</details>

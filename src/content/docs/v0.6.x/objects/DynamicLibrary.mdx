@@ -1,0 +1,30 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# DynamicLibrary
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A dynamically loaded shared library handle.
+
+```luau
+local c = zune.c
+local lib = c.dlopen(`./{c.prefix}sample.{c.suffix}`)
+local sym = lib:getSymbol("add")
+```
+
+## Methods
+### getSymbol
+Look up an exported symbol by name.
+```luau tooltips
+-- @link: (29,37)[../objects/CPointer]
+:getSymbol(symbol: string): CPointer?
+```
+<details open>
+<summary>Parameters</summary>
+- `symbol: string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `pointer: CPointer?{:luau}` - Pointer to the symbol, or `nil` if not found.
+</details>

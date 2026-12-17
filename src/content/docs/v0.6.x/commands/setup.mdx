@@ -1,0 +1,24 @@
+# `setup`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Sets up [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) in the current project to use zune's bundled type definitions (`zune.d.luau`), hover docs (`zune.d.json`), and the Luau v2 type solver.
+
+`setup` finds the `types/` folder next to your `zune` binary. If the editor settings file already has config in it, `setup` prints the snippet for you to merge instead of overwriting it.
+
+## Usage
+
+```bash
+zune setup [editor]
+```
+
+## Supported Editors
+
+| Editor Argument | Output File | Based On |
+| --- | --- | --- |
+| `vscode` | `.vscode/settings.json` | [JohnnyMorganz/luau-lsp](https://github.com/JohnnyMorganz/luau-lsp) |
+| `zed` | `.zed/settings.json` | [4teapo/zed-luau](https://github.com/4teapo/zed-luau) |
+| `nvim`, `neovim` | `.nvim.lua` | [lopi-py/luau-lsp.nvim](https://github.com/lopi-py/luau-lsp.nvim) |
+| `emacs` | `.dir-locals.el` | [kennethloeffler/eglot-luau](https://github.com/kennethloeffler/eglot-luau) |
+| *(none)* | *(prints paths only)* | Checks the `types/` folder without writing editor config. |

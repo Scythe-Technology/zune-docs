@@ -1,0 +1,118 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Descriptor
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Base handle representing an open file or directory descriptor.
+
+```luau
+local file = zune.io.cwd():openFile("zune.toml")
+local st = file:stat()
+print(st.kind, st.size)
+file:close()
+```
+
+## Methods
+### setPermissions
+Update the descriptor's permission bits.
+```luau tooltips
+:setPermissions(mode: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `mode: number{:luau}` - Permission bits.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setOwner
+Update the descriptor's owner and group IDs.
+```luau tooltips
+:setOwner(owner: number, group: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `owner: number{:luau}` - User ID.
+- `group: number{:luau}` - Group ID.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### realPath
+Write the resolved absolute path of this descriptor into `dest`.
+```luau tooltips
+:realPath(dest: buffer, destOffset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if `dest` is too small.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### stat
+Get file info and nanosecond timestamps for this descriptor.
+```luau tooltips
+-- @hover: (10,24)[export type DescriptorKind = 
+    | "block_device"
+    | "character_device"
+    | "directory"
+    | "named_pipe"
+    | "sym_link"
+    | "file"
+    | "unix_domain_socket"
+    | "whiteout"
+    | "door"
+    | "event_port"
+    | "unknown"
+
+export type DescriptorStat = {
+    kind: DescriptorKind,
+    mode: number,
+    inode: number,
+    nlink: number,
+    block_size: number,
+    changed_at: number,
+    modified_at: number,
+    accessed_at: number,
+    size: number, 
+}]
+:stat(): DescriptorStat
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### close
+```luau tooltips
+:close(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>

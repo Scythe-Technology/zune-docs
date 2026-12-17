@@ -1,0 +1,837 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Serializer/Deserializer
+`zune.serde`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Serialize, deserialize, encode, and compress data in common formats.
+
+## Namespaces
+### json
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`PROPERTIES`</u></h4>
+#### null
+Read-only value for JSON `null` (`tostring` returns `"JsonValue.Null"`).
+Shared between `json` and `json5`.
+```luau tooltips
+json.null: any
+```
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### encode
+Encode a Luau value as JSON text.
+A top-level `nil` encodes as `"null"`, and an empty table encodes as `[]`.
+Inside tables or arrays, use `json.null` (or `json5.null`) for JSON `null` values since Luau tables do not store `nil` entries.
+`json5` also supports `Infinity`, `-Infinity`, and `NaN`.
+```luau tooltips
+-- @hover: (33,50)[export type SerdeEncodeConfig = {
+    pretty_indent: number?,
+    base_indent: number?,
+    sort: boolean?, 
+}]
+json.encode(value: any, config: SerdeEncodeConfig?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `value: any{:luau}`
+- `config: SerdeEncodeConfig?{:luau}`
+  - `pretty_indent: number?{:luau}` - Indentation style: `0` compact, `1` two spaces, `2` four spaces, `3` tabs.
+    `json` and `json5` default to `0`, and `luau.encode` defaults to `2`.
+  - `base_indent: number?{:luau}` - Starting indentation depth (`0` to `255`).
+    - default: `0{:luau}`
+  - `sort: boolean?{:luau}` - Sort object/table keys alphabetically. Array elements keep their order.
+    - default: `false{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws in `json` when encoding `inf` or `nan`.
+
+</details>
+
+#### decode
+Parse JSON text into a Luau value.
+Decodes `null` as `nil` unless `preserve_null` is enabled.
+```luau tooltips
+-- @hover: (77,98)[export type SerdeJsonDecodeConfig = {
+    preserve_null: boolean?, 
+}]
+json.decode(json: string | buffer, offset: number?, count: number?, config: SerdeJsonDecodeConfig?): any
+```
+<details open>
+<summary>Parameters</summary>
+- `json: string | buffer{:luau}`
+- `offset: number?{:luau}`
+- `count: number?{:luau}`
+- `config: SerdeJsonDecodeConfig?{:luau}`
+  - `preserve_null: boolean?{:luau}` - Decode JSON `null` as `json.null` instead of `nil` when `true`.
+    - default: `false{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `value: any{:luau}` - Decoded Luau value, or `nil` for empty input.
+</details>
+
+### json5
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`PROPERTIES`</u></h4>
+#### null
+Read-only value for JSON `null` (`tostring` returns `"JsonValue.Null"`).
+Shared between `json` and `json5`.
+```luau tooltips
+json5.null: any
+```
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### encode
+Encode a Luau value as JSON text.
+A top-level `nil` encodes as `"null"`, and an empty table encodes as `[]`.
+Inside tables or arrays, use `json.null` (or `json5.null`) for JSON `null` values since Luau tables do not store `nil` entries.
+`json5` also supports `Infinity`, `-Infinity`, and `NaN`.
+```luau tooltips
+-- @hover: (34,51)[export type SerdeEncodeConfig = {
+    pretty_indent: number?,
+    base_indent: number?,
+    sort: boolean?, 
+}]
+json5.encode(value: any, config: SerdeEncodeConfig?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `value: any{:luau}`
+- `config: SerdeEncodeConfig?{:luau}`
+  - `pretty_indent: number?{:luau}` - Indentation style: `0` compact, `1` two spaces, `2` four spaces, `3` tabs.
+    `json` and `json5` default to `0`, and `luau.encode` defaults to `2`.
+  - `base_indent: number?{:luau}` - Starting indentation depth (`0` to `255`).
+    - default: `0{:luau}`
+  - `sort: boolean?{:luau}` - Sort object/table keys alphabetically. Array elements keep their order.
+    - default: `false{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws in `json` when encoding `inf` or `nan`.
+
+</details>
+
+#### decode
+Parse JSON text into a Luau value.
+Decodes `null` as `nil` unless `preserve_null` is enabled.
+```luau tooltips
+-- @hover: (78,99)[export type SerdeJsonDecodeConfig = {
+    preserve_null: boolean?, 
+}]
+json5.decode(json: string | buffer, offset: number?, count: number?, config: SerdeJsonDecodeConfig?): any
+```
+<details open>
+<summary>Parameters</summary>
+- `json: string | buffer{:luau}`
+- `offset: number?{:luau}`
+- `count: number?{:luau}`
+- `config: SerdeJsonDecodeConfig?{:luau}`
+  - `preserve_null: boolean?{:luau}` - Decode JSON `null` as `json.null` instead of `nil` when `true`.
+    - default: `false{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `value: any{:luau}` - Decoded Luau value, or `nil` for empty input.
+</details>
+
+### toml
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### encode
+Encode a table as TOML text.
+```luau tooltips
+toml.encode(object: {[string]: any}): string
+```
+<details open>
+<summary>Parameters</summary>
+- `object: {[string]: any}{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws when encoding `inf` or `nan`.
+
+</details>
+
+#### decode
+Parse TOML text into a table.
+```luau tooltips
+toml.decode(toml: string | buffer): {[string]: any}
+```
+<details open>
+<summary>Parameters</summary>
+- `toml: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `table: {[string]: any}{:luau}` - Decoded table, or `nil` for an empty string.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws with the error name, line, and column on invalid TOML.
+
+</details>
+
+### yaml
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### encode
+Encode a Luau value as YAML text.
+```luau tooltips
+-- @hover: (21,30)[type YamlInput = string | number | boolean | {
+    [string]: YamlInput
+}]
+-- @hover: (40,61)[export type SerdeYamlEncodeConfig = {
+    base_indent: number?, 
+}]
+yaml.encode(object: YamlInput, config: SerdeYamlEncodeConfig?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `object: YamlInput{:luau}`
+- `config: SerdeYamlEncodeConfig?{:luau}`
+  - `base_indent: number?{:luau}` - Number of extra leading spaces to prepend (`0` to `255`).
+    - default: `0{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws when encoding `inf` or `nan`.
+
+</details>
+
+#### decode
+Parse YAML text into a table or string.
+Numbers are returned as strings.
+```luau tooltips
+-- @hover: (70,80)[type YamlOutput = string | {
+    [string]: YamlOutput
+}]
+yaml.decode(yaml: string | buffer, offset: number?, count: number?): YamlOutput
+```
+<details open>
+<summary>Parameters</summary>
+- `yaml: string | buffer{:luau}`
+- `offset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `value: YamlOutput{:luau}` - Decoded table or string, or `nil` for empty input.
+</details>
+
+### luau
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### encode
+Encode a Luau value as valid Luau source code.
+A top-level `nil` encodes as `"nil"`.
+```luau tooltips
+-- @hover: (33,50)[export type SerdeEncodeConfig = {
+    pretty_indent: number?,
+    base_indent: number?,
+    sort: boolean?, 
+}]
+luau.encode(value: any, config: SerdeEncodeConfig?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `value: any{:luau}`
+- `config: SerdeEncodeConfig?{:luau}`
+  - `pretty_indent: number?{:luau}` - Indentation style: `0` compact, `1` two spaces, `2` four spaces, `3` tabs.
+    `json` and `json5` default to `0`, and `luau.encode` defaults to `2`.
+  - `base_indent: number?{:luau}` - Starting indentation depth (`0` to `255`).
+    - default: `0{:luau}`
+  - `sort: boolean?{:luau}` - Sort object/table keys alphabetically. Array elements keep their order.
+    - default: `false{:luau}`
+</details>
+
+### base64
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the exact number of bytes `encode` writes for an input of `len` bytes.
+```luau tooltips
+base64.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+
+#### encode
+Base64-encode `src` into `dest`.
+```luau tooltips
+base64.encode(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of encoded bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` cannot hold `calcSize` bytes.
+
+</details>
+
+#### decode
+Decode Base64 data from `src` into `dest`.
+```luau tooltips
+base64.decode(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decoded bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` cannot hold the decoded bytes.
+
+</details>
+
+### gzip
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the max output buffer size in bytes needed to compress an input of `len` bytes.
+```luau tooltips
+gzip.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `len` is too large.
+
+</details>
+
+#### compress
+Compress `src` into `dest`.
+```luau tooltips
+gzip.compress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?, level: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### decompress
+Decompress `src` into `dest`.
+```luau tooltips
+gzip.decompress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### createCompressor
+Create a streaming compressor that writes compressed bytes into `output`.
+```luau tooltips
+-- @link: (31,42)[../objects/BufferArray]
+-- @link: (61,74)[../objects/DeflateStream]
+gzip.createCompressor(output: BufferArray, level: number?): DeflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `output: BufferArray{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+
+#### createDecompressor
+Create a streaming decompressor that reads compressed bytes from `input`.
+```luau tooltips
+-- @link: (32,43)[../objects/BufferArray]
+-- @link: (46,59)[../objects/InflateStream]
+gzip.createDecompressor(input: BufferArray): InflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `input: BufferArray{:luau}`
+</details>
+
+### flate
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the max output buffer size in bytes needed to compress an input of `len` bytes.
+```luau tooltips
+flate.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `len` is too large.
+
+</details>
+
+#### compress
+Compress `src` into `dest`.
+```luau tooltips
+flate.compress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?, level: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### decompress
+Decompress `src` into `dest`.
+```luau tooltips
+flate.decompress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### createCompressor
+Create a streaming compressor that writes compressed bytes into `output`.
+```luau tooltips
+-- @link: (32,43)[../objects/BufferArray]
+-- @link: (62,75)[../objects/DeflateStream]
+flate.createCompressor(output: BufferArray, level: number?): DeflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `output: BufferArray{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+
+#### createDecompressor
+Create a streaming decompressor that reads compressed bytes from `input`.
+```luau tooltips
+-- @link: (33,44)[../objects/BufferArray]
+-- @link: (47,60)[../objects/InflateStream]
+flate.createDecompressor(input: BufferArray): InflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `input: BufferArray{:luau}`
+</details>
+
+### zlib
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the max output buffer size in bytes needed to compress an input of `len` bytes.
+```luau tooltips
+zlib.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `len` is too large.
+
+</details>
+
+#### compress
+Compress `src` into `dest`.
+```luau tooltips
+zlib.compress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?, level: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### decompress
+Decompress `src` into `dest`.
+```luau tooltips
+zlib.decompress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### createCompressor
+Create a streaming compressor that writes compressed bytes into `output`.
+```luau tooltips
+-- @link: (31,42)[../objects/BufferArray]
+-- @link: (61,74)[../objects/DeflateStream]
+zlib.createCompressor(output: BufferArray, level: number?): DeflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `output: BufferArray{:luau}`
+- `level: number?{:luau}` - Compression level from `1` to `9`.
+  - default: `6{:luau}`
+</details>
+
+#### createDecompressor
+Create a streaming decompressor that reads compressed bytes from `input`.
+```luau tooltips
+-- @link: (32,43)[../objects/BufferArray]
+-- @link: (46,59)[../objects/InflateStream]
+zlib.createDecompressor(input: BufferArray): InflateStream
+```
+<details open>
+<summary>Parameters</summary>
+- `input: BufferArray{:luau}`
+</details>
+
+### zstd
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the max output buffer size in bytes needed to compress an input of `len` bytes.
+```luau tooltips
+zstd.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `len` is too large.
+
+</details>
+
+#### compress
+Compress `src` into `dest`.
+```luau tooltips
+zstd.compress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?, level: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+- `level: number?{:luau}` - Compression level from `-131072` to `22`.
+  - default: `3{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### decompress
+Decompress `src` into `dest`.
+```luau tooltips
+zstd.decompress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+### lz4
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### calcSize
+Get the max output buffer size in bytes needed to compress `len` input bytes with raw LZ4.
+```luau tooltips
+lz4.calcSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `len` is too large.
+
+</details>
+
+#### compress
+Compress `src` with raw LZ4 into `dest`.
+```luau tooltips
+lz4.compress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `no space` if `dest` is too small.
+
+</details>
+
+#### decompress
+Decompress raw LZ4 data from `src` into `dest`.
+```luau tooltips
+lz4.decompress(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `Failed` if the input is truncated or corrupt.
+
+</details>
+
+#### calcFrameSize
+Get the max output buffer size in bytes needed to compress `len` input bytes as an LZ4 frame.
+```luau tooltips
+lz4.calcFrameSize(len: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}`
+</details>
+
+#### compressFrame
+Compress `src` as an LZ4 frame into `dest`.
+The first 4 bytes of the output store the uncompressed size.
+```luau tooltips
+lz4.compressFrame(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?, level: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+- `level: number?{:luau}` - Compression level (`0` or higher).
+  - default: `4{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of compressed bytes written to `dest`.
+</details>
+
+#### decompressFrame
+Decompress an LZ4 frame from `src` into `dest`.
+Expects the first 4 bytes of `src` to contain the uncompressed size.
+```luau tooltips
+lz4.decompressFrame(dest: buffer, destOffset: number, src: string | buffer, srcOffset: number, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written to `dest`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `invalid header` if the frame header is truncated or invalid.
+
+</details>

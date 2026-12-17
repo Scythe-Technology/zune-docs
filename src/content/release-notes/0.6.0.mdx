@@ -1,0 +1,213 @@
+# 0.6.0
+
+import { Image, Callout } from 'nextra/components'
+import LOGO_TAG from '../../../public/logo-tag.png'
+
+Total of **137** commits, **90,610** added & **57,572** removed lines.
+
+<sub>Additional uncounted commits were made across zune dependencies maintained by **Scythe-Technology** specifically for this release.</sub>
+
+---
+
+This release splits zune into a smaller native Zig core (`zune.*`), a Luau standard library (`@zune/*`), and CLI commands written in Luau.
+
+Six new built-in libraries join the core runtime: [`ascii`](/docs/v0.6.x/api/ascii), [`config`](/docs/v0.6.x/api/config), [`debug`](/docs/v0.6.x/api/debug), [`fmt`](/docs/v0.6.x/api/fmt), [`gpio`](/docs/v0.6.x/api/gpio), and [`hash`](/docs/v0.6.x/api/hash) — alongside a refreshed logo.
+
+<Image src={LOGO_TAG} className="text-center mx-auto pt-10 pb-2" width={256} height={256} alt="zune logo" />
+
+Higher-level helpers now ship as a standard library (`@zune/*`) written in Luau instead of being built into the runtime. The `require` idea for zune is that every `require()` points directly to a real or bundled Luau file, with no injected aliases, custom paths, or VFS. Built-in globals stay focused on lower-level native APIs, while shipping `@zune/*` as Luau files. This keeps things flexible, customizable, and avoids bloating bundled builds.
+
+The same idea goes for the CLI. Most commands were removed from the native binary, leaving mostly just `zune run` (plus `help` and `info`), with the rest moved to Luau scripts in `lib/cmd`:
+
+- <Badge variant="builtin">BUILT-IN</Badge> Compiled into the native binary. Works on its own without the standard library.
+- <Badge variant="standard">STANDARD</Badge> New in `0.6.0` (`0.5.x` never shipped a standard library). Luau scripts in `lib/cmd` next to the binary that run on zune itself and can be replaced or extended.
+
+| Command | 0.5.x | 0.6.0 | Notes / Alternative |
+| --- | --- | --- | --- |
+| [`zune run`](/docs/v0.6.x/commands/run) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="builtin">BUILT-IN</Badge> | Core entrypoint for running Luau files and workspace scripts. |
+| [`zune test`](/docs/v0.6.x/commands/test) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Removed from native binary. Now an alias for `zune run` (use `@zune/testing`). |
+| [`zune eval`](/docs/v0.6.x/commands/eval) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau (aliases: `-e`, `--eval`). |
+| [`zune debug`](/docs/v0.6.x/commands/debug) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau over the new IPC v1 protocol (`@zune/ipc`). |
+| [`zune bundle`](/docs/v0.6.x/commands/bundle) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau. |
+| [`zune setup`](/docs/v0.6.x/commands/setup) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau with Luau v2 type solver config. |
+| [`zune repl`](/docs/v0.6.x/commands/repl) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau, sharing the debugger's terminal editor. |
+| [`zune init`](/docs/v0.6.x/commands/init) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau with `package.luau` and `.config.luau` starter files. |
+| [`zune luau`](/docs/v0.6.x/commands/luau) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="standard">STANDARD</Badge> | Rewritten in Luau (`version` and `list-fflags`). |
+| [`zune help`](/docs/v0.6.x/commands/help) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="builtin">BUILT-IN</Badge> | Lists both built-in and standard commands (aliases: `-h`, `--help`). |
+| [`zune info`](/docs/v0.6.x/commands/info) | <Badge variant="builtin">BUILT-IN</Badge> | <Badge variant="builtin">BUILT-IN</Badge> | Shows runtime info (aliases: `--version`, `version` — `-V` was removed). |
+| [`zune watch`](/docs/v0.6.x/commands/watch) | — | <Badge variant="standard">STANDARD</Badge> | New. Auto-restarts a script when loaded files change. |
+| [`zune package`](/docs/v0.6.x/commands/package) | — | <Badge variant="standard">STANDARD</Badge> | New. Installs, fetches, and builds dependencies from `package.luau`. |
+| [`zune bdump`](/docs/v0.6.x/commands/bdump) | <Badge variant="builtin">BUILT-IN</Badge> (`bundle --read`) | <Badge variant="standard">STANDARD</Badge> | Split out from `bundle --read` into its own Luau command for inspecting bundled executables. |
+| [`zune upgrade`](/docs/v0.6.x/commands/upgrade) | — | <Badge variant="standard">STANDARD</Badge> | New. Upgrades or reverts a managed zune installation. |
+
+## Breaking Changes
+
+<Callout type="warning">
+Most APIs in `0.6.0` are not backwards compatible with `0.5.x`. See the [v0.6.x documentation](/docs/v0.6.x) for updated guides and API references.
+</Callout>
+
+- **FFI renamed to `c`:** `zune.ffi` is now [`zune.c`](/docs/v0.6.x/api/c), switching from `tinycc` to `libwire` (no built-in C compiler).
+- **Low-level handles in `fs`, `io`, and `net`:** Files, directories, and sockets now use [`Dir`](/docs/v0.6.x/objects/Dir), [`File`](/docs/v0.6.x/objects/File), and [`Socket`](/docs/v0.6.x/objects/Socket). `io.cwd()` returns a `Dir`, and higher-level helpers moved to `@zune/fs` and `@zune/net/http`.
+- **Removed libraries:** `sqlite` and `serde.brotli` have been removed.
+- **Testing moved to `@zune/testing`:** `describe`, `test`, and `expect` moved out of `zune.testing` into `@zune/testing`, and `zune test` is now just an alias for `zune run`.
+- **Explicit `@zune` alias:** zune no longer adds `@zune` automatically. It is now set up in `.config.luau` or `.luaurc` (handled for you by `zune init` and `zune package`).
+- **`zune.toml` layout:** Config section and field names changed (see [Configuration](/docs/v0.6.x/configuration)).
+- **Required files must return a value:** Modules loaded with `require()` now need an explicit return (even `return nil`).
+
+## New Platform Targets
+
+Added `6` new targets, bringing the total to `18` supported targets:
+
+- **OpenBSD:** `openbsd-x86_64`, `openbsd-aarch64`, `openbsd-riscv64`
+- **NetBSD:** `netbsd-x86_64`, `netbsd-aarch64`, `netbsd-riscv64`
+
+Release archives now include the ABI in their filenames. Note that these new targets compile and run `zune`, but are not tested in CI and should be considered experimental.
+
+## Runtime & CLI
+
+- Switched the async event loop from `libxev` to `zio`.
+- Upgraded to **Zig `0.17.1`** and **Luau `0.750`**.
+- Native code generation (NCG) is enabled by default on supported targets.
+- Segmentation faults now print a Luau stack trace.
+- `print` is always overridden and uses the formatter when formatting is enabled.
+- `zune help` automatically discovers and lists both built-in and standard commands in `lib/cmd`.
+
+### Debugger & Watch
+
+The debugger was rewritten in Luau on top of zune's new IPC v1 protocol (`@zune/ipc`).
+
+- Supports breakpoints, stepping, and running expressions with access to locals, globals, and upvalues.
+- Supports editing locals, upvalues, globals, and table fields while paused.
+- Supports debugging worker threads and viewing loaded modules and memory per module.
+- Added `--ipc-debug` (full debugger control) and `--ipc-inspect` (read-only inspection while running) to [`zune run`](/docs/v0.6.x/commands/run).
+- Added [`zune watch`](/docs/v0.6.x/commands/watch) to auto-restart a script whenever it or any required file changes.
+
+```sh
+zune debug src/main.luau
+(dbg-start) › break src/main.luau:10
+(dbg-start) › run
+```
+
+A [DAP server & VSCode extension](https://github.com/Sythivo/zune-debugger-vscode) is available using the new IPC v1 protocol.
+
+### REPL
+
+[`zune repl`](/docs/v0.6.x/commands/repl) was rewritten in Luau and shares the same terminal editor and command history as the debugger.
+
+### Configuration & Editor Setup
+
+Updated [`zune.toml`](/docs/v0.6.x/configuration) and editor tooling:
+
+- Renamed sections: `[runtime.debug]` → `[runtime]`, `[runtime.luau.options]` → `[runtime.luau]`, `[resolvers.formatter]` → `[format]`, and `[features.builtin]` → `[runtime.features]`.
+- Added `format.sorted` and `runtime.luau.default_ncg`.
+- [`zune setup`](/docs/v0.6.x/commands/setup) now writes editor configs with the Luau v2 type solver enabled.
+
+## New Built-in Libraries
+
+| Library | Summary |
+| --- | --- |
+| [`zune.ascii`](/docs/v0.6.x/api/ascii) | Case-insensitive ASCII checks and comparisons, plus single-byte helpers (`isDigit`, `isWhitespace`, `isHex`, `toLower`, `toUpper`, etc.). |
+| [`zune.config`](/docs/v0.6.x/api/config) | Read active runtime settings (`get`) and load or parse `zune.toml` files from commands. |
+| [`zune.debug`](/docs/v0.6.x/api/debug) | Extra debugging helpers like `debug.dumpStacktrace` (formatted stack traces) and `debug.source`. |
+| [`zune.fmt`](/docs/v0.6.x/api/fmt) | Pretty-printing (`fmt.format`, moved from `io.format`) and live formatter settings like `fmt.setSorted`. |
+| [`zune.gpio`](/docs/v0.6.x/api/gpio) | Linux-only access to GPIO chips and digital input/output pins. |
+| [`zune.hash`](/docs/v0.6.x/api/hash) | Fast non-cryptographic 32-bit hashes and checksums: `crc32`, `crc32c`, `adler32`, `fnv1a32` (supports streaming), `xxhash32`, `murmur32` (seeded), and `cityhash32`. |
+
+## Library Updates
+
+### File System (`fs`)
+
+- Core file system APIs now work through [`Dir`](/docs/v0.6.x/objects/Dir), [`File`](/docs/v0.6.x/objects/File), and [`FileMemoryMap`](/docs/v0.6.x/objects/FileMemoryMap) handles, with higher-level helpers moved to `@zune/fs`.
+- Replaced `Dir:entries` with [`Dir:iterate`](/docs/v0.6.x/objects/Dir#iterate) (`DirIterator`).
+- `Dir:access` now returns a `boolean`.
+- `stat` now includes `inode` and `nlink`.
+- Added `Dir:hardLink`, `fs.createTempDir`, and `fs.path.parse`.
+- `symLink` falls back to a blocking call on Windows.
+
+### Standard I/O (`io`)
+
+- Added [`io.createBufferArray`](/docs/v0.6.x/api/io#createbufferarray) (`BufferArray`) with `dropFront` and `dupe`.
+- Added [`io.createPipe`](/docs/v0.6.x/api/io#createpipe).
+- Deprecated `createBufferSink` and `createFixedBufferStream` in `@zune/io`. Use `createReader` / `createWriter` (streaming) and `createPosReader` / `createPosWriter` (read/write at an offset) instead.
+- Fixed `io.terminal` crashes on Linux glibc.
+
+### C FFI (`c`)
+
+<sub>Renamed from `ffi`.</sub>
+
+Switched from `tinycc` to `libwire` so you can call native C functions directly without bundling a C compiler.
+
+- `c.dlopen` now only takes a library path. Look up functions with `lib:getSymbol()` and wrap them with `c.fn()`.
+- `c.struct` now accepts an optional alignment argument.
+- Added `c.getLuaApi` and `c.loadLuaModule` for loading native C Luau modules.
+- Added `bool`, `usize`, `isize`, `c_int`, `c_uint`, `c_long`, and `c_ulong` to `c.types`.
+
+```luau
+local c = zune.c
+
+local lib = c.dlopen("./libsample.so")
+local add = c.fn(c.types.int32, { c.types.int32, c.types.int32 }, lib:getSymbol("add"))
+
+print(add(20, 5)) -- 25
+```
+
+### Cryptography (`crypto`)
+
+- **Post-quantum:** Added `crypto.kem` (ML-KEM `512`/`768`/`1024` and hybrids `MlKem768X25519`, `MlKem768P256`, `MlKem1024P384`) and `crypto.mldsa` (`MlDsa44`, `MlDsa65`, `MlDsa87`).
+- **Elliptic curves & KDF:** Added `crypto.ed25519`, `crypto.x25519`, `crypto.hkdf`, and `crypto.timingSafeEql`.
+- **AEAD:** Added `aes_ccm`, `aes_gcm_siv`, `aes_siv`, and `ascon` alongside the existing ciphers.
+- **TLS (not tied to sockets):** Replaced `tls.setupClient`/`setupServer` with `tls.createClient`/`createServer` so TLS works on raw buffers instead of only sockets. Also added `alpn`, `bundleFromMemory`, `keyPairFromMemory`, and `insecure_skip_verify`.
+
+### Network (`net`)
+
+- [`Socket`](/docs/v0.6.x/objects/Socket) gained `localAddress`, `peerAddress`, and timeouts on `accept`, `connectAddress`, and `connectUnix`.
+- `net.getAddressList` yields instead of blocking when called inside a yieldable coroutine.
+- HTTP client, server, and WebSocket moved to `@zune/net/http` (built on `@zune/net/Stream`):
+  - Bodies over 1 GiB use `BufferArray`, and you can pass a `BufferArray` directly as a request or response body.
+  - Client responses now return `{ ok, code, reason, headers, body }`.
+
+### Serialization & Compression (`serde`)
+
+- Added streaming `flate`/`gzip`/`zlib` with `createCompressor` and `createDecompressor` (`DeflateStream` / `InflateStream`).
+- Added `serde.luau.encode` to turn Luau values back into Luau code.
+- `serde.json` and `serde.yaml` now accept `buffer` inputs, and gained `base_indent` (JSON & YAML) and `sort` (JSON & Luau).
+- Base64 and compression functions now write straight into a `buffer` you pass in.
+- Removed `serde.brotli`.
+
+### Memory (`mem`)
+
+- Added 64-bit integer (`readu64`, `writeu64`, `readi64`, `writei64`), half-float (`readf16`, `writef16`, `readbf16`, `writebf16`), and vector (`f32x2`, `f32x3`) read/write helpers. 64-bit reads error if the value doesn't fit safely in a Luau number.
+- `mem.slice` now returns the same buffer if you slice the full length. Use `mem.sliceCopy` if you always want a copy.
+- Renamed `trimLeft` / `trimRight` to `trimStart` / `trimEnd`.
+- Added `CPointer:address`, and `CPointer:span` no longer stores a size.
+
+### Luau (`luau`)
+
+- Added `luau.sync` to run a function without allowing it to yield, and `luau.garbagecollect(true)` to run one step of the garbage collector instead of a full cycle.
+- Added `luau.fflag.get`, `set`, and `list` (plus [`zune luau list-fflags`](/docs/v0.6.x/commands/luau)).
+- `luau.parse` now returns 0-based `span_start` and `span_stop` vectors `(column, line, 0)` for AST locations.
+
+### Task, Thread, Time & Process
+
+- **Task:** Added `task.limit` to cap how long a thread can run before timing out. `task.defer` and `task.delay` can also resume an already-running thread when no extra arguments are passed.
+- **Thread:** Added `createMutex`, `createHardMutex`, `createLane`, and `createValue` so worker threads can share locks, queues, and values by name. Also added `tryReceive` on `zune.thread`, `Thread`, and `ThreadLane` to check for messages without yielding.
+- **Time:** Added `time.instant.diff` and `time.instant.elapsed`.
+- **Process:** Added `process.memoryUsage`, an optional signal name on `ProcessChild:kill` (defaults to `"TERM"`), and `"TERM"` support in `process.onSignal`.
+
+### Testing & Require
+
+- **Testing:** The test runner moved to `@zune/testing` (bringing back callsite line numbers in failure traces), while `zune.testing` tracks the low-level test counters and hooks. Because the testing library and its backing state are always enabled whenever you use them, the runtime no longer needs a separate testing mode. [`zune test`](/docs/v0.6.x/commands/test) is now just an alias for `zune run`, so you can run test files with either command:
+
+```luau
+local testing = require("@zune/testing")
+
+local describe = testing.describe
+local expect = testing.expect
+local test = testing.test
+```
+
+- **Require:** Required modules must return a value (even `nil`). `@zune/...` is resolved through `.config.luau` or `.luaurc` (having both in the same folder is an error).
+
+## Final Notes
+
+If you find any bugs or issues, please report them on the [GitHub issue tracker](https://github.com/Scythe-Technology/zune/issues).

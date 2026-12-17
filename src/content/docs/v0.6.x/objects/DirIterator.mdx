@@ -1,0 +1,63 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# DirIterator
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Iterates over the entries of a directory opened with `iterate = true`.
+
+```luau
+local dir = zune.io.cwd():openDir(".", { iterate = true })
+local iter = dir:iterate()
+while true do
+    local entry = iter:next()
+    if not entry then
+        break
+    end
+    print(entry.name, entry.kind)
+end
+iter:close()
+dir:close()
+```
+
+## Methods
+### next
+Get the next directory entry.
+```luau tooltips
+-- @hover: (10,24)[export type DescriptorKind = 
+    | "block_device"
+    | "character_device"
+    | "directory"
+    | "named_pipe"
+    | "sym_link"
+    | "file"
+    | "unix_domain_socket"
+    | "whiteout"
+    | "door"
+    | "event_port"
+    | "unknown"
+
+export type DirectoryEntry = {
+    name: string,
+    kind: DescriptorKind, 
+}]
+:next(): DirectoryEntry?
+```
+<details open>
+<summary>Returns</summary>
+- `entry: DirectoryEntry?{:luau}` - Next directory entry, or `nil` when all entries have been read.
+  - `name: string{:luau}`
+  - `kind: DescriptorKind{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### close
+```luau tooltips
+:close(): ()
+```

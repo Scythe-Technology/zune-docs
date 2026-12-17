@@ -1,0 +1,516 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Dir
+extends [`Descriptor{:luau}`](../objects/Descriptor)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+An open directory handle used as the root for relative file system operations.
+
+```luau
+local dir = zune.io.cwd()
+local st = dir:statFile("zune.toml")
+print(st.kind, st.size)
+```
+
+## Methods
+### openDir
+Open a subdirectory at `path` relative to this directory.
+```luau tooltips
+-- @hover: (39,53)[export type OpenDirOptions = {
+    iterate: boolean?,
+    follow_symlinks: boolean?, 
+}]
+-- @link: (57,60)[../objects/Dir]
+:openDir(path: string | buffer, opts: OpenDirOptions?): Dir
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `opts: OpenDirOptions?{:luau}`
+  - `iterate: boolean?{:luau}` - Enable iterating entries with `Dir:iterate`.
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when opening the directory.
+    - default: `true{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### openFile
+Open a file at `path` relative to this directory.
+```luau tooltips
+-- @hover: (40,55)[export type OpenFileOptions = {
+    mode: string?,
+    follow_symlinks: boolean?,
+    allow_directory: boolean?,
+    nonblocking: boolean?,
+    path_only: boolean?,
+    allow_ctty: boolean?,
+    resolve_beneath: boolean?, 
+}]
+-- @link: (59,63)[../objects/File]
+:openFile(path: string | buffer, opts: OpenFileOptions?): File
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `opts: OpenFileOptions?{:luau}`
+  - `mode: string?{:luau}` - Access mode: `"r"` (read), `"w"` (write), or `"rw"` (read/write).
+    Defaults to read-only.
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when opening the file.
+    - default: `true{:luau}`
+  - `allow_directory: boolean?{:luau}` - Allow opening a directory path as a file descriptor.
+    - default: `true{:luau}`
+  - `nonblocking: boolean?{:luau}` - Open the descriptor in non-blocking mode.
+    - default: `true{:luau}`
+  - `path_only: boolean?{:luau}` - Open a path-only descriptor without read or write access to file contents.
+  - `allow_ctty: boolean?{:luau}` - Allow opening a terminal device.
+  - `resolve_beneath: boolean?{:luau}` - Prevent paths from resolving outside this directory.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### copyFile
+Copy the file at `srcPath` to `destPath` inside `destDir`.
+```luau tooltips
+-- @hover: (84,99)[export type CopyFileOptions = {
+    permissions: number?,
+    make_path: boolean?,
+    replace: boolean?, 
+}]
+-- @link: (46,49)[../objects/Dir]
+:copyFile(srcPath: string | buffer, destDir: Dir, destPath: string | buffer, opts: CopyFileOptions): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `srcPath: string | buffer{:luau}`
+- `destDir: Dir{:luau}`
+- `destPath: string | buffer{:luau}`
+- `opts: CopyFileOptions{:luau}`
+  - `permissions: number?{:luau}` - Permission bits to apply to the copied file.
+  - `make_path: boolean?{:luau}` - Create missing parent directories at the destination.
+  - `replace: boolean?{:luau}` - Overwrite the destination file if it already exists.
+    - default: `true{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setFilePermissions
+Update the permission bits of the entry at `path`.
+```luau tooltips
+-- @hover: (64,82)[export type FileResolveOptions = {
+    follow_symlinks: boolean?, 
+}]
+:setFilePermissions(path: string | buffer, mode: number, opts: FileResolveOptions?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `mode: number{:luau}` - Permission bits.
+- `opts: FileResolveOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when resolving the path.
+    Defaults to `true` for most operations, and `false` for `hardLink`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setFileOwner
+Update the owner and group IDs of the entry at `path`.
+```luau tooltips
+-- @hover: (74,92)[export type FileResolveOptions = {
+    follow_symlinks: boolean?, 
+}]
+:setFileOwner(path: string | buffer, owner: number, group: number, opts: FileResolveOptions?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `owner: number{:luau}` - User ID.
+- `group: number{:luau}` - Group ID.
+- `opts: FileResolveOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when resolving the path.
+    Defaults to `true` for most operations, and `false` for `hardLink`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setFileTimestamps
+Set the last-accessed and last-modified timestamps of `path`, in nanoseconds.
+```luau tooltips
+-- @hover: (93,111)[export type FileResolveOptions = {
+    follow_symlinks: boolean?, 
+}]
+:setFileTimestamps(path: string | buffer, accessedTime: number, modifiedTime: number, opts: FileResolveOptions?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `accessedTime: number{:luau}`
+- `modifiedTime: number{:luau}`
+- `opts: FileResolveOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when resolving the path.
+    Defaults to `true` for most operations, and `false` for `hardLink`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### statFile
+Get file info and nanosecond timestamps for the entry at `path`.
+```luau tooltips
+-- @hover: (40,58)[export type FileResolveOptions = {
+    follow_symlinks: boolean?, 
+}]
+-- @hover: (62,76)[export type DescriptorKind = 
+    | "block_device"
+    | "character_device"
+    | "directory"
+    | "named_pipe"
+    | "sym_link"
+    | "file"
+    | "unix_domain_socket"
+    | "whiteout"
+    | "door"
+    | "event_port"
+    | "unknown"
+
+export type DescriptorStat = {
+    kind: DescriptorKind,
+    mode: number,
+    inode: number,
+    nlink: number,
+    block_size: number,
+    changed_at: number,
+    modified_at: number,
+    accessed_at: number,
+    size: number, 
+}]
+:statFile(path: string | buffer, opts: FileResolveOptions?): DescriptorStat
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `opts: FileResolveOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when resolving the path.
+    Defaults to `true` for most operations, and `false` for `hardLink`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### symLink
+Create a symbolic link at `sym_link` pointing to `target`.
+```luau tooltips
+-- @hover: (68,88)[export type CreateSymLinkOptions = {
+    is_directory: boolean?, 
+}]
+:symLink(target: string | buffer, sym_link: string | buffer, opts: CreateSymLinkOptions?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `target: string | buffer{:luau}`
+- `sym_link: string | buffer{:luau}`
+- `opts: CreateSymLinkOptions?{:luau}`
+  - `is_directory: boolean?{:luau}` - Required on Windows when the symlink target is a directory.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### hardLink
+Create a hard link at `newPath` in `newDir` pointing to `oldPath`.
+```luau tooltips
+-- @hover: (82,100)[export type FileResolveOptions = {
+    follow_symlinks: boolean?, 
+}]
+-- @link: (45,48)[../objects/Dir]
+:hardLink(oldPath: string | buffer, newDir: Dir, newPath: string | buffer, opts: FileResolveOptions?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `oldPath: string | buffer{:luau}`
+- `newDir: Dir{:luau}`
+- `newPath: string | buffer{:luau}`
+- `opts: FileResolveOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when resolving the path.
+    Defaults to `true` for most operations, and `false` for `hardLink`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### readLink
+Write the target path of the symbolic link at `path` into `dest`.
+```luau tooltips
+:readLink(path: string | buffer, dest: buffer, destOffset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if `dest` is too small.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### access
+Check whether `path` exists and has the requested permissions.
+```luau tooltips
+-- @hover: (38,54)[export type DirAccessOptions = {
+    follow_symlinks: boolean?,
+    read: boolean?,
+    write: boolean?,
+    execute: boolean?, 
+}]
+:access(path: string | buffer, opts: DirAccessOptions?): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `opts: DirAccessOptions?{:luau}`
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when checking access.
+    - default: `true{:luau}`
+  - `read: boolean?{:luau}` - Require read permission when `true`. Omitted skips this check.
+  - `write: boolean?{:luau}` - Require write permission when `true`. Omitted skips this check.
+  - `execute: boolean?{:luau}` - Require execute permission when `true`. Omitted skips this check.
+</details>
+
+### realPathFile
+Write the resolved absolute path of `path` into `dest`.
+```luau tooltips
+:realPathFile(path: string | buffer, dest: buffer, destOffset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if `dest` is too small.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### createDir
+Create a single directory at `path`.
+```luau tooltips
+:createDir(path: string | buffer, mode: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `mode: number?{:luau}` - Permission bits. Defaults to the platform's default directory mode.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if `path` already exists or its parent directory is missing.
+
+</details>
+
+### createFile
+Create or open a file at `path` for writing.
+```luau tooltips
+-- @hover: (42,59)[export type CreateFileOptions = {
+    read: boolean?,
+    truncate: boolean?,
+    exclusive: boolean?,
+    nonblocking: boolean?,
+    resolve_beneath: boolean?,
+    permissions: number?, 
+}]
+-- @link: (63,67)[../objects/File]
+:createFile(path: string | buffer, opts: CreateFileOptions?): File
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+- `opts: CreateFileOptions?{:luau}`
+  - `read: boolean?{:luau}` - Open the created file for reading as well as writing.
+    - default: `false{:luau}`
+  - `truncate: boolean?{:luau}` - Clear the file to 0 bytes if it already exists.
+    - default: `true{:luau}`
+  - `exclusive: boolean?{:luau}` - Fail if a file already exists at the target path.
+    - default: `false{:luau}`
+  - `nonblocking: boolean?{:luau}` - Open the descriptor in non-blocking mode.
+    - default: `false{:luau}`
+  - `resolve_beneath: boolean?{:luau}` - Prevent paths from resolving outside this directory.
+  - `permissions: number?{:luau}` - File permission bits. Defaults to the platform's default file mode.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### createDirPath
+Create a directory at `path`, including any missing parent directories.
+```luau tooltips
+:createDirPath(path: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### rename
+Move or rename `oldPath` to `newPath` in `newDir`, overwriting the destination if it exists.
+```luau tooltips
+-- @link: (43,46)[../objects/Dir]
+:rename(oldPath: string | buffer, newDir: Dir, newPath: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `oldPath: string | buffer{:luau}`
+- `newDir: Dir{:luau}`
+- `newPath: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### renamePreserve
+Move or rename `oldPath` to `newPath` in `newDir`, failing if the destination already exists.
+```luau tooltips
+-- @link: (51,54)[../objects/Dir]
+:renamePreserve(oldPath: string | buffer, newDir: Dir, newPath: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `oldPath: string | buffer{:luau}`
+- `newDir: Dir{:luau}`
+- `newPath: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the destination already exists.
+
+</details>
+
+### deleteFile
+Delete the file at `path`.
+```luau tooltips
+:deleteFile(path: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### deleteDir
+Delete an empty directory at `path`.
+```luau tooltips
+:deleteDir(path: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the directory is not empty or does not exist.
+
+</details>
+
+### deleteTree
+Recursively delete the directory at `path` and all of its contents.
+```luau tooltips
+:deleteTree(path: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### iterate
+Create an iterator over this directory's entries.
+```luau tooltips
+-- @link: (13,24)[../objects/DirIterator]
+:iterate(): DirIterator
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the directory was not opened with `iterate = true`.
+
+</details>

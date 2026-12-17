@@ -1,0 +1,56 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Debug
+`zune.debug`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Access zune's verbose debugging utilities.
+
+## Functions
+### dumpStacktrace
+Format the call stack starting at `level` as a single string.
+```luau tooltips
+dumpStacktrace(level: number, limit: number?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `level: number{:luau}` - Starting stack frame level (0-based).
+- `limit: number?{:luau}` - Maximum number of frames to include.
+</details>
+<details open>
+<summary>Returns</summary>
+- `trace: string{:luau}` - Formatted stack trace string, or `""` when `limit` is `0`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if `level` is negative.
+
+</details>
+
+### source
+Get the source file path of the stack frame at `level`.
+```luau tooltips
+source(level: number?): string?
+```
+<details open>
+<summary>Parameters</summary>
+- `level: number?{:luau}` - Stack frame level to inspect.
+  - default: `1{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `path: string?{:luau}` - Source file path, or `nil` if the frame has no `@` file source.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if `level` is negative.
+
+</details>

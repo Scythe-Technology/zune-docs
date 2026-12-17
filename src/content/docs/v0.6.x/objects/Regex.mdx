@@ -1,0 +1,153 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Regex
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A compiled PCRE2 regular expression pattern.
+
+```luau
+local re = zune.regex.create("(\\w+)=(\\d+)")
+local m = re:search("port=8080")
+if m then
+    print(m[2].string, m[3].string) -- "port", "8080"
+end
+```
+
+## Methods
+### match
+Match the pattern against the entire `input`.
+```luau tooltips
+-- @hover: (34,44)[export type RegexMatch = {
+    string: string,
+    index: number,
+    name: string?, 
+}]
+:match(input: string | buffer): {RegexMatch}?
+```
+<details open>
+<summary>Parameters</summary>
+- `input: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `matches: {RegexMatch}?{:luau}` - Full match and capture groups, or `nil` if `input` does not match.
+</details>
+
+### search
+Search anywhere in `input` for the first match.
+```luau tooltips
+-- @hover: (35,45)[export type RegexMatch = {
+    string: string,
+    index: number,
+    name: string?, 
+}]
+:search(input: string | buffer): {RegexMatch}?
+```
+<details open>
+<summary>Parameters</summary>
+- `input: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `matches: {RegexMatch}?{:luau}` - First match and its capture groups, or `nil` if not found.
+</details>
+
+### captures
+Collect captured matches from `input`, where each entry begins with the full match followed by its capture groups.
+```luau tooltips
+-- @hover: (56,66)[export type RegexMatch = {
+    string: string,
+    index: number,
+    name: string?, 
+}]
+:captures(input: string | buffer, global: boolean?): {{RegexMatch}}
+```
+<details open>
+<summary>Parameters</summary>
+- `input: string | buffer{:luau}`
+- `global: boolean?{:luau}` - Collect all matches when `true`, or only the first match when `false`.
+  - default: `false{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `matches: {{RegexMatch}}{:luau}` - List of match groups.
+</details>
+
+### split
+Split `input` around matches of the pattern.
+```luau tooltips
+:split(input: string | buffer, global: boolean?): {string}
+```
+<details open>
+<summary>Parameters</summary>
+- `input: string | buffer{:luau}`
+- `global: boolean?{:luau}` - Split on all matches when `true`, or only the first match when `false`.
+  - default: `false{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `parts: {string}{:luau}` - Split strings.
+</details>
+
+### isMatch
+Check whether the entire `input` matches the pattern.
+```luau tooltips
+:isMatch(input: string | buffer): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `input: string | buffer{:luau}`
+</details>
+
+### format
+Format the first match in `str` using the template `format`.
+```luau tooltips
+:format(str: string, format: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `str: string{:luau}`
+- `format: string{:luau}` - Template string where `$0` is the full match and `$1`, `$2`, ... are capture groups.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Regex Error</h4>
+
+</details>
+
+### replace
+Replace the first match in `str` with `replacement`.
+```luau tooltips
+:replace(str: string, replacement: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `str: string{:luau}`
+- `replacement: string{:luau}` - Replacement string where `$0` is the full match and `$1`, `$2`, ... are capture groups.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Regex Error</h4>
+
+</details>
+
+### replaceAll
+Replace all matches in `str` with `replacement`.
+```luau tooltips
+:replaceAll(str: string, replacement: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `str: string{:luau}`
+- `replacement: string{:luau}` - Replacement string where `$0` is the full match and `$1`, `$2`, ... are capture groups.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Regex Error</h4>
+
+</details>

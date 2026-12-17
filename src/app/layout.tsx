@@ -17,6 +17,7 @@ import LOGO_LIGHT from "../../public/logo-light.svg";
 import LOGO from "../../public/logo.svg";
 
 import TooltipHover from "./components/TooltipHover";
+import ScopedSearch from "./components/ScopedSearch";
 
 export default async function ({ children, ...props }) {
     const navbar = (
@@ -27,6 +28,7 @@ export default async function ({ children, ...props }) {
             </>}
             projectLink="https://github.com/Scythe-Technology/zune"
             chatLink="https://discord.gg/CqDxqcD8Ht"
+
         />
     )
     return (
@@ -51,12 +53,15 @@ export default async function ({ children, ...props }) {
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
                 <link rel="icon" href="https://raw.githubusercontent.com/Scythe-Technology/zune-docs/master/public/logo.svg" />
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" />
+                <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
             </Head>
             <body>
                 <Layout
                     navbar={navbar}
                     footer={<Footer>
-                        <p>
+                        <div>
                             <p>Scythe Technology © {new Date().getFullYear()}. Licensed under the MIT License.</p>
                             <br />
                             <small>
@@ -64,11 +69,12 @@ export default async function ({ children, ...props }) {
                                 <br />
                                 ZUNE is an independent project and is not affiliated with or endorsed by Roblox or the Luau team.
                             </small>
-                        </p>
+                        </div>
                     </Footer>}
                     docsRepositoryBase="https://github.com/Scythe-Technology/zune-docs/blob/master"
                     feedback={{ content: null }}
                     pageMap={await getPageMap()}
+                    search={<ScopedSearch />}
                 >
                     {children}
                 </Layout>

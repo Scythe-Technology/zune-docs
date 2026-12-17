@@ -1,0 +1,126 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# GPIO
+`zune.gpio`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Access General Purpose Input/Output (GPIO) chips and lines.
+
+**Linux Only**
+
+## Functions
+### available
+Check whether at least one GPIO chip can be opened on this machine.
+```luau tooltips
+available(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `available: boolean{:luau}` - `true` if a GPIO chip can be opened, or `false` if none are available.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+Throws `UnsupportedPlatform` on non-Linux platforms.
+
+</details>
+
+### chips
+List all GPIO chips that can be opened on this machine.
+```luau tooltips
+-- @hover: (11,19)[export type GPIOChip = {
+    name: string,
+    label: string,
+    lines: number, 
+}]
+chips(): {GPIOChip}
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+Throws `gpio unsupported` if no GPIO chips can be accessed.
+
+</details>
+
+### chip
+Get info for a single GPIO chip by index or device name (such as `"gpiochip0"`).
+```luau tooltips
+-- @hover: (31,39)[export type GPIOChip = {
+    name: string,
+    label: string,
+    lines: number, 
+}]
+chip(index: number | string): GPIOChip
+```
+<details open>
+<summary>Parameters</summary>
+- `index: number | string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>
+
+### line
+Get info for a single GPIO line at `offset` on the given chip.
+```luau tooltips
+-- @hover: (47,59)[export type GPIOLineInfo = {
+    offset: number,
+    name: string,
+    consumer: string,
+    used: boolean,
+    direction: "in" | "out" | "unknown",
+    active_low: boolean, 
+}]
+line(index: number | string, offset: number): GPIOLineInfo
+```
+<details open>
+<summary>Parameters</summary>
+- `index: number | string{:luau}`
+- `offset: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+Throws if `offset` is out of range for the chip.
+
+</details>
+
+### request
+Request exclusive access to a GPIO line and return an open `GPIOLine` handle.
+```luau tooltips
+-- @hover: (15,33)[export type GPIORequestOptions = {
+    chip: number | string,
+    offset: number,
+    direction: "in" | "out",
+    consumer: string,
+    initial: boolean, 
+}]
+-- @link: (36,44)[../objects/GPIOLine]
+request(opts: GPIORequestOptions): GPIOLine
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: GPIORequestOptions{:luau}`
+  - `chip: number | string{:luau}`
+  - `offset: number{:luau}`
+  - `direction: "in" | "out"{:luau}`
+  - `consumer: string{:luau}` - Consumer label assigned to the line (`1` to `31` bytes).
+  - `initial: boolean{:luau}` - Initial output level. Only valid when `direction` is `"out"`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>

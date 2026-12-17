@@ -1,0 +1,345 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# ASCII Manipulation
+`zune.ascii`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Case-insensitive ASCII comparisons, searching, and single-byte checks or conversions.
+
+## Functions
+### eqlIgnoreCase
+Check whether `a` and `b` have the same length and identical bytes, ignoring ASCII case.
+```luau tooltips
+-- @hover: (39,55)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (18,34)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+eqlIgnoreCase(a: MemReadableSlice, b: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `b: MemReadableSlice{:luau}`
+</details>
+
+### eqlIgnoreCaseSlice
+Compare a byte range in `a` with a byte range in `b`, ignoring ASCII case.
+```luau tooltips
+-- @hover: (23,39)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (61,77)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+eqlIgnoreCaseSlice(a: MemReadableSlice, aOffset: number, b: MemReadableSlice, bOffset: number, count: number?): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `aOffset: number{:luau}` - 0-based starting byte offset in `a`.
+- `b: MemReadableSlice{:luau}`
+- `bOffset: number{:luau}` - 0-based starting byte offset in `b`.
+- `count: number?{:luau}` - Number of bytes to compare. Compares through the end of each slice when omitted.
+</details>
+
+### startsWithIgnoreCase
+Check whether `slice` starts with `needle`, ignoring ASCII case.
+```luau tooltips
+-- @hover: (29,45)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (55,71)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+startsWithIgnoreCase(slice: MemReadableSlice, needle: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+
+### endsWithIgnoreCase
+Check whether `slice` ends with `needle`, ignoring ASCII case.
+```luau tooltips
+-- @hover: (53,69)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (27,43)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+endsWithIgnoreCase(slice: MemReadableSlice, needle: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+
+### findIgnoreCase
+Find the first occurrence of `needle` in `slice`, ignoring ASCII case.
+```luau tooltips
+-- @hover: (23,39)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (49,65)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findIgnoreCase(slice: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the first match, or `nil` if not found.
+</details>
+
+### findIgnoreCasePos
+Search `slice` starting at `offset` for `needle`, ignoring ASCII case.
+```luau tooltips
+-- @hover: (68,84)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (26,42)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findIgnoreCasePos(slice: MemReadableSlice, offset: number, needle: MemReadableSlice, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `offset: number{:luau}` - 0-based starting byte offset.
+- `needle: MemReadableSlice{:luau}`
+- `count: number?{:luau}` - Maximum bytes to search. Searches through the end of `slice` when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index from the start of `slice`, or `nil` if not found.
+</details>
+
+### lessThanIgnoreCase
+Check whether `a` comes before `b` in ASCII byte order, ignoring case.
+A shorter matching prefix comes first.
+```luau tooltips
+-- @hover: (23,39)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (44,60)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+lessThanIgnoreCase(a: MemReadableSlice, b: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `b: MemReadableSlice{:luau}`
+</details>
+
+### lessThanIgnoreCaseSlice
+Check whether the byte range in `a` comes before the byte range in `b` in ASCII byte order, ignoring case.
+```luau tooltips
+-- @hover: (28,44)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (66,82)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+lessThanIgnoreCaseSlice(a: MemReadableSlice, aOffset: number, b: MemReadableSlice, bOffset: number, count: number?): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `aOffset: number{:luau}` - 0-based starting byte offset in `a`.
+- `b: MemReadableSlice{:luau}`
+- `bOffset: number{:luau}` - 0-based starting byte offset in `b`.
+- `count: number?{:luau}` - Number of bytes to compare. Compares through the end of each slice when omitted.
+</details>
+
+### isAlphanumeric
+Check whether byte `c` is an ASCII letter or digit (`A`-`Z`, `a`-`z`, or `0`-`9`).
+```luau tooltips
+isAlphanumeric(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isAlphabetic
+Check whether byte `c` is an ASCII letter (`A`-`Z` or `a`-`z`).
+```luau tooltips
+isAlphabetic(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isControl
+Check whether byte `c` is an ASCII control character (`0x00`-`0x1F` or `0x7F`).
+```luau tooltips
+isControl(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isDigit
+Check whether byte `c` is an ASCII decimal digit (`0`-`9`).
+```luau tooltips
+isDigit(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isWhitespace
+Check whether byte `c` is ASCII whitespace (space, `\t`, `\n`, `\v`, `\f`, or `\r`).
+```luau tooltips
+isWhitespace(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isLower
+Check whether byte `c` is a lowercase ASCII letter (`a`-`z`).
+```luau tooltips
+isLower(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isUpper
+Check whether byte `c` is an uppercase ASCII letter (`A`-`Z`).
+```luau tooltips
+isUpper(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isHex
+Check whether byte `c` is an ASCII hexadecimal digit (`0`-`9`, `A`-`F`, or `a`-`f`).
+```luau tooltips
+isHex(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### isAscii
+Check whether byte `c` is a 7-bit ASCII value (`0`-`127`).
+```luau tooltips
+isAscii(c: number): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+
+### toUpper
+Convert a lowercase ASCII letter byte (`a`-`z`) to uppercase (`A`-`Z`).
+```luau tooltips
+toUpper(c: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `byte: number{:luau}` - Uppercase byte if `c` is `a`-`z`, or `c` unchanged otherwise.
+</details>
+
+### toLower
+Convert an uppercase ASCII letter byte (`A`-`Z`) to lowercase (`a`-`z`).
+```luau tooltips
+toLower(c: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `c: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `byte: number{:luau}` - Lowercase byte if `c` is `A`-`Z`, or `c` unchanged otherwise.
+</details>

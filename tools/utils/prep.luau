@@ -1,6 +1,6 @@
 ---!strict
 ---!native
-local fs = zune.fs;
+local fs = require("@zune/fs");
 local luau = zune.luau;
 local process = zune.process;
 
@@ -20,6 +20,30 @@ local type_paths = {};
 for _, entry in fs.entries(docs_path) do
     if (entry.kind == "file") then
         table.insert(type_paths, fs.path.join(docs_path, entry.name));
+    end
+end
+
+local function normalizeAst(node: any, seen: { [any]: boolean }): ()
+    if (type(node) ~= "table" or seen[node]) then
+        return;
+    end
+    seen[node] = true;
+    local renames: { { string } } = {};
+    for key, value in node do
+        if (type(value) == "table") then
+            normalizeAst(value, seen);
+        end
+        if (type(key) == "string" and string.find(key, "_", 1, true)) then
+            table.insert(renames, { key, key:gsub("_(%l)", string.upper) });
+        end
+    end
+    for _, pair in renames do
+        local old_key = pair[1];
+        local new_key = pair[2];
+        if (old_key ~= new_key and node[new_key] == nil) then
+            node[new_key] = node[old_key];
+            node[old_key] = nil;
+        end
     end
 end
 
@@ -76,6 +100,7 @@ for _, type_path in type_paths do
     if (result.errors) then
         error(result.errors);
     end
+    normalizeAst(result, {});
     if (result.root.statements[1]) then
         for _, value in result.root.statements[1] do
             if (type(value) == "table" and value.leadingTrivia) then

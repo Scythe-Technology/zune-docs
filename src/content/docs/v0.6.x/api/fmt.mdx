@@ -1,0 +1,129 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Format
+`zune.fmt`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Format values with zune's pretty-printer and configure its output settings.
+
+## Functions
+### format
+Format one or more values the same way `print` does.
+Still produces formatted output even when formatted `print` is disabled.
+```luau tooltips
+format(...any): string
+```
+<details open>
+<summary>Parameters</summary>
+- `...any{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `formatted: string{:luau}` - Formatted string, or `""` when called with no arguments.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### useColors
+Check whether formatted output will use ANSI colors.
+```luau tooltips
+useColors(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `enabled: boolean{:luau}` - `true` when color output is enabled and `NO_COLOR` is unset or `"0"`.
+</details>
+
+### setEnabled
+Enable or disable pretty formatting for `print`.
+Does not affect `fmt.format`.
+```luau tooltips
+setEnabled(enabled: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enabled: boolean{:luau}`
+</details>
+
+### setIndent
+Set the indentation style used when formatting tables.
+
+Styles:
+- `0` — Two spaces.
+- `1` — Four spaces (default).
+- `2` — Tabs.
+```luau tooltips
+setIndent(indent: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `indent: number{:luau}` - Indentation style (`0` to `255`).
+</details>
+
+### setMaxDepth
+Set the maximum nesting depth when formatting tables.
+Defaults to `4`.
+```luau tooltips
+setMaxDepth(depth: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `depth: number{:luau}` - Maximum depth (`0` to `255`).
+</details>
+
+### setUseColor
+Enable or disable ANSI colors in formatted output.
+```luau tooltips
+setUseColor(enabled: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enabled: boolean{:luau}`
+</details>
+
+### setTableAddress
+Toggle whether table memory addresses are included in formatted output.
+```luau tooltips
+setTableAddress(enabled: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enabled: boolean{:luau}`
+</details>
+
+### setRecursiveTable
+Toggle whether cyclic tables expand up to `max_depth` instead of stopping at the cycle.
+```luau tooltips
+setRecursiveTable(enabled: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enabled: boolean{:luau}`
+</details>
+
+### setSorted
+Toggle whether table keys are printed in sorted order.
+```luau tooltips
+setSorted(enabled: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enabled: boolean{:luau}`
+</details>
+
+### setBufferMaxDisplay
+Set the maximum number of buffer bytes shown in formatted output.
+Defaults to `48`.
+```luau tooltips
+setBufferMaxDisplay(max: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `max: number{:luau}` - Maximum bytes to show (`0` to `32767`). Set to `0` to show only the buffer address.
+</details>

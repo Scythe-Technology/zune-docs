@@ -1,0 +1,68 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CryptoHash
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+An incremental hash or HMAC state created by `crypto.createHash`.
+
+```luau
+local hash = zune.crypto.createHash("sha256")
+hash:update("hello ")
+hash:update("world")
+print(hash:digest("hex"))
+```
+
+## Methods
+### digest
+Finalize the hash.
+Unkeyed hashers reset automatically so they can be reused. Keyed (HMAC) hashers cannot be reused after finalizing.
+```luau tooltips
+:digest(): buffer
+:digest(encoding: "binary"): buffer
+:digest(encoding: "hex" | "base64"): string
+:digest(encoding: string): string | buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `encoding: "binary" | "hex" | "base64" | string?{:luau}`
+  - default: `"binary"{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `digest: buffer | string | string | buffer{:luau}` - Hash digest as a buffer (`"binary"`) or encoded string (`"hex"` or `"base64"`).
+</details>
+
+### update
+Add bytes into the hash state.
+```luau tooltips
+:update(value: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `value: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws `hasher already used` if called on a keyed hasher after `digest`.
+
+</details>
+
+### copy
+Clone the current hash state into a separate copy.
+```luau tooltips
+-- @link: (10,20)[../objects/CryptoHash]
+:copy(): CryptoHash
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws `hasher already used` if called on a keyed hasher after `digest`.
+
+</details>

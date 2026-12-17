@@ -1,0 +1,84 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Testing
+`zune.testing`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Low-level runtime hooks for tracking test runs and counters.
+
+## Functions
+### consumeResults
+Get the current test run counters and reset them.
+`start` and `finish` are set when a run was started with `start()`.
+```luau tooltips
+-- @hover: (19,33)[export type TestingResults = {
+    start: number?,
+    finish: number?,
+    failed: number,
+    skipped: number,
+    total: number, 
+}]
+consumeResults(): TestingResults
+```
+
+### addFailed
+Add to the failed-test counter.
+```luau tooltips
+addFailed(amt: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `amt: number?{:luau}` - Amount to add.
+  - default: `1{:luau}`
+</details>
+
+### addSkipped
+Add to the skipped-test counter.
+```luau tooltips
+addSkipped(amt: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `amt: number?{:luau}` - Amount to add.
+  - default: `1{:luau}`
+</details>
+
+### addCount
+Add to the total-test counter.
+```luau tooltips
+addCount(amt: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `amt: number?{:luau}` - Amount to add.
+  - default: `1{:luau}`
+</details>
+
+### onComplete
+Register a callback to run when the test run finishes.
+Returning `true` from the callback hides failure reporting in `consumeResults`.
+
+(Main thread only.)
+```luau tooltips
+-- @hover: (31,45)[export type TestingResults = {
+    start: number?,
+    finish: number?,
+    failed: number,
+    skipped: number,
+    total: number, 
+}]
+onComplete(callback: (result: TestingResults) -> boolean?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `callback: (result: TestingResults) -> boolean?{:luau}`
+</details>
+
+### start
+Start a test run and its timer.
+Does nothing if a test run has already started.
+```luau tooltips
+start(): ()
+```

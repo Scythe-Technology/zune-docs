@@ -1,0 +1,947 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Cryptography
+`zune.crypto`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Hashing, HMAC, password hashing, AEAD encryption, TLS, key exchange, digital signatures, UUIDs, and secure random generation.
+
+## Functions
+### createHash
+Create an incremental hasher for `algorithm`.
+```luau tooltips
+-- @hover: (23,43)[export type CryptoHashAlgorithms = 
+    | "sha1"
+    | "md5"
+    | "blake3"
+    | "sha224"
+    | "sha256"
+    | "sha384"
+    | "sha512"
+    | "sha3_224"
+    | "sha3_256"
+    | "sha3_384"
+    | "sha3_512"
+    | "sha3_shake128"
+    | "sha3_shake256"
+    | "blake2b128"
+    | "blake2b160"
+    | "blake2b256"
+    | "blake2b384"
+    | "blake2b512"
+    | "blake2s128"
+    | "blake2s160"
+    | "blake2s224"
+    | "blake2s256"]
+-- @link: (72,82)[../objects/CryptoHash]
+createHash(algorithm: CryptoHashAlgorithms, secret: string | buffer?): CryptoHash
+```
+<details open>
+<summary>Parameters</summary>
+- `algorithm: CryptoHashAlgorithms{:luau}`
+- `secret: string | buffer?{:luau}` - Optional secret key to create an HMAC instead of an unkeyed hash.
+</details>
+
+### timingSafeEql
+Compare `a` and `b` in constant time to prevent timing attacks.
+```luau tooltips
+-- @hover: (28,33)[type Input = string | buffer]
+-- @hover: (18,23)[type Input = string | buffer]
+timingSafeEql(a: Input, b: Input): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: Input{:luau}`
+- `b: Input{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `equal: boolean{:luau}` - `true` if identical, or `false` immediately if their lengths differ.
+</details>
+
+## Namespaces
+### password
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### hash
+Hash `password` into a PHC-encoded string suitable for `verify`.
+```luau tooltips
+-- @hover: (48,69)[export type CryptoPasswordOptions = {
+    algorithm: ("bcrypt" | "argon2d" | "argon2i" | "argon2id")?,
+    cost: number?,
+    time_cost: number?,
+    memory_cost: number?,
+    threads: number?, 
+}]
+password.hash(password: string | buffer, opts: CryptoPasswordOptions?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `password: string | buffer{:luau}`
+- `opts: CryptoPasswordOptions?{:luau}`
+  - `algorithm: ("bcrypt" | "argon2d" | "argon2i" | "argon2id")?{:luau}` - Password hashing algorithm to use.
+    - default: `"argon2id"{:luau}`
+  - `cost: number?{:luau}` - Work factor for `bcrypt` (`4` to `31`).
+    - default: `4{:luau}`
+  - `time_cost: number?{:luau}` - Number of iterations for `argon2`.
+    - default: `2{:luau}`
+  - `memory_cost: number?{:luau}` - Memory usage for `argon2`, in KiB.
+    - default: `65536{:luau}`
+  - `threads: number?{:luau}` - Number of threads for `argon2`.
+    - default: `1{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+</details>
+
+#### verify
+Verify `password` against a stored PHC-encoded `hash`.
+```luau tooltips
+password.verify(password: string | buffer, hash: string | buffer): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `password: string | buffer{:luau}`
+- `hash: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `valid: boolean{:luau}` - `true` if the password matches, or `false` on mismatch.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws if `hash` is not a valid PHC-encoded string (or shorter than 8 bytes).
+
+</details>
+
+### uuid
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### v4
+Generate a random RFC 4122 version 4 UUID string.
+```luau tooltips
+uuid.v4(): string
+```
+
+#### v7
+Generate a time-ordered RFC 9562 version 7 UUID string.
+```luau tooltips
+uuid.v7(): string
+```
+
+### random
+Cryptographically secure random number generation.
+
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### nextNumber
+Generate a cryptographically secure float in `[0, 1)`, or in `[min, max)` when `min` and `max` are given.
+```luau tooltips
+random.nextNumber(): number
+random.nextNumber(min: number, max: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `min: number?{:luau}`
+- `max: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws if `min` is greater than `max`.
+
+</details>
+
+#### nextInteger
+Generate a cryptographically secure integer across the full `i32` range, or in the inclusive range `[min, max]`.
+```luau tooltips
+random.nextInteger(): number
+random.nextInteger(min: number, max: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `min: number?{:luau}`
+- `max: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws if `min` is greater than `max`.
+
+</details>
+
+#### boolean
+Generate a cryptographically secure random boolean.
+```luau tooltips
+random.boolean(): boolean
+```
+
+#### fill
+Fill `length` bytes of `buffer` starting at `offset` with cryptographically secure random bytes.
+```luau tooltips
+random.fill(buffer: buffer, offset: number, length: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `buffer: buffer{:luau}`
+- `offset: number{:luau}`
+- `length: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `offset + length` exceeds the buffer size.
+
+</details>
+
+### aead
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`NAMESPACES`</u></h4>
+#### aes_gcm
+```luau tooltips
+-- @hover: (16,21)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aes128Gcm: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Gcm: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aes_gcm: <table>
+```
+#### aes_gcm_siv
+```luau tooltips
+-- @hover: (20,25)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aes128GcmSiv: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256GcmSiv: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aes_gcm_siv: <table>
+```
+#### aes_ccm
+```luau tooltips
+-- @hover: (16,21)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aes128Ccm0: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes128Ccm8: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes128Ccm16: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Ccm0: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Ccm8: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Ccm16: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aes_ccm: <table>
+```
+#### aes_ocb
+```luau tooltips
+-- @hover: (16,21)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aes128Ocb: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Ocb: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aes_ocb: <table>
+```
+#### aes_siv
+```luau tooltips
+-- @hover: (16,21)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aes128Siv: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aes256Siv: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aes_siv: <table>
+```
+#### aegis
+```luau tooltips
+-- @hover: (14,19)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    Aegis128X4: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis128X2: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis128L: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256X4: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256X2: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis128X4_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis128X2_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis128L_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256X4_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256X2_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    Aegis256_256: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.aegis: <table>
+```
+#### ascon
+```luau tooltips
+-- @hover: (14,19)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    AsconAead128: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.ascon: <table>
+```
+#### chacha_poly
+```luau tooltips
+-- @hover: (20,25)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    ChaCha8Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    ChaCha12Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    ChaCha20Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    XChaCha8Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    XChaCha12Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    },
+    XChaCha20Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.chacha_poly: <table>
+```
+#### salsa_poly
+```luau tooltips
+-- @hover: (19,24)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    XSalsa20Poly1305: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.salsa_poly: <table>
+```
+#### isap
+```luau tooltips
+-- @hover: (13,18)[type EncryptedData = {
+    cipher: buffer,
+    tag: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    IsapA128A: {
+        encrypt: (data: Input, key: Input, nonce: Input, ad: Input?) -> EncryptedData,
+        decrypt: (cipher: Input, tag: Input, key: Input, nonce: Input, ad: Input?) -> string, 
+    }, 
+}]
+aead.isap: <table>
+```
+### tls
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`PROPERTIES`</u></h4>
+#### MAX_RECORD_SIZE
+Maximum size of a single TLS record produced by zune, in bytes.
+```luau tooltips
+tls.MAX_RECORD_SIZE: number
+```
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### bundleFromSystem
+Load the system's root CA certificate bundle.
+```luau tooltips
+-- @link: (25,38)[../objects/TlsCertBundle]
+tls.bundleFromSystem(): TlsCertBundle
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+<h4>Tls Error</h4>
+
+</details>
+
+#### bundleFromFile
+Load a CA certificate bundle from a PEM file at `file`.
+```luau tooltips
+-- @link: (35,48)[../objects/TlsCertBundle]
+tls.bundleFromFile(file: string): TlsCertBundle
+```
+<details open>
+<summary>Parameters</summary>
+- `file: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws `FileNotFound` if the file does not exist.
+
+<h4>Tls Error</h4>
+
+</details>
+
+#### bundleFromMemory
+Parse a CA certificate bundle from PEM-encoded bytes in memory.
+```luau tooltips
+-- @link: (45,58)[../objects/TlsCertBundle]
+tls.bundleFromMemory(pem: string | buffer): TlsCertBundle
+```
+<details open>
+<summary>Parameters</summary>
+- `pem: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+</details>
+
+#### keyPairFromFile
+Load a server certificate and private key from two PEM files.
+```luau tooltips
+-- @link: (57,71)[../objects/TlsCertKeyPair]
+tls.keyPairFromFile(certFile: string, keyFile: string): TlsCertKeyPair
+```
+<details open>
+<summary>Parameters</summary>
+- `certFile: string{:luau}`
+- `keyFile: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+<h4>Tls Error</h4>
+
+</details>
+
+#### keyPairFromMemory
+Parse a server certificate and private key from PEM-encoded bytes in memory.
+```luau tooltips
+-- @link: (75,89)[../objects/TlsCertKeyPair]
+tls.keyPairFromMemory(certPem: string | buffer, keyPem: string | buffer): TlsCertKeyPair
+```
+<details open>
+<summary>Parameters</summary>
+- `certPem: string | buffer{:luau}`
+- `keyPem: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+</details>
+
+#### createClient
+Create a TLS client session.
+```luau tooltips
+-- @hover: (24,46)[-- references:
+-- @link: (8,21)[../objects/TlsCertBundle]
+-- (1) TlsCertBundle
+
+export type CreateTlsClientOptions = {
+    host: string,
+    ca: TlsCertBundle?,
+    insecure_skip_verify: boolean?,
+    alpn: {string}?, 
+}]
+-- @link: (49,58)[../objects/CryptoTls]
+tls.createClient(opts: CreateTlsClientOptions): CryptoTls
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: CreateTlsClientOptions{:luau}`
+  - `host: string{:luau}`
+  - `ca: TlsCertBundle?{:luau}` - Trusted CA certificate bundle. Required unless `insecure_skip_verify` is `true`.
+  - `insecure_skip_verify: boolean?{:luau}` - Disable server certificate verification when `true`.
+    - default: `false{:luau}`
+  - `alpn: {string}?{:luau}` - Ordered list of ALPN protocol names to advertise (each 1 to 255 bytes).
+</details>
+
+#### createServer
+Create a TLS server session.
+```luau tooltips
+-- @hover: (24,46)[-- references:
+-- @link: (8,22)[../objects/TlsCertKeyPair]
+-- (1) TlsCertKeyPair
+
+export type CreateTlsServerOptions = {
+    auth: TlsCertKeyPair,
+    alpn: {string}?, 
+}]
+-- @link: (49,58)[../objects/CryptoTls]
+tls.createServer(opts: CreateTlsServerOptions): CryptoTls
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: CreateTlsServerOptions{:luau}`
+  - `auth: TlsCertKeyPair{:luau}`
+  - `alpn: {string}?{:luau}` - Ordered list of ALPN protocol names supported by the server (each 1 to 255 bytes).
+</details>
+
+### ed25519
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### generateKeyPair
+Generate an Ed25519 key pair (32-byte public key, 64-byte secret key).
+```luau tooltips
+-- @hover: (31,36)[type Input = string | buffer]
+-- @hover: (40,53)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}]
+ed25519.generateKeyPair(seed: Input?): CryptoKeyPair
+```
+<details open>
+<summary>Parameters</summary>
+- `seed: Input?{:luau}` - Optional 32-byte seed to get the same key pair every time.
+</details>
+
+#### sign
+Sign `message` with an Ed25519 secret key.
+```luau tooltips
+-- @hover: (41,46)[type Input = string | buffer]
+-- @hover: (23,28)[type Input = string | buffer]
+ed25519.sign(message: Input, secretKey: Input): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `message: Input{:luau}`
+- `secretKey: Input{:luau}` - 32-byte or 64-byte Ed25519 secret key.
+</details>
+<details open>
+<summary>Returns</summary>
+- `signature: buffer{:luau}` - 64-byte signature buffer.
+</details>
+
+#### verify
+Verify that `signature` is valid for `message` and `publicKey`.
+```luau tooltips
+-- @hover: (43,48)[type Input = string | buffer]
+-- @hover: (61,66)[type Input = string | buffer]
+-- @hover: (27,32)[type Input = string | buffer]
+ed25519.verify(signature: Input, message: Input, publicKey: Input): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `signature: Input{:luau}`
+- `message: Input{:luau}`
+- `publicKey: Input{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `valid: boolean{:luau}` - `true` if valid, or `false` on an invalid signature or length.
+</details>
+
+### x25519
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### generateKeyPair
+Generate an X25519 key pair (32-byte keys).
+```luau tooltips
+-- @hover: (30,35)[type Input = string | buffer]
+-- @hover: (39,52)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}]
+x25519.generateKeyPair(seed: Input?): CryptoKeyPair
+```
+<details open>
+<summary>Parameters</summary>
+- `seed: Input?{:luau}` - Optional 32-byte seed to get the same key pair every time.
+</details>
+
+#### recoverPublicKey
+Derive the 32-byte X25519 public key from `secretKey`.
+```luau tooltips
+-- @hover: (36,41)[type Input = string | buffer]
+x25519.recoverPublicKey(secretKey: Input): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `secretKey: Input{:luau}` - 32-byte X25519 secret key.
+</details>
+
+#### scalarmult
+Derive the 32-byte X25519 shared secret.
+```luau tooltips
+-- @hover: (30,35)[type Input = string | buffer]
+-- @hover: (48,53)[type Input = string | buffer]
+x25519.scalarmult(secretKey: Input, publicKey: Input): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `secretKey: Input{:luau}` - 32-byte local secret key.
+- `publicKey: Input{:luau}` - 32-byte peer public key.
+</details>
+
+### hkdf
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### extract
+Run the HKDF-Extract step, mixing `salt` and `ikm` into a key (PRK).
+```luau tooltips
+-- @hover: (52,57)[type Input = string | buffer]
+-- @hover: (64,69)[type Input = string | buffer]
+hkdf.extract(algorithm: "sha256" | "sha512", salt: Input, ikm: Input): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `algorithm: "sha256" | "sha512"{:luau}`
+- `salt: Input{:luau}`
+- `ikm: Input{:luau}` - Input key bytes.
+</details>
+
+#### expand
+Run the HKDF-Expand step, deriving `length` bytes of key material from `prk` and `info`.
+```luau tooltips
+-- @hover: (50,55)[type Input = string | buffer]
+-- @hover: (63,68)[type Input = string | buffer]
+hkdf.expand(algorithm: "sha256" | "sha512", prk: Input, info: Input, length: number): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `algorithm: "sha256" | "sha512"{:luau}`
+- `prk: Input{:luau}` - Pseudorandom key (32 bytes for `"sha256"`, 64 bytes for `"sha512"`).
+- `info: Input{:luau}` - Optional context bytes.
+- `length: number{:luau}` - Output length in bytes (max `8160` for `"sha256"`, `16320` for `"sha512"`).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Crypto Error</h4>
+
+Throws if `length` exceeds the maximum for `algorithm`.
+
+</details>
+
+### kem
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`NAMESPACES`</u></h4>
+#### MlKem512
+```luau tooltips
+-- @hover: (16,21)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem512: <table>
+```
+#### MlKem768
+```luau tooltips
+-- @hover: (16,21)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem768: <table>
+```
+#### MlKem1024
+```luau tooltips
+-- @hover: (17,22)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem1024: <table>
+```
+#### MlKem768X25519
+```luau tooltips
+-- @hover: (22,27)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem768X25519: <table>
+```
+#### MlKem768P256
+```luau tooltips
+-- @hover: (20,25)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem768P256: <table>
+```
+#### MlKem1024P384
+```luau tooltips
+-- @hover: (21,26)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+export type CryptoKemEncapsulated = {
+    shared_secret: buffer,
+    ciphertext: buffer, 
+}
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    encapsulate: (publicKey: Input, seed: Input?) -> CryptoKemEncapsulated,
+    decapsulate: (ciphertext: Input, secretKey: Input) -> buffer, 
+}]
+kem.MlKem1024P384: <table>
+```
+### mldsa
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`NAMESPACES`</u></h4>
+#### MlDsa44
+```luau tooltips
+-- @hover: (17,22)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    sign: (message: Input, secretKey: Input, context: Input?) -> buffer,
+    verify: (signature: Input, message: Input, publicKey: Input, context: Input?) -> boolean, 
+}]
+mldsa.MlDsa44: <table>
+```
+#### MlDsa65
+```luau tooltips
+-- @hover: (17,22)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    sign: (message: Input, secretKey: Input, context: Input?) -> buffer,
+    verify: (signature: Input, message: Input, publicKey: Input, context: Input?) -> boolean, 
+}]
+mldsa.MlDsa65: <table>
+```
+#### MlDsa87
+```luau tooltips
+-- @hover: (17,22)[export type CryptoKeyPair = {
+    public_key: buffer,
+    secret_key: buffer, 
+}
+
+type Input = string | buffer
+
+<table> = {
+    generateKeyPair: (seed: Input?) -> CryptoKeyPair,
+    sign: (message: Input, secretKey: Input, context: Input?) -> buffer,
+    verify: (signature: Input, message: Input, publicKey: Input, context: Input?) -> boolean, 
+}]
+mldsa.MlDsa87: <table>
+```

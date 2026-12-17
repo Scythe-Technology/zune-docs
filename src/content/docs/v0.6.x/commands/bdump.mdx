@@ -1,0 +1,46 @@
+# `bdump`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Reads and prints info from an executable built with [`zune bundle`](/docs/v0.6.x/commands/bundle), including file and payload sizes, baked config, disabled features, entrypoint, and every embedded script or file.
+
+## Usage
+
+```bash
+zune bdump <executable>
+```
+
+## Output Details
+
+- **Bundle sizes:** Total binary size, base executable size, and bundle payload size.
+- **Configuration header:** Build mode (`debug` or `release`), `limbo`, `debug_level`, `optimization_level`, `native`, `jit`, `format`, `indent`, and any disabled built-in libraries.
+- **Sections table:** Lists every embedded `script` and `file` with its compression mode, size in bytes (and uncompressed size if compressed), and path.
+
+Fails with an error if the target is missing, has no bundle image, or is corrupted.
+
+## Example
+
+```text
+$ zune bdump build/myproject
+path: build/myproject
+size: 9446936
+exe: 9446664
+payload: 272
+config:
+  mode: release
+  limbo: false
+  debug_level: 0
+  optimization_level: 2
+  native: true
+  jit: true
+  format: true
+  indent: 1
+entry: src/main.luau
+home: ..
+
+sections: 2 (1 <scripts> + 1 <files>)
+> kind    compression  bytes         name
+  script  none         197           src/main.luau
+  file    none         12            src/assets/asset.txt
+```

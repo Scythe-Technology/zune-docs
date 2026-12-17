@@ -1,0 +1,23 @@
+# `eval`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Compiles and runs an inline Luau snippet directly from the command line.
+
+## Usage
+
+```bash
+zune eval "<luau>"
+zune -e "<luau>"
+zune --eval "<luau>"
+```
+
+Leading `#!` shebang lines are stripped automatically.
+
+## Example
+
+```bash
+$ zune -e "print('Hello, World!')"
+Hello, World!
+```

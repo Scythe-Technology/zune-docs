@@ -1,0 +1,54 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CStructureType
+extends [`CType{:luau}`](../objects/CType)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A C struct layout type built with `c.struct`.
+
+```luau
+local Point = zune.c.struct {
+    { x = zune.c.types.float },
+    { y = zune.c.types.float },
+}
+local buf = Point:new({ x = 1, y = 2 })
+print(Point:offset("y")) -- 4
+```
+
+## Methods
+### offset
+Get the byte offset of `field` within the struct.
+```luau tooltips
+:offset(field: string): number
+```
+<details open>
+<summary>Parameters</summary>
+- `field: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `field` does not exist in this struct.
+
+</details>
+
+### new
+Allocate a buffer for this struct and fill it with the given fields.
+```luau tooltips
+-- @link: (43,51)[../objects/CPointer]
+:new(fields: {[string]: buffer | number | CPointer | vector}): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `fields: { [string]: buffer | number | CPointer | vector }{:luau}` - Table of field values. Omitted fields default to zero.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>

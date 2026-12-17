@@ -1,0 +1,60 @@
+# Quick Start
+
+---
+
+import { Callout, Steps, Cards } from 'nextra/components'
+import { CheckIcon, LinkIcon, FileIcon } from 'nextra/icons'
+
+Zune is a Luau runtime pairing a native Zig core (`zune.*`) with a Luau standard library (`@zune/*`) and CLI toolchain.
+
+<Cards>
+  <Cards.Card icon={<CheckIcon />} title="Release Notes" href="/release-notes/0.6.0" arrow />
+  <Cards.Card icon={<LinkIcon />} title="Installation" href="/guides/install" arrow />
+  <Cards.Card icon={<FileIcon />} title="Guides" href="/guides" arrow />
+</Cards>
+
+## Getting Started
+
+<Steps>
+### Verify your installation
+
+```bash
+zune info
+```
+
+### Initialize a project
+
+Create `zune.toml`, `package.luau`, `.config.luau`, and a starter entrypoint in the current directory:
+
+```bash
+zune init
+```
+
+Pass `bare` for config files only, or `module` for a library layout with `src/init.luau` and `tests/init.luau`.
+
+### Run or watch your code
+
+```bash
+zune run src/main.luau
+```
+
+Use `zune watch src/main.luau` to automatically restart whenever your script or any required module changes.
+
+### Configure your editor
+
+Generate `luau-lsp` settings pointing to zune's bundled type definitions and hover docs:
+
+```bash
+zune setup vscode   # or: nvim, zed, emacs
+```
+</Steps>
+
+## Runtime Layout
+
+- **Core runtime (`zune.*`):** Built-in native libraries on the global `zune` table — documented in [API Reference](/docs/v0.6.x/api/globals).
+- **Standard library (`@zune/*`):** Higher-level Luau modules (such as `@zune/fs`, `@zune/io`, `@zune/net/http`, and `@zune/testing`) set up through `package.luau` and `.config.luau`.
+- **Workspace config & CLI:** Customize compiler, formatter, and feature flags in [Configuration](/docs/v0.6.x/configuration), and explore all subcommands in [Commands](/docs/v0.6.x/commands).
+
+<Callout type="info">
+Upgrading from `0.5.x`? `0.6.0` includes breaking changes to `zune.toml`, built-in APIs (`ffi` -> `c`, `fs`, `net`, `testing`), and `@zune` alias resolution. See the [0.6.0 release notes](/release-notes/0.6.0).
+</Callout>

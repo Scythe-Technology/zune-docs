@@ -1,0 +1,13 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# TlsCertKeyPair
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A certificate chain and matching private key used to authenticate a TLS server.
+
+```luau
+local auth = zune.crypto.tls.keyPairFromFile("cert.pem", "key.pem")
+local server = zune.crypto.tls.createServer({ auth = auth })
+```

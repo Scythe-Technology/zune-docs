@@ -1,96 +1,91 @@
-
 # Installation
+
 ---
 
-import { Callout, Steps, Tabs } from 'nextra/components'
+import { Steps, Tabs } from 'nextra/components'
 
-Current install method is through [Releases](https://github.com/Scythe-Technology/zune/releases)
+Install zune with the official install script, download a prebuilt archive from [GitHub Releases](https://github.com/Scythe-Technology/zune/releases), or build from source.
 
-<Tabs items={['GitHub', 'Rokit', 'Build']}>
+<Tabs items={['Install Script', 'GitHub', 'Build']}>
+  <Tabs.Tab>
+    The install script sets up a managed installation in `~/.zune/runtime` (including the standard library and CLI commands), which you can update anytime with [`zune upgrade`](/docs/v0.6.x/commands/upgrade).
+
+    <details>
+    <summary>Linux, macOS, and BSD</summary>
+
+    Supports Linux (`gnu` / `musl`), macOS, FreeBSD, OpenBSD, and NetBSD (`x86_64` and `aarch64`):
+    ```bash copy
+    curl -sSfL https://zune.sh/install | sh
+    ```
+    You can inspect the script at [`/install`](/install). It links `zune` into `~/.local/bin` if that folder exists, or prints the `PATH` line to add.
+
+    </details>
+
+    <details>
+    <summary>Windows (PowerShell)</summary>
+
+    Supports Windows `x86_64` and `aarch64` (PowerShell 5.1+):
+    ```powershell copy
+    irm https://zune.sh/install.ps1 | iex
+    ```
+    You can inspect the script at [`/install.ps1`](/install.ps1). It installs into `%USERPROFILE%\.zune\runtime` and adds that folder to your user `PATH` (restart your terminal after installing).
+
+    </details>
+
+    ### Verify your installation
+    ```bash copy
+    zune info
+    ```
+  </Tabs.Tab>
   <Tabs.Tab>
     <Steps>
     ### Download from Releases
-    Navigate to the [Releases](https://github.com/Scythe-Technology/zune/releases) and download the latest release for your device.
+    Go to [GitHub Releases](https://github.com/Scythe-Technology/zune/releases) and download the latest archive for your platform.
     ### Unzip
-    Extract the contents of the downloaded file to a directory of your choice.
-    ### Setup
-    Setup the path if needed and run the executable. Based on your OS, the path setup process may vary.
-    ### Running `zune`
-    If you have properly setup the environment, you can run zune by executing the following command.
+    Extract the archive to a folder of your choice. Keep the `lib/` and `types/` folders next to the `zune` binary so standard commands and `zune setup` work.
+    ### Add to PATH
+    Add that folder to your `PATH` (or run the binary directly by path), then verify:
     ```bash copy
-    zune
-    ```
-    Alternatively, you can run the executable directly without the path setup process.
-    ```bash copy
-    path/to/zune
-    ```
-    </Steps>
-  </Tabs.Tab>
-  <Tabs.Tab>
-    <Callout type="warning">This installation method could cause zune to not work properly, use at your own risk.</Callout>
-    <Steps>
-    ### Install `Rokit`
-    Navigate to the [rokit installation](https://github.com/rojo-rbx/rokit?tab=readme-ov-file#installation) step and proceed there.
-    ### Installing `zune`
-    Run this command in your project directory to install zune.
-    You would also need to have rokit setup on your project, using `rokit init`.
-    ```bash copy
-    rokit add Scythe-Technology/zune
-    ```
-    Alternatively, you can install zune globally with the `--global` flag.
-    ```bash copy
-    rokit add --global Scythe-Technology/zune
-    ```
-    ### Running `zune`
-    After installing zune with `rokit`, the command should work out of the box.
-    ```bash copy
-    zune
+    zune info
     ```
     </Steps>
   </Tabs.Tab>
   <Tabs.Tab>
     <Steps>
-    ### Install `Zig`
-    Navigate to [zig download](https://ziglang.org/download/) and proceed there.
-    
-    Make sure to get the matching zig version for zune.
-    
-    **Requirements**:
-    <Tabs items={['0.5.*', '0.4.*']}>
+    ### Install Zig
+    Download the matching [Zig](https://ziglang.org/download/) version for the zune release you want to build:
+
+    <Tabs items={['0.6.*', '0.5.*', '0.4.*']}>
       <Tabs.Tab>
-      - git
-      - zig: `0.15.1`
+      - `git`
+      - `zig`: `0.17.1`
       </Tabs.Tab>
       <Tabs.Tab>
-      - git
-      - zig: `0.13.0`
+      - `git`
+      - `zig`: `0.15.1`
+      </Tabs.Tab>
+      <Tabs.Tab>
+      - `git`
+      - `zig`: `0.13.0`
       </Tabs.Tab>
     </Tabs>
-    
-    ### Clone the Repository
-    Use this git command to clone the repository.
+
+    ### Clone the repository
     ```bash copy
     git clone https://github.com/Scythe-Technology/zune.git
-    ```
-    Make sure to navigate to the cloned repository.
-    ```bash copy
     cd zune
     ```
-    ### Compiling `zune`
-    You can run this command to compile zune with `zig` matching the optimization settings for zune releases.
 
-    Optionally you can use `zig build` for a debug build.
+    ### Build `zune`
+    Compile with release optimizations (or run `zig build` for a debug build):
     ```bash copy
     zig build -Doptimize=ReleaseFast
     ```
-    ### Setup
-    You can copy the zune binary from `zig-out/bin/zune` to a directory of your choice and add to your enviroment.
+
+    ### Run `zune`
+    Copy `zig-out/bin/zune` (along with `lib/` and `types/` if building `0.6.*`) to a folder on your `PATH`, or run it directly:
     ```bash copy
-    zune
-    ```
-    Alternatively, you can run the executable directly without the path setup process.
-    ```bash copy
-    zig-out/bin/zune
+    zig-out/bin/zune info
     ```
     </Steps>
   </Tabs.Tab>

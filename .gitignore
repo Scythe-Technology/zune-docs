@@ -1,3 +1,5 @@
+.vscode/
+
 node_modules
 package-lock.json
 bun.lockb
@@ -9,3 +11,6 @@ out/
 
 #Nix Environment
 shell.nix
+
+.zune/
+.config.luau

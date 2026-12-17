@@ -1,0 +1,62 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# GPIOLine
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+An open GPIO line handle for digital input or output.
+
+```luau
+local line = zune.gpio.request({
+    chip = 0,
+    offset = 17,
+    direction = "out",
+    consumer = "app",
+    initial = false,
+})
+line:write(true)
+line:close()
+```
+
+## Methods
+### read
+Read the current logic level of the line.
+```luau tooltips
+:read(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `high: boolean{:luau}` - `true` for high, `false` for low.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+Throws if the line has been closed.
+
+</details>
+
+### write
+Set the logic level of an output line.
+```luau tooltips
+:write(value: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `value: boolean{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+Throws if the line is closed or not configured for output.
+
+</details>
+
+### close
+```luau tooltips
+:close(): ()
+```

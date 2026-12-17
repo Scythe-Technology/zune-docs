@@ -1,0 +1,44 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CType
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Describes the size, alignment, and ABI layout of a C data type.
+
+```luau
+local i32 = zune.c.types.int32
+print(i32:size(), i32:alignment()) -- 4, 4
+local arr = i32:array(4)
+```
+
+## Methods
+### size
+Get the size of this type in bytes.
+```luau tooltips
+:size(): number
+```
+
+### alignment
+Get the byte alignment of this type.
+```luau tooltips
+:alignment(): number
+```
+
+### array
+Create a fixed-length C array type of `count` elements.
+```luau tooltips
+-- @link: (24,34)[../objects/CArrayType]
+:array(count: number): CArrayType
+```
+<details open>
+<summary>Parameters</summary>
+- `count: number{:luau}` - Number of elements (`1` to `2147483647`).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>

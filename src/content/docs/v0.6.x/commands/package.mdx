@@ -1,0 +1,55 @@
+# `package`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Installs dependencies, updates `package.luau` bindings, runs builds, and cleans cached packages.
+
+## Usage
+
+```bash
+zune package <subcommand> [flags]
+```
+
+## Subcommands
+
+| Subcommand | Description |
+| --- | --- |
+| `package install [--yes] [--target <triple>] [<options>]` | Fetch dependencies and set up `.config.luau` and `.zune` from `package.luau`. |
+| `package add <url>` | Fetch a dependency URL and print the `package.luau` snippet to add inside `build`. |
+| `package why [hash]` | Show why a package (or all packages) is in your dependency tree. |
+| `package build [--yes] [--target <triple>] [--zune-bin <file>] [--out <dir>] [--debug] [<options>]` | Run the build steps defined in `package.luau`. |
+| `package clean [--unused] [--cache] [--cache-system] [--env] [--reset]` | Clean local or cached package files. |
+
+## Flags
+
+### Common & Build Flags
+
+| Flag | Applies To | Description |
+| --- | --- | --- |
+| `--yes` | `install`, `build` | Skip confirmation prompts. |
+| `--target <arch>-<os>[-<abi>]` | `install`, `build` | Target platform (for example `x86_64-linux-gnu`). |
+| `--out <dir>` | `build` | Output folder for build files. |
+| `--zune-bin <file>` | `build` | Path to a specific `zune` binary to use when bundling. |
+| `--debug` | `build` | Build in debug mode. |
+
+### Clean Flags
+
+| Flag | Description |
+| --- | --- |
+| `--unused` | Remove unused cached packages. |
+| `--cache` | Clear the project package cache. |
+| `--cache-system` | Clear the system-wide package cache. |
+| `--env` | Clean the generated `.zune` environment directory. |
+| `--reset` | Reset generated package state. |
+
+### User Build Options (`<options>`)
+
+Pass typed options directly to your `package.luau` build function:
+
+| Flag | Value Type | Example |
+| --- | --- | --- |
+| `-S<name>=<value>` | `string` | `-Senv=prod` |
+| `-N<name>=<number>` | `number` | `-Nworkers=4` |
+| `-B<name>[=true\|false]` | `boolean` (defaults to `true`) | `-Bminify` or `-Bminify=false` |
+| `-V<name>=<x>,<y>,<z>` | `vector` | `-Vscale=1,2,3` |

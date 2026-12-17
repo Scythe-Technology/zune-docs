@@ -1,0 +1,44 @@
+# `run`
+<Badges><Badge variant="builtin">BUILT-IN</Badge></Badges>
+
+---
+
+Runs a Luau file or a named script from `[workspace.scripts]` in [`zune.toml`](/docs/v0.6.x/configuration).
+
+## Usage
+
+```bash
+zune run [options] <file | script> [...args]
+```
+
+- Runtime flags must be placed **before** `<file | script>`.
+- Everything from `<file | script>` onward is passed to [`zune.process.args`](/docs/v0.6.x/api/process#args) (`args[1]` is the file path or script name, and extra arguments start at `args[2]`).
+- When `[workspace].run_path` is set in `zune.toml`, relative file paths resolve from that directory.
+
+## Flags
+
+| Flag | Description |
+| --- | --- |
+| `-O<N>` | Set compiler optimization level (`0`–`2`). |
+| `-g<N>` | Set compiler debug info level (`0`–`2`). |
+| `-c<N>` | Set code coverage level (`0`–`2`). |
+| `--profile[=N]` | Enable the sampling profiler (optional frequency in Hz) and write `profile.out` to the current folder. |
+| `--native` | Enable native code generation (NCG) by default. |
+| `--no-native` | Disable NCG by default (JIT can still be enabled per chunk with `luau.load`). |
+| `--no-jit` | Disable JIT / native code generation completely. |
+| `--limbo` | Disable the entire `zune` runtime global (`zune` is `nil`). |
+| `--no-fmt` | Disable pretty formatting for `print`. |
+| `--ipc-debug=<N>[,mmemory]` | Connect to a debug IPC controller on localhost port `N` (add `,mmemory` to track per-module memory). |
+| `--ipc-inspect=[connect:]<N>[,mmemory]` | Start run-mode IPC inspection on port `N`, or connect to a listener with `connect:` (used by [`zune watch`](/docs/v0.6.x/commands/watch)). |
+
+### Profiling
+
+```bash
+# Default sampling frequency
+zune run --profile src/main.luau
+
+# Custom sampling frequency (Hz)
+zune run --profile=100000 src/main.luau
+```
+
+Visualize the generated `profile.out` file using Luau's [`perfgraph.py`](https://github.com/luau-lang/luau/blob/master/tools/perfgraph.py).

@@ -1,0 +1,128 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# FileMemoryMap
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A memory-mapped region of an open file.
+
+```luau
+local file = zune.io.cwd():openFile("data.bin")
+local map = file:mmap()
+local buf = buffer.create(map.len)
+map:readPositional(0, buf)
+map:close()
+file:close()
+```
+
+## Properties
+### len
+Mapped length in bytes, or `0` once closed.
+```luau tooltips
+len: number
+```
+### offset
+Starting file offset in bytes.
+```luau tooltips
+offset: number
+```
+### open
+```luau tooltips
+open: boolean
+```
+## Methods
+### readPositional
+Copy bytes starting at `offset` in the mapping into `dest`.
+```luau tooltips
+:readPositional(offset: number, dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes copied.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### writePositional
+Write bytes from `src` starting at `offset` in the mapping.
+```luau tooltips
+:writePositional(offset: number, src: buffer | string, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `src: buffer | string{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### sync
+Flush changes in the mapping back to disk.
+```luau tooltips
+:sync(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### refresh
+Reload the mapping to pick up external changes to the file.
+```luau tooltips
+:refresh(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setLength
+Resize the mapping to `len` bytes.
+```luau tooltips
+:setLength(len: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `len: number{:luau}` - New mapping length in bytes. Must be greater than `0`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### ptr
+Get a `CPointer` to the start of the mapped memory region.
+```luau tooltips
+-- @link: (9,17)[../objects/CPointer]
+:ptr(): CPointer
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### close
+Unmap the memory region and close the handle.
+```luau tooltips
+:close(): ()
+```

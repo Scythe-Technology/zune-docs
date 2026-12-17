@@ -12,6 +12,10 @@ export default {
         title: 'Docs',
         type: 'menu',
         items: {
+            'v0.6.x': {
+                title: 'v0.6.x',
+                href: '/docs/v0.6.x'
+            },
             'v0.5.0': {
                 title: 'v0.5.x',
                 href: '/docs/v0.5.0'

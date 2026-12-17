@@ -1,0 +1,269 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Config
+`zune.config`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Read and load zune runtime config settings.
+
+## Functions
+### get
+Get the active runtime config.
+```luau tooltips
+-- @hover: (8,25)[export type ZuneConfiguration = {
+    runtime: {
+        use_detailed_error: boolean,
+        luau: {
+            default_ncg: boolean,
+            jit_enabled: boolean,
+            debug_level: number,
+            optimization_level: number,
+            coverage_level: number, 
+        },
+        features: {
+            io: boolean,
+            mem: boolean,
+            fmt: boolean,
+            luau: boolean,
+            task: boolean,
+            debug: boolean,
+            ascii: boolean,
+            serde: boolean,
+            regex: boolean,
+            config: boolean,
+            crypto: boolean,
+            random: boolean,
+            require: boolean,
+            testing: boolean,
+            process: boolean,
+            platform: boolean,
+            fs: boolean,
+            c: boolean,
+            gpio: boolean,
+            hash: boolean,
+            net: boolean,
+            time: boolean,
+            thread: boolean, 
+        }, 
+    },
+    format: {
+        enabled: boolean,
+        indent: number,
+        max_depth: number,
+        use_color: boolean,
+        table_address: boolean,
+        recursive_table: boolean,
+        sorted: boolean,
+        buffer_max_display: number, 
+    },
+    workspace: {
+        run_path: string?,
+        scripts: {
+            [string]: string
+        }, 
+    }
+}]
+get(): ZuneConfiguration
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### loadFromFile
+Read a TOML file from `dir` at `path` and apply it to the active runtime settings.
+Exits the process if a config field has the wrong type.
+
+(Command context only.)
+```luau tooltips
+-- @link: (19,22)[../objects/Dir]
+loadFromFile(dir: Dir, path: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dir: Dir{:luau}`
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the file cannot be read or contains invalid TOML.
+
+</details>
+
+### loadFromToml
+Parse a TOML config string and apply it to the active runtime settings.
+Exits the process if a config field has the wrong type.
+
+(Command context only.)
+```luau tooltips
+loadFromToml(toml: string | buffer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `toml: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the TOML input is invalid.
+
+</details>
+
+### getFromFile
+Read a TOML file into a new config table without changing the active runtime settings.
+Returns default settings if the file is missing, unreadable, or invalid TOML.
+Exits the process if a config field has the wrong type.
+Note that `workspace.cwd` and `runtime.luau.fflags` are still applied.
+
+(Command context only.)
+```luau tooltips
+-- @hover: (47,64)[export type ZuneConfiguration = {
+    runtime: {
+        use_detailed_error: boolean,
+        luau: {
+            default_ncg: boolean,
+            jit_enabled: boolean,
+            debug_level: number,
+            optimization_level: number,
+            coverage_level: number, 
+        },
+        features: {
+            io: boolean,
+            mem: boolean,
+            fmt: boolean,
+            luau: boolean,
+            task: boolean,
+            debug: boolean,
+            ascii: boolean,
+            serde: boolean,
+            regex: boolean,
+            config: boolean,
+            crypto: boolean,
+            random: boolean,
+            require: boolean,
+            testing: boolean,
+            process: boolean,
+            platform: boolean,
+            fs: boolean,
+            c: boolean,
+            gpio: boolean,
+            hash: boolean,
+            net: boolean,
+            time: boolean,
+            thread: boolean, 
+        }, 
+    },
+    format: {
+        enabled: boolean,
+        indent: number,
+        max_depth: number,
+        use_color: boolean,
+        table_address: boolean,
+        recursive_table: boolean,
+        sorted: boolean,
+        buffer_max_display: number, 
+    },
+    workspace: {
+        run_path: string?,
+        scripts: {
+            [string]: string
+        }, 
+    }
+}]
+-- @link: (18,21)[../objects/Dir]
+getFromFile(dir: Dir, path: string | buffer): ZuneConfiguration
+```
+<details open>
+<summary>Parameters</summary>
+- `dir: Dir{:luau}`
+- `path: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### getFromToml
+Parse a TOML config string into a new table without changing the active runtime settings.
+Returns default settings if the TOML input is invalid.
+Exits the process if a config field has the wrong type.
+Note that `workspace.cwd` and `runtime.luau.fflags` are still applied.
+
+(Command context only.)
+```luau tooltips
+-- @hover: (37,54)[export type ZuneConfiguration = {
+    runtime: {
+        use_detailed_error: boolean,
+        luau: {
+            default_ncg: boolean,
+            jit_enabled: boolean,
+            debug_level: number,
+            optimization_level: number,
+            coverage_level: number, 
+        },
+        features: {
+            io: boolean,
+            mem: boolean,
+            fmt: boolean,
+            luau: boolean,
+            task: boolean,
+            debug: boolean,
+            ascii: boolean,
+            serde: boolean,
+            regex: boolean,
+            config: boolean,
+            crypto: boolean,
+            random: boolean,
+            require: boolean,
+            testing: boolean,
+            process: boolean,
+            platform: boolean,
+            fs: boolean,
+            c: boolean,
+            gpio: boolean,
+            hash: boolean,
+            net: boolean,
+            time: boolean,
+            thread: boolean, 
+        }, 
+    },
+    format: {
+        enabled: boolean,
+        indent: number,
+        max_depth: number,
+        use_color: boolean,
+        table_address: boolean,
+        recursive_table: boolean,
+        sorted: boolean,
+        buffer_max_display: number, 
+    },
+    workspace: {
+        run_path: string?,
+        scripts: {
+            [string]: string
+        }, 
+    }
+}]
+getFromToml(toml: string | buffer): ZuneConfiguration
+```
+<details open>
+<summary>Parameters</summary>
+- `toml: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>

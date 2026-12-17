@@ -1,0 +1,54 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Random
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A stateful random number generator.
+
+```luau
+local rng = zune.random.new(42)
+print(rng:nextNumber())      -- [0, 1)
+print(rng:nextInteger(1, 6)) -- 1..6
+```
+
+## Methods
+### nextNumber
+Generate a random float in `[0, 1)` when called with no arguments, or in `[min, max)` when `min` and `max` are given.
+If `min` is greater than `max`, the bounds are swapped automatically.
+Both `min` and `max` must be given together.
+```luau tooltips
+:nextNumber(): number
+:nextNumber(min: number, max: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `min: number?{:luau}`
+- `max: number?{:luau}`
+</details>
+
+### nextInteger
+Generate a random integer in the inclusive range `[min, max]`.
+If `min` is greater than `max`, the bounds are swapped automatically.
+```luau tooltips
+:nextInteger(min: number, max: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `min: number{:luau}`
+- `max: number{:luau}`
+</details>
+
+### nextBoolean
+Generate a random boolean (`true` or `false`).
+```luau tooltips
+:nextBoolean(): boolean
+```
+
+### clone
+Clone this generator with a separate copy of its current state.
+```luau tooltips
+-- @link: (11,17)[../objects/Random]
+:clone(): Random
+```

@@ -1,0 +1,142 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Platform
+`zune.platform`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Inspect build-target platform info and host system details.
+
+## Properties
+### os
+Operating system the runtime was built for.
+```luau tooltips
+os: 
+    | "linux"
+    | "windows"
+    | "macos"
+    | "freebsd"
+    | "netbsd"
+    | "openbsd"
+```
+### abi
+Application binary interface (ABI) the runtime was built for.
+```luau tooltips
+abi: 
+    | "none"
+    | "gnu"
+    | "gnuabin32"
+    | "gnuabi64"
+    | "gnueabi"
+    | "gnueabihf"
+    | "gnuf32"
+    | "gnusf"
+    | "gnux32"
+    | "code16"
+    | "eabi"
+    | "eabihf"
+    | "ilp32"
+    | "android"
+    | "androideabi"
+    | "musl"
+    | "muslabin32"
+    | "muslabi64"
+    | "musleabi"
+    | "musleabihf"
+    | "muslf32"
+    | "muslsf"
+    | "muslx32"
+    | "msvc"
+    | "itanium"
+    | "cygnus"
+    | "simulator"
+    | "macabi"
+    | "ohos"
+    | "ohoseabi"
+```
+### cpu
+CPU architecture and byte order info.
+```luau tooltips
+-- @hover: (7,12)[<table> = {
+    arch: 
+        | "aarch64"
+        | "x86_64"
+        | "riscv64"
+        | "powerpc64le",
+    endian: "big" | "little", 
+}]
+cpu: <table>
+```
+### async
+Async I/O backend currently active in the runtime.
+```luau tooltips
+async: "io_uring" | "epoll" | "kqueue" | "iocp"
+```
+## Functions
+### getFreeMemory
+Get an estimate of free system memory.
+Includes inactive pages on macOS, and matches `getTotalMemory` on Windows.
+```luau tooltips
+getFreeMemory(): number
+```
+<details open>
+<summary>Returns</summary>
+- `megabytes: number{:luau}` - Estimated free system memory, in megabytes.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>
+
+### getTotalMemory
+Get the total installed physical memory.
+```luau tooltips
+getTotalMemory(): number
+```
+<details open>
+<summary>Returns</summary>
+- `megabytes: number{:luau}` - Total installed physical memory, in megabytes.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>
+
+### getPageSize
+Get the system's memory page size.
+```luau tooltips
+getPageSize(): number
+```
+<details open>
+<summary>Returns</summary>
+- `bytes: number{:luau}` - Page size, in bytes.
+</details>
+
+### getKernelVersion
+Get the OS kernel name (`Linux`, `Darwin`, `Windows`, `FreeBSD`, `OpenBSD`, or `NetBSD`) followed by its release version.
+```luau tooltips
+getKernelVersion(): string
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>
+
+### getHostName
+Get the host name of the current machine.
+```luau tooltips
+getHostName(): string
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>

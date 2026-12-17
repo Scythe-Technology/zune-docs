@@ -1,0 +1,47 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# InflateStream
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A streaming decompressor that reads compressed input from a `BufferArray`.
+
+```luau
+local stream = zune.serde.gzip.createDecompressor(compressed)
+local out = buffer.create(64)
+local n = stream:read(out)
+print(buffer.readstring(out, 0, n))
+stream:finish()
+```
+
+## Properties
+### array
+Source `BufferArray` holding compressed bytes.
+```luau tooltips
+-- @link: (8,19)[../objects/BufferArray]
+array: BufferArray
+```
+## Methods
+### read
+Decompress bytes into `dest`.
+```luau tooltips
+:read(dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of decompressed bytes written.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### finish
+Finish and close the decompressor stream.
+```luau tooltips
+:finish(): ()
+```

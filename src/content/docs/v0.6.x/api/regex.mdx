@@ -1,0 +1,35 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Regular Expression
+`zune.regex`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Regular expression matching, searching, and replacement powered by [PCRE2](https://pcre2project.github.io/pcre2/).
+
+## Functions
+### create
+Compile a PCRE2 regular expression pattern.
+
+Supported flags:
+- `i` — Case-insensitive matching.
+- `m` — Multiline mode (`^` and `$` match line boundaries).
+- `u` — UTF-8 mode.
+```luau tooltips
+-- @link: (51,56)[../objects/Regex]
+create(pattern: string | buffer, flags: string?): Regex
+```
+<details open>
+<summary>Parameters</summary>
+- `pattern: string | buffer{:luau}`
+- `flags: string?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Regex Error</h4>
+
+Throws if the pattern is invalid or `flags` contains unknown flags.
+
+</details>

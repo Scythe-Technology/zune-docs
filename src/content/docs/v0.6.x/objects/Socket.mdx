@@ -1,0 +1,428 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Socket
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A non-blocking network or Unix domain socket.
+
+```luau
+local sock = zune.net.openSocket("ipv4", "stream", "tcp")
+sock:connectAddress("127.0.0.1", 8080)
+sock:send("ping")
+local buf = buffer.create(64)
+local n = sock:recv(buf)
+print(buffer.readstring(buf, 0, n))
+sock:close()
+```
+
+## Properties
+### open
+```luau tooltips
+open: boolean
+```
+## Methods
+### send
+Send bytes from `src`, yielding until sent.
+```luau tooltips
+:send(src: string | buffer, srcOffset: number?, count: number?, timeout: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds. No timeout when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes sent: number{:luau}` - Number of bytes sent, or `0` on I/O failure or timeout.
+- `error: string?{:luau}` - Error name (such as `"Timeout"`), or `nil` on success.
+</details>
+
+### sendVec
+Send up to 4 buffers, strings, or `{ data, offset, count }` slices in a single write, yielding until sent.
+```luau tooltips
+-- @hover: (34,44)[export type NetworkVec = {string | buffer | number}]
+:sendVec(src: {string | buffer | NetworkVec}, timeout: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: {string | buffer | NetworkVec}{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes sent: number{:luau}` - Total number of bytes sent, or `0` on I/O failure or timeout.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if `src` contains more than 4 entries.
+
+</details>
+
+### sendToAddress
+Send a datagram to `address:port`, yielding until sent.
+```luau tooltips
+:sendToAddress(address: string, port: number, src: string | buffer, srcOffset: number?, count: number?, timeout: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `address: string{:luau}`
+- `port: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes sent: number{:luau}` - Number of bytes sent, or `0` on I/O failure or timeout.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws `socket has peer` if the socket is already connected.
+
+Throws if `port` is greater than `65535`.
+
+</details>
+
+### sendToUnix
+Send a datagram to the Unix domain socket at `unix`, yielding until sent.
+```luau tooltips
+:sendToUnix(unix: string, src: string | buffer, srcOffset: number?, count: number?, timeout: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `unix: string{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes sent: number{:luau}` - Number of bytes sent, or `0` on I/O failure or timeout.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws `unix sockets not supported` on platforms without Unix socket support.
+
+</details>
+
+### recv
+Receive bytes into `dest`, yielding until data arrives.
+```luau tooltips
+:recv(dest: buffer, destOffset: number?, count: number?, timeout: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes read, or `0` on EOF, I/O failure, or timeout.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### recvFrom
+Receive a datagram into `dest`, yielding until data arrives.
+```luau tooltips
+-- @hover: (90,104)[export type NetworkAddress = {
+    address: string,
+    port: number?, 
+}]
+:recvFrom(dest: buffer, destOffset: number?, count: number?, timeout: number?): (number, NetworkAddress?, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes read, or `0` on I/O failure or timeout.
+- `sender: NetworkAddress?{:luau}` - Remote sender address, or `nil` on failure.
+  - `address: string{:luau}`
+  - `port: number?{:luau}`
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### accept
+Accept the next incoming peer connection on this listening socket, yielding until a peer connects.
+```luau tooltips
+-- @link: (28,34)[../objects/Socket]
+:accept(timeout: number?): Socket
+```
+<details open>
+<summary>Parameters</summary>
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+</details>
+
+### connectAddress
+Connect the socket to `address:port`, yielding until connected.
+```luau tooltips
+:connectAddress(address: string, port: number, timeout: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `address: string{:luau}`
+- `port: number{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if `port` is greater than `65535` or the connection fails.
+
+</details>
+
+### connectUnix
+Connect the socket to the Unix domain socket at `path`, yielding until connected.
+```luau tooltips
+:connectUnix(path: string, timeout: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+- `timeout: number?{:luau}` - Optional timeout in seconds.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+</details>
+
+### listen
+Mark a bound socket as listening for incoming connections.
+```luau tooltips
+:listen(backlog: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `backlog: number?{:luau}`
+  - default: `128{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if `backlog` exceeds `2147483647` or the socket is not bound.
+
+</details>
+
+### bindAddress
+Bind the socket to `address:port`.
+```luau tooltips
+:bindAddress(address: string, port: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `address: string{:luau}`
+- `port: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if the socket is already bound or `port` is greater than `65535`.
+
+</details>
+
+### bindUnix
+Bind the socket to the Unix domain socket path `path`.
+```luau tooltips
+:bindUnix(path: string): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if the socket is already bound.
+
+</details>
+
+### setReuseAddress
+Enable or disable `SO_REUSEADDR`.
+```luau tooltips
+:setReuseAddress(enable: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enable: boolean{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+</details>
+
+### setReusePort
+Enable or disable `SO_REUSEPORT`. Has no effect on Windows.
+```luau tooltips
+:setReusePort(enable: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enable: boolean{:luau}`
+</details>
+
+### setKeepAlive
+```luau tooltips
+:setKeepAlive(enable: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enable: boolean{:luau}`
+</details>
+
+### setNoDelay
+```luau tooltips
+:setNoDelay(enable: boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `enable: boolean{:luau}`
+</details>
+
+### setSendBufferSize
+```luau tooltips
+:setSendBufferSize(size: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number{:luau}`
+</details>
+
+### setReceiveBufferSize
+```luau tooltips
+:setReceiveBufferSize(size: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number{:luau}`
+</details>
+
+### getSendBufferSize
+```luau tooltips
+:getSendBufferSize(): number
+```
+
+### getReceiveBufferSize
+```luau tooltips
+:getReceiveBufferSize(): number
+```
+
+### shutdown
+Shut down the send half, receive half, or both halves of the socket.
+```luau tooltips
+:shutdown(how: "send" | "receive" | "both"): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `how: "send" | "receive" | "both"{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if the socket is closed.
+
+</details>
+
+### close
+Close the socket and cancel any pending operations waiting on it.
+Calling `close` on an already-closed socket does nothing.
+```luau tooltips
+:close(): ()
+```
+
+### address
+Get the cached address recorded by `connect`, `accept`, or `bind`.
+```luau tooltips
+-- @hover: (13,27)[export type NetworkAddress = {
+    address: string,
+    port: number?, 
+}]
+:address(): NetworkAddress?
+```
+<details open>
+<summary>Returns</summary>
+- `address: NetworkAddress?{:luau}` - Cached socket address, or `nil` when unbound or closed.
+  - `address: string{:luau}`
+  - `port: number?{:luau}`
+</details>
+
+### localAddress
+Get the local address bound to this socket from the OS.
+```luau tooltips
+-- @hover: (18,32)[export type NetworkAddress = {
+    address: string,
+    port: number?, 
+}]
+:localAddress(): NetworkAddress
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if the socket is closed.
+
+</details>
+
+### peerAddress
+Get the remote peer address of this connected socket from the OS.
+```luau tooltips
+-- @hover: (17,31)[export type NetworkAddress = {
+    address: string,
+    port: number?, 
+}]
+:peerAddress(): NetworkAddress
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if the socket is closed.
+
+Throws `NotConnected` if the socket has no peer.
+
+</details>

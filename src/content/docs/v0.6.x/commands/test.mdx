@@ -1,0 +1,49 @@
+# `test`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Alias for [`zune run`](/docs/v0.6.x/commands/run) that forwards all flags and arguments directly to it.
+
+Because [`zune.testing`](/docs/v0.6.x/api/testing) is always enabled whenever tests are used, there is no separate test mode in the runtime. You can run test files with either `zune test` or `zune run`, and import `@zune/testing` for `describe`, `test`, `expect`, and `defer`.
+
+## Usage
+
+```bash
+zune test [run options] <file | script> [...args]
+```
+
+All [`zune run` flags](/docs/v0.6.x/commands/run#flags) (such as `-O<N>`, `-g<N>`, `-c<N>`, `--no-native`, `--no-jit`, `--limbo`, and `--no-fmt`) are supported.
+
+## Writing Tests
+
+Import `@zune/testing` to structure suites, assertions, and cleanup hooks:
+
+```luau copy showLineNumbers
+local testing = require("@zune/testing")
+
+local describe = testing.describe
+local test = testing.test
+local expect = testing.expect
+local defer = testing.defer
+
+local function add(a: number, b: number): number
+    return a + b
+end
+
+describe("math", function()
+    test("adds numbers", function()
+        expect(add(1, 2)).toBe(3)
+        expect(add(1, 2)).never.toBe(4)
+    end)
+
+    test("handles cleanup", function()
+        defer(function()
+            -- runs after this test completes
+        end)
+        expect(function()
+            add({} :: any, {} :: any)
+        end).toThrow()
+    end)
+end)
+```

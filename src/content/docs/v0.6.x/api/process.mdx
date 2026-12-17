@@ -1,0 +1,261 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Process
+`zune.process`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Spawn child processes, inspect the current process, read environment variables, and handle OS signals.
+
+## Properties
+### args
+Command-line arguments passed to the current script.
+```luau tooltips
+args: {string}
+```
+### env
+Table of process environment variables, loaded in order (later entries override earlier ones):
+- Startup process environment.
+- `.env` in the current working directory.
+- `.env.production`, `.env.development`, or `.env.test` when startup `LUAU_ENV` is `PRODUCTION`, `DEVELOPMENT`, or `TEST`.
+- `.env.local` in the current working directory.
+
+Missing files are skipped, and a malformed line stops parsing the rest of that file.
+```luau tooltips
+-- @hover: (7,12)[<table> = {
+    [string]: string
+}]
+env: <table>
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if an existing `.env` file cannot be read.
+
+</details>
+## Functions
+### getExePath
+Get the path of the currently running executable.
+```luau tooltips
+getExePath(): string
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Process Error</h4>
+
+Throws `UnsupportedPlatform` on unsupported hosts.
+
+</details>
+
+### openExeFile
+Open the currently running executable as a `File` handle.
+```luau tooltips
+-- @hover: (19,34)[export type OpenFileOptions = {
+    mode: string?,
+    follow_symlinks: boolean?,
+    allow_directory: boolean?,
+    nonblocking: boolean?,
+    path_only: boolean?,
+    allow_ctty: boolean?,
+    resolve_beneath: boolean?, 
+}]
+-- @link: (38,42)[../objects/File]
+openExeFile(opts: OpenFileOptions?): File
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: OpenFileOptions?{:luau}`
+  - `mode: string?{:luau}` - Access mode: `"r"` (read), `"w"` (write), or `"rw"` (read/write).
+    Defaults to read-only.
+  - `follow_symlinks: boolean?{:luau}` - Follow symbolic links when opening the file.
+    - default: `true{:luau}`
+  - `allow_directory: boolean?{:luau}` - Allow opening a directory path as a file descriptor.
+    - default: `true{:luau}`
+  - `nonblocking: boolean?{:luau}` - Open the descriptor in non-blocking mode.
+    - default: `true{:luau}`
+  - `path_only: boolean?{:luau}` - Open a path-only descriptor without read or write access to file contents.
+  - `allow_ctty: boolean?{:luau}` - Allow opening a terminal device.
+  - `resolve_beneath: boolean?{:luau}` - Prevent paths from resolving outside this directory.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### loadEnv
+Reload environment variables from the startup environment and `.env` files into a new table without changing `process.env`.
+Follows the same loading rules as `process.env`.
+```luau tooltips
+loadEnv(): {[string]: string}
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if an existing `.env` file cannot be read.
+
+</details>
+
+### pid
+Get the OS process ID of the current process.
+```luau tooltips
+pid(): number
+```
+
+### memoryUsage
+Get the current and peak memory usage (RSS) of this process, in bytes.
+On FreeBSD, OpenBSD, and NetBSD, both fields report peak RSS.
+```luau tooltips
+-- @hover: (16,34)[export type ProcessMemoryUsage = {
+    rss: number,
+    peak_rss: number, 
+}]
+memoryUsage(): ProcessMemoryUsage
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Platform Error</h4>
+
+</details>
+
+### create
+Start a child process and return a `ProcessChild` handle without waiting for it to exit.
+```luau tooltips
+-- @hover: (45,59)[export type ProcessOptions = {
+    cwd: string?,
+    env: {
+        [string]: string
+    }?,
+    shell: (boolean | string)?,
+    stdin: ("inherit" | "pipe" | "ignore")?,
+    stdout: ("inherit" | "pipe" | "ignore")?,
+    stderr: ("inherit" | "pipe" | "ignore")?, 
+}]
+-- @link: (63,75)[../objects/ProcessChild]
+create(exec: string, args: {string}?, opts: ProcessOptions?): ProcessChild
+```
+<details open>
+<summary>Parameters</summary>
+- `exec: string{:luau}`
+- `args: {string}?{:luau}`
+- `opts: ProcessOptions?{:luau}`
+  - `cwd: string?{:luau}` - Working directory for the child process. Inherits the current working directory when omitted.
+  - `env: {[string]: string}?{:luau}` - Replace the child's environment variables.
+    When omitted, inherits the process startup environment (not `process.env`).
+  - `shell: (boolean | string)?{:luau}` - Run the command through a shell, joining `args` with spaces:
+    - `true` — `powershell -c` on Windows, `/bin/sh -c` elsewhere.
+    - `"sh"` or `"/bin/sh"` — `/bin/sh -c`.
+    - `"bash"` — `bash -c`.
+    - `"ps"` or `"powershell"` — `powershell -c`.
+    - `"pwsh"` or `"powershell-core"` — `pwsh -c`.
+    - `"cmd"` — `cmd /c`.
+    - Any other string is run directly as the shell executable.
+  - `stdin: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stdin` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    Defaults to `"pipe"` for `create`, while `run` treats `"pipe"` as `"ignore"`.
+  - `stdout: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stdout` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    - default: `"pipe"{:luau}`
+  - `stderr: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stderr` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    - default: `"pipe"{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Process Error</h4>
+
+Throws `unsupported platform` on hosts that cannot spawn processes.
+
+</details>
+
+### run
+Start a child process, yield until it exits, and return its exit status along with any captured output.
+```luau tooltips
+-- @hover: (60,76)[export type ProcessResult = {
+    ok: boolean,
+    code: number,
+    kind: "exited" | "signal" | "error", 
+}
+
+export type ProcessRunResult = ProcessResult & {
+    stdout: buffer?,
+    stderr: buffer?, 
+}]
+-- @hover: (42,56)[export type ProcessOptions = {
+    cwd: string?,
+    env: {
+        [string]: string
+    }?,
+    shell: (boolean | string)?,
+    stdin: ("inherit" | "pipe" | "ignore")?,
+    stdout: ("inherit" | "pipe" | "ignore")?,
+    stderr: ("inherit" | "pipe" | "ignore")?, 
+}]
+run(exec: string, args: {string}?, opts: ProcessOptions?): ProcessRunResult
+```
+<details open>
+<summary>Parameters</summary>
+- `exec: string{:luau}`
+- `args: {string}?{:luau}`
+- `opts: ProcessOptions?{:luau}`
+  - `cwd: string?{:luau}` - Working directory for the child process. Inherits the current working directory when omitted.
+  - `env: {[string]: string}?{:luau}` - Replace the child's environment variables.
+    When omitted, inherits the process startup environment (not `process.env`).
+  - `shell: (boolean | string)?{:luau}` - Run the command through a shell, joining `args` with spaces:
+    - `true` — `powershell -c` on Windows, `/bin/sh -c` elsewhere.
+    - `"sh"` or `"/bin/sh"` — `/bin/sh -c`.
+    - `"bash"` — `bash -c`.
+    - `"ps"` or `"powershell"` — `powershell -c`.
+    - `"pwsh"` or `"powershell-core"` — `pwsh -c`.
+    - `"cmd"` — `cmd /c`.
+    - Any other string is run directly as the shell executable.
+  - `stdin: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stdin` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    Defaults to `"pipe"` for `create`, while `run` treats `"pipe"` as `"ignore"`.
+  - `stdout: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stdout` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    - default: `"pipe"{:luau}`
+  - `stderr: ("inherit" | "pipe" | "ignore")?{:luau}` - How to handle child `stderr` (`"inherit"`, `"pipe"`, or `"ignore"`).
+    - default: `"pipe"{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Process Error</h4>
+
+</details>
+
+### exit
+Exit the current process immediately and never return.
+```luau tooltips
+exit(code: number): never
+```
+<details open>
+<summary>Parameters</summary>
+- `code: number{:luau}` - Exit status code (truncated to 8 bits).
+</details>
+
+### onSignal
+Register a handler for `INT` or `TERM`, replacing any previously registered handler for that signal.
+
+(Main thread only.)
+```luau tooltips
+onSignal(signal: "INT" | "TERM", callback: () -> ()): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `signal: "INT" | "TERM"{:luau}`
+- `callback: () -> (){:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Process Error</h4>
+
+<h4>Thread Error</h4>
+
+</details>

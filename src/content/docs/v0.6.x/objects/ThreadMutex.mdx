@@ -1,0 +1,45 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# ThreadMutex
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A named mutex lock shared across worker threads.
+
+```luau
+local mu = zune.thread.createMutex("counter")
+mu:lock()
+-- critical section
+mu:unlock()
+```
+
+## Methods
+### lock
+Lock the mutex.
+Mutexes from `createMutex` yield until locked, while mutexes from `createHardMutex` block the OS thread.
+```luau tooltips
+:lock(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+For `createHardMutex`, throws `already locked` if the current thread already holds this mutex.
+
+</details>
+
+### unlock
+Unlock the mutex.
+```luau tooltips
+:unlock(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws `not locked` if the current thread does not hold this mutex.
+
+</details>

@@ -1,0 +1,45 @@
+# Commands
+
+---
+
+The `zune` CLI runs Luau scripts, manages packages and project config, builds standalone executables, and includes a debugger and hot-reloader.
+
+In `0.6.x`, `run`, `help`, and `info` are built into the native binary (<Badge variant="builtin">BUILT-IN</Badge>), while the rest ship as Luau scripts in `lib/cmd` next to the binary (<Badge variant="standard">STANDARD</Badge>).
+
+## Usage
+
+```bash
+zune <command> [...args]
+```
+
+## Command Reference
+
+### Execution & Development
+
+| Command | Type | Description |
+| --- | --- | --- |
+| [`run`](/docs/v0.6.x/commands/run) | <Badge variant="builtin">BUILT-IN</Badge> | Run a Luau file or named workspace script. |
+| [`watch`](/docs/v0.6.x/commands/watch) | <Badge variant="standard">STANDARD</Badge> | Run a script and automatically restart when loaded files change. |
+| [`test`](/docs/v0.6.x/commands/test) | <Badge variant="standard">STANDARD</Badge> | Run a Luau test file (alias for `run`). |
+| [`eval`](/docs/v0.6.x/commands/eval) | <Badge variant="standard">STANDARD</Badge> | Run an inline Luau snippet (aliases: `-e`, `--eval`). |
+| [`repl`](/docs/v0.6.x/commands/repl) | <Badge variant="standard">STANDARD</Badge> | Start an interactive Luau prompt (REPL). |
+| [`debug`](/docs/v0.6.x/commands/debug) | <Badge variant="standard">STANDARD</Badge> | Start an interactive debugger session. |
+
+### Project & Distribution
+
+| Command | Type | Description |
+| --- | --- | --- |
+| [`bundle`](/docs/v0.6.x/commands/bundle) | <Badge variant="standard">STANDARD</Badge> | Bundle scripts and assets into a standalone executable. |
+| [`bdump`](/docs/v0.6.x/commands/bdump) | <Badge variant="standard">STANDARD</Badge> | Inspect info and embedded files inside a bundled executable. |
+| [`package`](/docs/v0.6.x/commands/package) | <Badge variant="standard">STANDARD</Badge> | Install, add, inspect, build, and clean packages from `package.luau`. |
+| [`init`](/docs/v0.6.x/commands/init) | <Badge variant="standard">STANDARD</Badge> | Create `zune.toml`, `package.luau`, and starter files. |
+| [`setup`](/docs/v0.6.x/commands/setup) | <Badge variant="standard">STANDARD</Badge> | Generate `luau-lsp` editor config for zune types. |
+| [`upgrade`](/docs/v0.6.x/commands/upgrade) | <Badge variant="standard">STANDARD</Badge> | Upgrade or revert a managed zune installation. |
+
+### Inspection & Help
+
+| Command | Type | Description |
+| --- | --- | --- |
+| [`luau`](/docs/v0.6.x/commands/luau) | <Badge variant="standard">STANDARD</Badge> | Print the embedded Luau version or list visible fast flags. |
+| [`info`](/docs/v0.6.x/commands/info) | <Badge variant="builtin">BUILT-IN</Badge> | Show runtime and build info (aliases: `--version`, `version`). |
+| [`help`](/docs/v0.6.x/commands/help) | <Badge variant="builtin">BUILT-IN</Badge> | Show CLI help or per-command usage (aliases: `-h`, `--help`). |

@@ -1,0 +1,245 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Network
+`zune.net`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Low-level async sockets, DNS resolution, and HTTP head parsing.
+
+## Properties
+### ADDRF
+Platform address family (`AF_*`) constants.
+```luau tooltips
+-- @hover: (9,14)[<table> = {
+    RDS: number,
+    ROSE: number,
+    BRIDGE: number,
+    PHONET: number,
+    SNA: number,
+    FILE: number,
+    MPLS: number,
+    ROUTE: number,
+    WANPIPE: number,
+    UNSPEC: number,
+    CAIF: number,
+    NETROM: number,
+    UNIX: number,
+    INET: number,
+    ATMSVC: number,
+    MAX: number,
+    NETLINK: number,
+    IUCV: number,
+    SMC: number,
+    INET6: number,
+    TIPC: number,
+    KEY: number,
+    QIPCRTR: number,
+    VSOCK: number,
+    IPX: number,
+    ASH: number,
+    IB: number,
+    PACKET: number,
+    KCM: number,
+    DECnet: number,
+    RXRPC: number,
+    NETBEUI: number,
+    NFC: number,
+    ALG: number,
+    IEEE802154: number,
+    ISDN: number,
+    XDP: number,
+    LOCAL: number,
+    BLUETOOTH: number,
+    CAN: number,
+    LLC: number,
+    APPLETALK: number,
+    PPPOX: number,
+    ATMPVC: number,
+    AX25: number,
+    ECONET: number,
+    IRDA: number,
+    SECURITY: number,
+    X25: number, 
+}]
+ADDRF: <table>
+```
+### SOCK
+Platform socket type (`SOCK_*`) flags.
+```luau tooltips
+-- @hover: (8,13)[<table> = {
+    DCCP: number,
+    RAW: number,
+    RDM: number,
+    DGRAM: number,
+    PACKET: number,
+    STREAM: number,
+    SEQPACKET: number,
+    CLOEXEC: number,
+    NONBLOCK: number, 
+}]
+SOCK: <table>
+```
+### IPPROTO
+Platform IP protocol (`IPPROTO_*`) constants.
+```luau tooltips
+-- @hover: (11,16)[<table> = {
+    COMP: number,
+    ICMP: number,
+    ESP: number,
+    IGMP: number,
+    TCP: number,
+    ICMPV6: number,
+    MTP: number,
+    GRE: number,
+    SCTP: number,
+    MAX: number,
+    NONE: number,
+    FRAGMENT: number,
+    IDP: number,
+    UDPLITE: number,
+    HOPOPTS: number,
+    MH: number,
+    BEETPH: number,
+    AH: number,
+    IPIP: number,
+    IPV6: number,
+    PIM: number,
+    DSTOPTS: number,
+    UDP: number,
+    DCCP: number,
+    RAW: number,
+    PUP: number,
+    MPLS: number,
+    ENCAP: number,
+    RSVP: number,
+    ROUTING: number,
+    EGP: number,
+    TP: number,
+    IP: number, 
+}]
+IPPROTO: <table>
+```
+### HAS_UNIX_SOCKETS
+`true` if this build supports Unix domain sockets.
+```luau tooltips
+HAS_UNIX_SOCKETS: boolean
+```
+## Functions
+### openSocket
+Open a non-blocking socket and yield until it is ready.
+```luau tooltips
+-- @hover: (83,94)[type NetProtocol = 
+    | "ip"
+    | "icmp"
+    | "tcp"
+    | "udp"
+    | "ipv6"
+    | "icmpv6"
+    | "raw"]
+-- @hover: (29,38)[type NetDomain = 
+    | "unspec"
+    | "ipv4"
+    | "ipv6"
+    | "unix"]
+-- @hover: (55,62)[type NetType = 
+    | "stream"
+    | "dgram"
+    | "raw"
+    | "seqpacket"
+    | "rdm"]
+-- @link: (97,103)[../objects/Socket]
+openSocket(domain: number | NetDomain, type: number | NetType, protocol: number | NetProtocol): Socket
+```
+<details open>
+<summary>Parameters</summary>
+- `domain: number | NetDomain{:luau}` - Address family string name or `ADDRF` constant.
+- `type: number | NetType{:luau}` - Socket type string name or `SOCK` constant.
+- `protocol: number | NetProtocol{:luau}` - Protocol string name or `IPPROTO` constant.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if an unknown option name is given.
+
+</details>
+
+### getAddressList
+Resolve hostname `name` and `port` into a list of socket addresses.
+Yields when called from a yieldable coroutine.
+```luau tooltips
+-- @hover: (46,60)[export type NetworkAddress = {
+    address: string,
+    port: number?, 
+}]
+getAddressList(name: string, port: number): {NetworkAddress}
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+- `port: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Network Error</h4>
+
+Throws if `port` is greater than `65535` or resolution fails.
+
+</details>
+
+## Namespaces
+### http
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### parseRequestHead
+Parse a single HTTP/1.x request head from `buf` starting at 0-based `offset` for `count` bytes.
+```luau tooltips
+http.parseRequestHead(buf: buffer | string, offset: number, count: number, maxUri: number, maxHeaders: number, maxHeaderSize: number): (number?, string?, string?, boolean?, boolean?, {[string]: string}?, number?, boolean?)
+```
+<details open>
+<summary>Parameters</summary>
+- `buf: buffer | string{:luau}`
+- `offset: number{:luau}` - 0-based byte offset in `buf` to start parsing from.
+- `count: number{:luau}` - Number of bytes available from `offset`.
+- `maxUri: number{:luau}` - Maximum allowed byte length for the request target URI.
+- `maxHeaders: number{:luau}` - Maximum allowed number of header lines.
+- `maxHeaderSize: number{:luau}` - Maximum allowed byte length of a single header line.
+</details>
+<details open>
+<summary>Returns</summary>
+- `end offset: number?{:luau}` - 0-based byte offset in `buf` immediately after the `\r\n\r\n` terminator (where any request body starts), or `nil` when more bytes are needed or parsing fails.
+- `method: string?{:luau}` - Request method as sent (such as `"GET"`, `"POST"`), or an error message string when `end offset` is `nil` due to a malformed head or exceeded limit.
+- `target: string?{:luau}` - Raw request target URI (path and optional query string, not percent-decoded).
+- `percent encoded: boolean?{:luau}` - `true` if `target` contains a `%` character.
+- `keep alive: boolean?{:luau}` - `true` for HTTP/1.1 unless `Connection` is `"close"` (case-insensitive), and always `false` for HTTP/1.0.
+- `headers: { [string]: string }?{:luau}` - Parsed headers with lowercased keys, with duplicate header values joined by `","`.
+- `content length: number?{:luau}` - Parsed `Content-Length` in bytes, or `-1` when absent.
+- `chunked: boolean?{:luau}` - `true` when `Transfer-Encoding` is `"chunked"` and `Content-Length` is absent.
+</details>
+
+#### parseResponseHead
+Parse a single HTTP/1.x response head from `buf` starting at 0-based `offset` for `count` bytes.
+```luau tooltips
+http.parseResponseHead(buf: buffer | string, offset: number, count: number, maxHeaders: number, maxHeaderSize: number): (number?, (number | string)?, string?, {[string]: string}?, number?, boolean?)
+```
+<details open>
+<summary>Parameters</summary>
+- `buf: buffer | string{:luau}`
+- `offset: number{:luau}` - 0-based byte offset in `buf` to start parsing from.
+- `count: number{:luau}` - Number of bytes available from `offset`.
+- `maxHeaders: number{:luau}` - Maximum allowed number of header lines.
+- `maxHeaderSize: number{:luau}` - Maximum allowed byte length of a single header line.
+</details>
+<details open>
+<summary>Returns</summary>
+- `end offset: number?{:luau}` - 0-based byte offset in `buf` immediately after the `\r\n\r\n` terminator (where any response body starts), or `nil` when more bytes are needed or parsing fails.
+- `status code: (number | string)?{:luau}` - HTTP status code (such as `200`, `404`), or an error message string when `end offset` is `nil` due to a malformed head or exceeded limit.
+- `reason phrase: string?{:luau}` - Status reason phrase (such as `"OK"`), or `nil` when omitted.
+- `headers: { [string]: string }?{:luau}` - Parsed headers with lowercased keys, with duplicate header values joined by `","`.
+- `content length: number?{:luau}` - Parsed `Content-Length` in bytes, or `-1` when absent.
+- `chunked: boolean?{:luau}` - `true` when `Transfer-Encoding` is `"chunked"` and `Content-Length` is absent.
+</details>

@@ -1,0 +1,128 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Task
+`zune.task`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Schedule, delay, and manage Luau coroutines on zune's task scheduler.
+
+## Functions
+### cancel
+Remove `thread` from the scheduler and close it if it is suspended or finished.
+A thread currently on the call stack is left untouched.
+```luau tooltips
+cancel(thread: thread): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `thread: thread{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws if `thread` is currently running.
+
+</details>
+
+### defer
+Schedule `f` to run at the end of the current scheduler frame, after the calling thread yields.
+```luau tooltips
+defer(f: ((A...) ->  R...) | thread, A...): thread
+```
+<details open>
+<summary>Parameters</summary>
+- `f: ((A...) -> R...) | thread{:luau}`
+- `A...{:luau}`
+</details>
+
+### delay
+Schedule `f` to run after `sec` seconds.
+```luau tooltips
+delay(sec: number, f: ((A...) ->  R...) | thread, A...): thread
+```
+<details open>
+<summary>Parameters</summary>
+- `sec: number{:luau}`
+- `f: ((A...) -> R...) | thread{:luau}`
+- `A...{:luau}`
+</details>
+
+### spawn
+Start `f` immediately on a new scheduled thread and return that thread.
+```luau tooltips
+spawn(f: ((A...) ->  R...) | thread, A...): thread
+```
+<details open>
+<summary>Parameters</summary>
+- `f: ((A...) -> R...) | thread{:luau}`
+- `A...{:luau}`
+</details>
+
+### limit
+Start `f` immediately on a new scheduled thread with a time limit before timing out, and return that thread.
+If the thread runs continuously past `sec` without yielding, an `execution timeout` error is raised inside the spawned thread (not thrown to the caller of `task.limit`).
+```luau tooltips
+limit(sec: number, f: ((A...) ->  R...) | thread, A...): thread
+```
+<details open>
+<summary>Parameters</summary>
+- `sec: number{:luau}` - Max continuous runtime in seconds without yielding (must be greater than `0`). Time spent yielded does not count.
+- `f: ((A...) -> R...) | thread{:luau}`
+- `A...{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws `invalid timeout` if `sec` is less than or equal to `0`.
+
+</details>
+
+### wait
+Yield the current thread for `sec` seconds.
+```luau tooltips
+wait(sec: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `sec: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `elapsed: number{:luau}` - Actual elapsed wait time in seconds.
+</details>
+
+### count
+Count the tasks currently tracked by the scheduler.
+When given a `kinds` string, each character selects a count in order:
+- `s` — Sleeping tasks.
+- `d` — Deferred tasks.
+- `w` — Awaiting tasks.
+- `t` — Internal tasks.
+```luau tooltips
+count(): number
+count(kinds: string): ...number
+```
+<details open>
+<summary>Parameters</summary>
+- `kinds: string?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `counts: number?{:luau}` - Total task count across all kinds when `kinds` is omitted, or one count per character in `kinds`.
+- `...number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if `kinds` is longer than 4 characters or contains an unknown character.
+
+</details>
