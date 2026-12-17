@@ -1,0 +1,144 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CryptoTls
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A TLS client or server session that works directly on raw buffers (not tied to a socket).
+
+```luau
+local tls = zune.crypto.tls.createClient({
+    host = "example.com",
+    ca = zune.crypto.tls.bundleFromSystem(),
+})
+local out = buffer.create(zune.crypto.tls.MAX_RECORD_SIZE)
+local done, read, written = tls:handshake("", nil, nil, out)
+```
+
+## Properties
+### established
+Whether the TLS handshake has completed.
+```luau tooltips
+established: boolean
+```
+## Methods
+### handshake
+Advance the TLS handshake with received bytes and write outgoing handshake records into `send`.
+```luau tooltips
+:handshake(recv: string | buffer, recvOffset: number?, recvCount: number?, send: buffer, sendOffset: number?, sendCount: number?): (boolean, number, number)
+```
+<details open>
+<summary>Parameters</summary>
+- `recv: string | buffer{:luau}`
+- `recvOffset: number?{:luau}`
+- `recvCount: number?{:luau}`
+- `send: buffer{:luau}`
+- `sendOffset: number?{:luau}`
+- `sendCount: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `done: boolean{:luau}` - `true` once the handshake has completed.
+- `bytes read: number{:luau}` - Number of bytes read from `recv`.
+- `bytes written: number{:luau}` - Number of outgoing handshake bytes written to `send`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+Throws `already established` or `dead state` if the connection is not currently handshaking.
+
+</details>
+
+### encrypt
+Encrypt `cleartext` into TLS records in `ciphertext`.
+```luau tooltips
+:encrypt(cleartext: string | buffer, cleartextOffset: number?, cleartextCount: number?, ciphertext: buffer, ciphertextOffset: number?, ciphertextCount: number?): (number, number)
+```
+<details open>
+<summary>Parameters</summary>
+- `cleartext: string | buffer{:luau}`
+- `cleartextOffset: number?{:luau}`
+- `cleartextCount: number?{:luau}`
+- `ciphertext: buffer{:luau}`
+- `ciphertextOffset: number?{:luau}`
+- `ciphertextCount: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of plaintext bytes read from `cleartext`.
+- `bytes written: number{:luau}` - Number of encrypted bytes written to `ciphertext`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+Throws `not established` if the handshake has not completed.
+
+</details>
+
+### decrypt
+Decrypt TLS records from `ciphertext` into `cleartext`.
+```luau tooltips
+:decrypt(ciphertext: string | buffer, ciphertextOffset: number?, ciphertextCount: number?, cleartext: buffer, cleartextOffset: number?, cleartextCount: number?): (number, number, boolean)
+```
+<details open>
+<summary>Parameters</summary>
+- `ciphertext: string | buffer{:luau}`
+- `ciphertextOffset: number?{:luau}`
+- `ciphertextCount: number?{:luau}`
+- `cleartext: buffer{:luau}`
+- `cleartextOffset: number?{:luau}`
+- `cleartextCount: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of ciphertext bytes read from `ciphertext`.
+- `bytes written: number{:luau}` - Number of plaintext bytes written to `cleartext`.
+- `peer closed: boolean{:luau}` - `true` if the peer sent a `close_notify` alert.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+Throws `not established` if the handshake has not completed.
+
+</details>
+
+### alpn
+Get the negotiated ALPN protocol name.
+```luau tooltips
+:alpn(): string?
+```
+<details open>
+<summary>Returns</summary>
+- `protocol: string?{:luau}` - Negotiated ALPN protocol name, or `nil` if none was negotiated.
+</details>
+
+### close
+Write a TLS `close_notify` alert record into `ciphertext`.
+```luau tooltips
+:close(ciphertext: buffer, ciphertextOffset: number?, ciphertextCount: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `ciphertext: buffer{:luau}`
+- `ciphertextOffset: number?{:luau}`
+- `ciphertextCount: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written to `ciphertext`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Tls Error</h4>
+
+Throws `not established` if the handshake has not completed.
+
+</details>

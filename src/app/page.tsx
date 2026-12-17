@@ -11,43 +11,44 @@ export const metadata = {
 
 import LOGO_DARK from '../../public/logo-dark.svg';
 import LOGO_LIGHT from '../../public/logo-light.svg';
+import { ParticleBackground } from './components/Particles';
+import { CopyCode } from './components/Code';
 
 export default async function Page(props) {
   return (<div className="h-screen flex justify-center overflow-visible">
     <div className="overflow-visible">
-      <div className="mt-[-20px] flex h-[40%] items-center justify-center gap-[10rem] overflow-visible">
+      <div className="-mt-5 flex h-[40%] items-center justify-center gap-40 overflow-visible">
         <div className="flex items-center justify-center overflow-visible">
-          <div className="max-w-full flex-shrink-0 px-4 text-center w-[120%] lg:pt-8 overflow-visible">
-            <div className="mt-5 flex overflow-hidden h-[20rem]">
+          <div className="max-w-full shrink-0 px-4 text-center w-[120%] lg:pt-8 overflow-visible">
+            <div className="mt-5 flex overflow-hidden h-80">
               <Image src={LOGO_LIGHT} className="text-center block dark:hidden mx-auto h-[140%]" width={356} height={256} alt={''} />
               <Image src={LOGO_DARK} className="text-center dark:block hidden mx-auto h-[140%]" width={356} height={256} alt={''} />
             </div>
-            <p className="mt-6 text-lg leading-8 text-black dark:text-white">High-performance <a href="https://luau.org/">Luau</a> runtime</p>
-            <p className="text-lg leading-8 text-black dark:text-white">packed with features & built for developers.</p>
-            {/* TODO: Add tabs for installation commands, when we have commands for Linux, macOS, and Windows */}
-            {/* <Tabs items={['Linux & macOs', 'Windows']}>
+            <h1 className="mt-6 text-lg leading-8 text-black dark:text-white">High-performance <a href="https://luau.org/">Luau</a> runtime</h1>
+            <h1 className="text-lg leading-8 text-black dark:text-white">packed with features & built for developers.</h1>
+            <Tabs items={['Linux/macOS/BSD', 'Windows']}>
               <Tabs.Tab>
-                <div className="pace-x-4 justify-center flex">
-                  <div className="flex items-center justify-center text-black dark:text-neutral-200 border border-neutral-800 dark:border-neutral-400 bg-white dark:bg-neutral-900 font-mono text-sm py-3 px-4 rounded-md">
+                <div className="space-x-4 justify-center flex">
+                  <div className="flex items-center justify-center text-black dark:text-neutral-200 x:ring-1 dark:ring-neutral-700 bg-white dark:bg-black font-mono text-sm py-3 px-4">
                     <div className="flex gap-1">
-                      <span className="text-neutral-600">$ </span>
-                      <span>curl -sSfL https://a zune domain/install.sh | bash</span>
+                      <CopyCode text="curl -sSfL https://zune.sh/install | sh" />
                     </div>
                   </div>
                 </div>
+                <h1 className="mt-2 text-xs"><a href="./install" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>VIEW SOURCE</a></h1>
               </Tabs.Tab>
               <Tabs.Tab>
                 <div className="space-x-4 justify-center flex">
-                  <div className="flex items-center justify-center text-black dark:text-neutral-200 border border-neutral-800 dark:border-neutral-400 bg-white dark:bg-neutral-900 font-mono text-sm py-3 px-4 rounded-md">
+                  <div className="flex items-center justify-center text-black dark:text-neutral-200 x:ring-1 dark:ring-neutral-700 bg-white dark:bg-black font-mono text-sm py-3 px-4">
                     <div className="flex gap-1">
-                      <span className="text-neutral-600">$ </span>
-                      <span>A windows powershell script</span>
+                      <CopyCode text="irm https://zune.sh/install.ps1 | iex" />
                     </div>
                   </div>
                 </div>
+                <h1 className="mt-2 text-xs"><a href="./install.ps1" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>VIEW SOURCE</a></h1>
               </Tabs.Tab>
-            </Tabs> */}
-            <div className="mt-6 flex items-center justify-center gap-5">
+            </Tabs>
+            <div className="mt-5 flex items-center justify-center gap-5">
               <div className="text-white h-full">
                 <a href="https://github.com/Scythe-Technology/zune" target="_blank"
                   className="inline-flex justify-center items-center rounded-md bg-black px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
@@ -59,7 +60,7 @@ export default async function Page(props) {
                   </svg>View Source</a>
               </div>
               <div className="text-white dark:text-black h-full">
-                <a href="/docs/v0.5.0"
+                <a href="/docs/v0.6.x"
                   className="rounded-md h-full inline-block bg-black dark:bg-white px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-neutral-900 dark:hover:bg-neutral-400 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-400 dark:focus-visible:outline-neutral-900"
                   rel="noreferrer" style={{ textDecoration: "none", color: "inherit" }} >Get Started</a>
               </div>
@@ -67,14 +68,13 @@ export default async function Page(props) {
           </div>
         </div>
         <div className="hidden align-top lg:flex content-start flex-col">
-          <div className="w-[30vw] max-w-[500px] top-0 h-[100px]">
+          <div className="w-[30vw] max-w-125 top-0 h-25">
             <CodeExample />
           </div>
         </div>
       </div>
     </div>
-    <div className="pattern-container">
-    </div>
+    <ParticleBackground />
     <style>{'.nx-mt-6 { margin-top: 0.25rem; } .nx-mb-4 { margin-bottom: 0rem; }'}</style>
   </div>)
 }

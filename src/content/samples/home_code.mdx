@@ -24,18 +24,18 @@ print(platform.cpu.arch) -- <CPU Architecture>
 $ zune run os_arch
 ```
 ```ansi
-Linux
+linux
 x86_64
 ```
   </Tabs.Tab>
   <Tabs.Tab>
 ```luau copy showLineNumbers filename="server.luau"
-local net = zune.net
+local http = require("@zune/net/http/server")
 
-local server = net.serve({
+local server = http.serve({
     port = 8080,
     request = function(req)
-        return "Hello!";
+        return "Hello!"
     end
 })
 
@@ -50,7 +50,7 @@ Http Server Running.
   </Tabs.Tab>
   <Tabs.Tab>
 ```luau copy showLineNumbers filename="test_cases.luau"
-local testing = zune.testing
+local testing = require("@zune/testing")
 
 local describe = testing.describe
 local expect = testing.expect
@@ -58,7 +58,7 @@ local test = testing.test
 
 describe("Scope", function()
     test("Case", function()
-        expect(1).toBe(1);
+        expect(1).toBe(1)
     end)
 end)
 ```
@@ -69,7 +69,7 @@ $ zune test test_cases
 [1;32mPASS[0m [2mScope [0m([1mCase[0m) [2m[0ms][0m
 
 [1mTests[0m: 1 total
-[1mTime[0m:  0.001 s
+[1mTime[0m:  0 s
 ```
   </Tabs.Tab>
 </Tabs>

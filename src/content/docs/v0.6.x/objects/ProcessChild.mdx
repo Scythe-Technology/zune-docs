@@ -1,0 +1,70 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# ProcessChild
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A running or completed child process spawned by `process.create`.
+
+```luau
+local child = zune.process.create("echo", { "hello" })
+local res = child:wait()
+print(res.ok, res.code)
+```
+
+## Properties
+### pid
+Process ID. On Windows, this is the native handle address rather than the Win32 PID.
+```luau tooltips
+pid: number
+```
+### stdin
+```luau tooltips
+-- @link: (8,12)[../objects/File]
+stdin: File?
+```
+### stdout
+```luau tooltips
+-- @link: (9,13)[../objects/File]
+stdout: File?
+```
+### stderr
+```luau tooltips
+-- @link: (9,13)[../objects/File]
+stderr: File?
+```
+## Methods
+### wait
+Yield until the child process exits and return its status.
+Returns immediately if the child has already exited. Wait failures are reported with `kind == "error"`.
+```luau tooltips
+-- @hover: (10,23)[export type ProcessResult = {
+    ok: boolean,
+    code: number,
+    kind: "exited" | "signal" | "error", 
+}]
+:wait(): ProcessResult
+```
+
+### kill
+Send `signal` to the child process, yield until it exits, and return its status.
+```luau tooltips
+-- @hover: (79,92)[export type ProcessResult = {
+    ok: boolean,
+    code: number,
+    kind: "exited" | "signal" | "error", 
+}]
+:kill(signal: ("TERM" | "KILL" | "INT" | "HUP" | "QUIT" | "USR1" | "USR2")?): ProcessResult
+```
+<details open>
+<summary>Parameters</summary>
+- `signal: ("TERM" | "KILL" | "INT" | "HUP" | "QUIT" | "USR1" | "USR2")?{:luau}` - Signal name to send. Ignored on Windows, where the resulting signal code is `1`.
+  - default: `"TERM"{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Process Error</h4>
+
+</details>

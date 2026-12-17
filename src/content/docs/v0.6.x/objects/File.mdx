@@ -1,0 +1,259 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# File
+extends [`Descriptor{:luau}`](../objects/Descriptor)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+An open handle to a regular file or pipe.
+
+```luau
+local dir = zune.fs.createTempDir({ cleanup = true })
+local file = dir:createFile("hello.txt", { read = true })
+file:writePositional(0, "hello")
+local buf = buffer.create(5)
+file:readPositional(0, buf)
+print(buffer.tostring(buf)) -- "hello"
+file:close()
+dir:close()
+```
+
+## Methods
+### size
+Get the file size in bytes.
+```luau tooltips
+:size(): number
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setSize
+Resize the file to `size` bytes, shrinking or zero-filling it as needed.
+```luau tooltips
+:setSize(size: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number{:luau}` - Target size in bytes.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### setTimestamps
+Set the file's last-accessed and last-modified timestamps, in nanoseconds.
+```luau tooltips
+:setTimestamps(accessedTime: number, modifiedTime: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `accessedTime: number{:luau}`
+- `modifiedTime: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### read
+Read streaming data from a pipe into `dest`.
+```luau tooltips
+:read(dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes read, or `0` on EOF or error.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws on regular files. Use `readPositional` instead.
+
+</details>
+
+### readPositional
+Read bytes from a regular file at `offset` into `dest`.
+```luau tooltips
+:readPositional(offset: number, dest: buffer, destOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `dest: buffer{:luau}`
+- `destOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes read, or `0` on EOF or error.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws on pipes. Use `read` instead.
+
+</details>
+
+### write
+Write streaming data from `src` to a pipe.
+```luau tooltips
+:write(src: string | buffer, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` on error.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws on regular files. Use `writePositional` instead.
+
+</details>
+
+### writePositional
+Write bytes from `src` to a regular file at `offset`.
+```luau tooltips
+:writePositional(offset: number, src: string | buffer, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` on error.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws on pipes. Use `write` instead.
+
+</details>
+
+### lock
+Lock or change the lock mode on the file.
+```luau tooltips
+:lock(lockMode: ("shared" | "exclusive" | "none")?): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `lockMode: ("shared" | "exclusive" | "none")?{:luau}`
+  - default: `"exclusive"{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `locked: boolean{:luau}` - `true` if the lock succeeded.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### unlock
+Release any lock held on the file.
+```luau tooltips
+:unlock(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### isTty
+Check whether this handle is connected to a terminal (TTY).
+```luau tooltips
+:isTty(): boolean
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### sync
+Flush buffered file data and info to disk.
+Blocks the OS thread until complete and does not yield.
+```luau tooltips
+:sync(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### mmap
+Map a region of the file into memory.
+```luau tooltips
+-- @hover: (13,33)[export type FileMemoryMapOptions = {
+    len: number?,
+    offset: number?,
+    read: boolean?,
+    write: boolean?,
+    populate: boolean?, 
+}]
+-- @link: (37,50)[../objects/FileMemoryMap]
+:mmap(opts: FileMemoryMapOptions?): FileMemoryMap
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: FileMemoryMapOptions?{:luau}`
+  - `len: number?{:luau}` - Number of bytes to map. Defaults to the rest of the file from `offset`.
+  - `offset: number?{:luau}` - Starting file offset in bytes. Must be a multiple of the system page size.
+    - default: `0{:luau}`
+  - `read: boolean?{:luau}` - Allow reading from the mapping.
+    - default: `true{:luau}`
+  - `write: boolean?{:luau}` - Allow writing to the mapping.
+    - default: `false{:luau}`
+  - `populate: boolean?{:luau}` - Load mapped pages into memory upfront when created.
+    - default: `true{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>

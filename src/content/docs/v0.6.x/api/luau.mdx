@@ -1,0 +1,245 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Luau
+`zune.luau`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Parse, compile, load, and inspect Luau code.
+
+## Functions
+### compile
+Compile Luau source code into bytecode.
+```luau tooltips
+-- @hover: (40,58)[export type LuauCompileOptions = {
+    debug_level: number?,
+    optimization_level: number?,
+    coverage_level: number?,
+    type_info_Level: number?, 
+}]
+compile(source: string | buffer, opts: LuauCompileOptions?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `source: string | buffer{:luau}`
+- `opts: LuauCompileOptions?{:luau}`
+  - `debug_level: number?{:luau}` - Debug info level (`0` to `2`). Defaults to the runtime setting.
+  - `optimization_level: number?{:luau}` - Optimization level (`0` to `2`). Defaults to the runtime setting.
+  - `coverage_level: number?{:luau}` - Code coverage level (`0` to `2`).
+  - `type_info_Level: number?{:luau}` - Type info level (`0` to `1`).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws the compiler error message if compilation fails or an option is out of range.
+
+</details>
+
+### load
+Load compiled Luau bytecode into a callable function.
+```luau tooltips
+-- @hover: (39,54)[export type LuauLoadOptions = {
+    env: {
+        [any]: any
+    }?,
+    chunk_name: string?,
+    native_code_gen: boolean?, 
+}]
+load(bytecode: string | buffer, opts: LuauLoadOptions?): ((...any) -> ...any)
+```
+<details open>
+<summary>Parameters</summary>
+- `bytecode: string | buffer{:luau}`
+- `opts: LuauLoadOptions?{:luau}`
+  - `env: {[any]: any}?{:luau}` - Custom global environment table for the loaded chunk.
+    Providing a table with a metatable disables native codegen.
+  - `chunk_name: string?{:luau}` - Chunk name shown in stack traces and debug info.
+    - default: `"(load)"{:luau}`
+  - `native_code_gen: boolean?{:luau}` - Compile the loaded chunk with native codegen when `true`, as long as native codegen is supported and JIT is enabled.
+    - default: `false{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if the bytecode is invalid.
+
+</details>
+
+### coverage
+Get line hit counts collected while `fn` ran.
+```luau tooltips
+-- @hover: (36,52)[export type LuauCoverageData = {
+    name: string,
+    line: number,
+    depth: number,
+    [number]: number, 
+}]
+coverage(fn: (...any) -> ...any): {LuauCoverageData}
+```
+<details open>
+<summary>Parameters</summary>
+- `fn: (...any) -> ...any{:luau}`
+</details>
+
+### sync
+Call a function on the current thread without allowing it to yield, and return its results.
+```luau tooltips
+sync((A...) ->  R..., A...):  R...
+```
+<details open>
+<summary>Parameters</summary>
+- `(A...) -> R...{:luau}`
+- `A...{:luau}`
+</details>
+
+### garbagecollect
+Run the Luau garbage collector.
+```luau tooltips
+garbagecollect(step: boolean?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `step: boolean?{:luau}` - Pass `true` to run a single step instead of a full collection cycle.
+</details>
+
+### parse
+Parse Luau source code into an AST.
+```luau tooltips
+-- @hover: (30,41)[type Position = {
+    line: number,
+    column: number, 
+}
+
+export type ParseResult = {
+    errors: {{
+        message: string,
+        span_start: vector,
+        span_stop: vector, 
+    }}?,
+    root: {any},
+    eof: {
+        text: "",
+        position: Position,
+        tag: "eof"
+    },
+    lines: number,
+    line_offsets: {number},
+    hotcomments: {{
+        header: boolean,
+        content: string,
+        span_start: vector,
+        span_stop: vector, 
+    }}, 
+}]
+parse(src: string | buffer): ParseResult
+```
+<details open>
+<summary>Parameters</summary>
+- `src: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `result: ParseResult{:luau}` - Parsed AST table. On syntax errors, `errors` holds the errors and `root` is empty.
+  - `errors: {{message: string, span_start: vector, span_stop: vector, }}?{:luau}` - Syntax errors found while parsing. `span_start` and `span_stop` are vectors of `(column, line, 0)`.
+  - `root: {any}{:luau}`
+  - `eof: {text: "", position: Position, tag: "eof"}{:luau}`
+  - `lines: number{:luau}`
+  - `line_offsets: {number}{:luau}`
+  - `hotcomments: {{header: boolean, content: string, span_start: vector, span_stop: vector, }}{:luau}`
+</details>
+
+### parseExpr
+Parse a single Luau expression into an AST node.
+```luau tooltips
+parseExpr(src: string | buffer): any
+```
+<details open>
+<summary>Parameters</summary>
+- `src: string | buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `result: any{:luau}` - Parsed expression AST node, or a result table with `errors` set on syntax errors.
+</details>
+
+## Namespaces
+### fflag
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### get
+Get the current value and info of a Luau fast flag.
+```luau tooltips
+-- @hover: (26,35)[export type LuauFFlagBoolean = {
+    name: string,
+    type: "boolean",
+    value: boolean,
+    dynamic: boolean, 
+}
+
+export type LuauFFlagInteger = {
+    name: string,
+    type: "integer",
+    value: number,
+    dynamic: boolean, 
+}
+
+export type LuauFFlag = LuauFFlagBoolean | LuauFFlagInteger]
+fflag.get(name: string): LuauFFlag
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if no fast flag exists with `name`.
+
+</details>
+
+#### set
+Set the value of a Luau fast flag.
+```luau tooltips
+fflag.set(name: string, value: boolean | number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+- `value: boolean | number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if no fast flag exists with `name` or `value` has the wrong type.
+
+</details>
+
+#### list
+List all Luau fast flags and their current values.
+```luau tooltips
+-- @hover: (16,25)[export type LuauFFlagBoolean = {
+    name: string,
+    type: "boolean",
+    value: boolean,
+    dynamic: boolean, 
+}
+
+export type LuauFFlagInteger = {
+    name: string,
+    type: "integer",
+    value: number,
+    dynamic: boolean, 
+}
+
+export type LuauFFlag = LuauFFlagBoolean | LuauFFlagInteger]
+fflag.list(): {LuauFFlag}
+```

@@ -1,0 +1,253 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Time
+`zune.time`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Work with wall-clock timestamps, calendar dates, monotonic instants, and CPU clocks.
+
+## Functions
+### timestamp
+Get the current Unix timestamp in seconds.
+```luau tooltips
+timestamp(): number
+```
+
+### timestampMillis
+Get the current Unix timestamp in milliseconds.
+```luau tooltips
+timestampMillis(): number
+```
+
+## Namespaces
+### date
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### now
+Get a `DateTime` for the current wall-clock time.
+```luau tooltips
+-- @link: (13,21)[../objects/DateTime]
+date.now(): DateTime
+```
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### parse
+Parse a date string in ISO 8601, RFC 3339, or RFC 2822 format.
+```luau tooltips
+-- @link: (27,35)[../objects/DateTime]
+date.parse(date: string): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `date: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### fromIsoDate
+Parse an ISO 8601 date string, including date-only strings without a time part.
+```luau tooltips
+-- @link: (33,41)[../objects/DateTime]
+date.fromIsoDate(date: string): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `date: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### fromUnixTimestamp
+Create a `DateTime` from a Unix timestamp in seconds.
+```luau tooltips
+-- @link: (44,52)[../objects/DateTime]
+date.fromUnixTimestamp(timestamp: number): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `timestamp: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### fromUnixTimestampMillis
+Create a `DateTime` from a Unix timestamp in milliseconds.
+```luau tooltips
+-- @link: (50,58)[../objects/DateTime]
+date.fromUnixTimestampMillis(timestamp: number): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `timestamp: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### fromLocalTime
+Create a `DateTime` from calendar fields in the local time zone.
+Omitted fields default to `1970-01-01T00:00:00.000`.
+```luau tooltips
+-- @link: (137,145)[../objects/DateTime]
+date.fromLocalTime(year: number?, month: number?, day: number?, hour: number?, minute: number?, second: number?, millisecond: number?): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `year: number?{:luau}`
+  - default: `1970{:luau}`
+- `month: number?{:luau}`
+  - default: `1{:luau}`
+- `day: number?{:luau}`
+  - default: `1{:luau}`
+- `hour: number?{:luau}`
+  - default: `0{:luau}`
+- `minute: number?{:luau}`
+  - default: `0{:luau}`
+- `second: number?{:luau}`
+  - default: `0{:luau}`
+- `millisecond: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+#### fromUniversalTime
+Create a `DateTime` from calendar fields in UTC.
+Omitted fields default to `1970-01-01T00:00:00.000`.
+```luau tooltips
+-- @link: (141,149)[../objects/DateTime]
+date.fromUniversalTime(year: number?, month: number?, day: number?, hour: number?, minute: number?, second: number?, millisecond: number?): DateTime
+```
+<details open>
+<summary>Parameters</summary>
+- `year: number?{:luau}`
+  - default: `1970{:luau}`
+- `month: number?{:luau}`
+  - default: `1{:luau}`
+- `day: number?{:luau}`
+  - default: `1{:luau}`
+- `hour: number?{:luau}`
+  - default: `0{:luau}`
+- `minute: number?{:luau}`
+  - default: `0{:luau}`
+- `second: number?{:luau}`
+  - default: `0{:luau}`
+- `millisecond: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+### instant
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### now
+Capture the current steady (monotonic) timestamp for measuring elapsed time.
+```luau tooltips
+instant.now(): buffer
+```
+<details open>
+<summary>Returns</summary>
+- `instant: buffer{:luau}` - 12-byte buffer (first 8 bytes store whole seconds as a native-endian `f64`, remaining 4 bytes store leftover nanoseconds as a native-endian `u32`).
+</details>
+
+#### diff
+Get the elapsed time from `before` to `after`.
+```luau tooltips
+instant.diff(after: buffer, before: buffer): number
+```
+<details open>
+<summary>Parameters</summary>
+- `after: buffer{:luau}`
+- `before: buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `seconds: number{:luau}` - Elapsed time in seconds.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Time Error</h4>
+
+Throws `invalid instant buffer` if either buffer is not 12 bytes.
+
+</details>
+
+#### elapsed
+Get the elapsed time since the instant `since`.
+```luau tooltips
+instant.elapsed(since: buffer): number
+```
+<details open>
+<summary>Parameters</summary>
+- `since: buffer{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `seconds: number{:luau}` - Elapsed time in seconds.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Time Error</h4>
+
+Throws `invalid instant buffer` if `since` is not 12 bytes.
+
+</details>
+
+### process
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### now
+Get CPU time used by the current process (not wall-clock time).
+```luau tooltips
+process.now(): number
+```
+<details open>
+<summary>Returns</summary>
+- `seconds: number{:luau}` - CPU time in seconds.
+</details>
+
+### thread
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### now
+Get CPU time used by the current OS thread (not wall-clock time).
+```luau tooltips
+thread.now(): number
+```
+<details open>
+<summary>Returns</summary>
+- `seconds: number{:luau}` - CPU time in seconds.
+</details>

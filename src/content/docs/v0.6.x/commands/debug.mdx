@@ -1,0 +1,64 @@
+# `debug`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+import { Callout } from 'nextra/components'
+
+Starts an interactive debugger for a Luau script over zune's IPC protocol (`@zune/ipc`). Supports breakpoints, stepping, running expressions, editing values live, memory snapshots, and debugging worker threads.
+
+## Usage
+
+```bash
+zune debug [--break <source>:<line>] <file> [...args]
+```
+
+## Flags
+
+| Flag | Description |
+| --- | --- |
+| `--break <source>:<line>` | Set an initial breakpoint before the script starts. Can be passed multiple times. |
+
+Command history is saved to `~/.zune/.debug_history`.
+
+## Interactive Commands
+
+| Command | Description |
+| --- | --- |
+| `run` | Start running the script. |
+| `continue`, `c` | Resume running until the next pause. |
+| `step`, `s` | Step into function calls. |
+| `next`, `n` | Step over the next line. |
+| `out` | Step out of the current function. |
+| `pauses` | List all paused runtimes (main and worker threads). |
+| `pause <id>` | Select an active pause by ID. |
+| `break <source>:<line>` | Add or replace a breakpoint. |
+| `break list` | List all configured breakpoints. |
+| `delete <source>:<line>` | Remove a breakpoint. |
+| `stack` | Show the call stack for the selected pause. |
+| `locals <level>` | Inspect local variables at stack frame `level`. |
+| `params <level>` | Inspect function parameters at stack frame `level`. |
+| `upvalues <level>` | Inspect upvalues at stack frame `level`. |
+| `globals <level>` | Inspect globals at stack frame `level`. |
+| `eval <expr>` | Run an expression in the selected frame. |
+| `set <scope> <level> <id> <type> [value]` | Change a variable or table field (`type`: `nil`, `boolean`, `number`, `string`, `buffer`, `vector` — buffers use base64). |
+| `modules` | List loaded modules. |
+| `exception` | Show details for the current exception pause. |
+| `exceptions <on\|off> <on\|off>` | Toggle handled and unhandled exception breakpoints. |
+| `memory` | Show a quick memory snapshot. |
+| `memory detail` | Show a detailed memory breakdown while paused. |
+| `memory collect` | Run the garbage collector and show a detailed memory breakdown. |
+| `restart`, `r` | Restart the script while keeping your breakpoints. |
+| `quit`, `q` | Exit the debug session. |
+
+## Example
+
+```sh
+$ zune debug src/main.luau
+(dbg-start) › break src/main.luau:10
+(dbg-start) › run
+```
+
+<Callout type="info">
+For IDE debugging, see the [VSCode DAP extension](https://github.com/Sythivo/zune-debugger-vscode), which connects to zune via [`zune run --ipc-debug=<port>`](/docs/v0.6.x/commands/run#flags).
+</Callout>

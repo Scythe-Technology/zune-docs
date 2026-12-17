@@ -1,0 +1,408 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CPointer
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A raw C memory address with bounds-aware read, write, and lifetime controls.
+
+```luau
+local ptr = zune.c.alloc(4, 4)
+ptr:writei32(0, 42)
+print(ptr:readi32(0)) -- 42
+zune.c.free(ptr)
+```
+
+## Methods
+### release
+Allow the garbage collector to free this allocated pointer once unreachable.
+```luau tooltips
+-- @link: (13,21)[../objects/CPointer]
+:release(): CPointer
+```
+
+### retain
+Prevent the garbage collector from freeing this allocated pointer.
+```luau tooltips
+-- @link: (12,20)[../objects/CPointer]
+:retain(): CPointer
+```
+
+### tag
+Get the pointer's tag ID, or set its tag ID and return the pointer.
+```luau tooltips
+:tag(): number
+-- @link: (20,28)[../objects/CPointer]
+:tag(tag: number): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `tag: number?{:luau}`
+</details>
+
+### drop
+Take an allocated pointer out of GC management so you can free it manually with `c.free`.
+```luau tooltips
+-- @link: (10,18)[../objects/CPointer]
+:drop(): CPointer?
+```
+<details open>
+<summary>Returns</summary>
+- `pointer: CPointer?{:luau}` - Unmanaged pointer, or `nil` for a null pointer.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws on any non-null static pointer.
+
+</details>
+
+### offset
+Create a new pointer offset by `offset` bytes from this address.
+```luau tooltips
+-- @link: (26,34)[../objects/CPointer]
+:offset(offset: number): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws on a negative offset from null or if the offset exceeds a known size.
+
+</details>
+
+### address
+Get the raw pointer address as a `usize`-sized buffer.
+```luau tooltips
+:address(): buffer
+```
+
+### read
+Copy `count` bytes from this pointer at `srcOffset` into `dest` at `destOffset`, and return `dest`.
+```luau tooltips
+-- @link: (41,49)[../objects/CPointer]
+:read(srcOffset: number, dest: buffer | CPointer, destOffset: number, count: number): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `srcOffset: number{:luau}`
+- `dest: buffer | CPointer{:luau}`
+- `destOffset: number{:luau}`
+- `count: number{:luau}`
+</details>
+
+### write
+Copy `count` bytes from `src` at `srcOffset` into this pointer at `destOffset`.
+```luau tooltips
+-- @link: (42,50)[../objects/CPointer]
+:write(destOffset: number, src: buffer | CPointer, srcOffset: number, count: number): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `destOffset: number{:luau}`
+- `src: buffer | CPointer{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes written: number{:luau}` - Number of bytes written, or `0` if the write is out of bounds.
+- `error: string?{:luau}` - Error message if out of bounds, or `nil` on success.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if the pointer references a freed or invalid address.
+
+</details>
+
+### readi8
+Read a signed 8-bit integer at `offset`.
+```luau tooltips
+:readi8(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readi16
+Read a signed 16-bit integer at `offset`.
+```luau tooltips
+:readi16(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readi32
+Read a signed 32-bit integer at `offset`.
+```luau tooltips
+:readi32(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readi64
+Read a signed 64-bit integer at `offset` as an 8-byte buffer (since Luau numbers cannot fit all 64-bit integers).
+```luau tooltips
+:readi64(offset: number?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readu8
+Read an unsigned 8-bit integer at `offset`.
+```luau tooltips
+:readu8(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readu16
+Read an unsigned 16-bit integer at `offset`.
+```luau tooltips
+:readu16(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readu32
+Read an unsigned 32-bit integer at `offset`.
+```luau tooltips
+:readu32(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readu64
+Read an unsigned 64-bit integer at `offset` as an 8-byte buffer (since Luau numbers cannot fit all 64-bit integers).
+```luau tooltips
+:readu64(offset: number?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readf32
+Read a 32-bit float at `offset`.
+```luau tooltips
+:readf32(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readf64
+Read a 64-bit float at `offset`.
+```luau tooltips
+:readf64(offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readptr
+Read a pointer address at `offset`.
+```luau tooltips
+-- @link: (28,36)[../objects/CPointer]
+:readptr(offset: number?): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### writei8
+Write a signed 8-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writei8(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writei16
+Write a signed 16-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writei16(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writei32
+Write a signed 32-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writei32(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writei64
+Write a signed 64-bit integer at `offset`.
+```luau tooltips
+:writei64(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}` - Integer, boolean (`1` or `0`), or buffer of at least 8 bytes.
+</details>
+
+### writeu8
+Write an unsigned 8-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writeu8(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writeu16
+Write an unsigned 16-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writeu16(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writeu32
+Write an unsigned 32-bit integer at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writeu32(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writeu64
+Write an unsigned 64-bit integer at `offset`.
+```luau tooltips
+:writeu64(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}` - Integer, boolean (`1` or `0`), or buffer of at least 8 bytes.
+</details>
+
+### writef32
+Write a 32-bit float at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writef32(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writef64
+Write a 64-bit float at `offset`. Booleans write `1` or `0`.
+```luau tooltips
+:writef64(offset: number, value: number | buffer | boolean): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: number | buffer | boolean{:luau}`
+</details>
+
+### writeptr
+Write a pointer address at `offset`.
+```luau tooltips
+-- @link: (34,42)[../objects/CPointer]
+:writeptr(offset: number, value: CPointer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number{:luau}`
+- `value: CPointer{:luau}`
+</details>
+
+### size
+Get the pointer's known size in bytes (or `nil` if unknown), or set the size on a static pointer.
+```luau tooltips
+:size(): number?
+:size(size: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number?{:luau}`
+</details>
+
+### alignment
+Get the pointer's known alignment in bytes (or `nil` if unknown), or set it once to a power of two on a static pointer.
+```luau tooltips
+:alignment(): number?
+:alignment(alignment: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `alignment: number?{:luau}`
+</details>
+
+### span
+Read bytes from `offset` through the next null (`0`) terminator byte (inclusive) into a buffer.
+```luau tooltips
+:span(offset: number?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes: buffer{:luau}` - Buffer containing bytes through the null terminator, or a 1-byte zero buffer if no null byte is found within a known size.
+</details>

@@ -1,0 +1,29 @@
+# `watch`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Runs a Luau script and automatically restarts it whenever the entrypoint or any required module changes on disk.
+
+`watch` runs your script over run-mode IPC to track every loaded module, and watches their folders with [`zune.fs.createWatcher`](/docs/v0.6.x/api/fs#createwatcher).
+
+## Usage
+
+```bash
+zune watch [--verbose] [run options] <file> [...args]
+```
+
+## Flags
+
+| Flag | Description |
+| --- | --- |
+| `--verbose` | Log child PID, exit status, and which file triggered each restart. |
+| `[run options]` | Any [`zune run`](/docs/v0.6.x/commands/run#flags) flags except `--ipc-debug` and `--ipc-inspect` (which are reserved by `watch`). |
+
+`watch` needs a file path. Flags before `<file>` go to `zune run`, and anything after `<file>` is passed to your script.
+
+## Example
+
+```bash
+zune watch --verbose -O1 src/main.luau --port 8080
+```

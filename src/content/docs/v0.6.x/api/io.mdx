@@ -1,0 +1,143 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Standard I/O
+`zune.io`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Access standard streams, pipes, growable byte buffers, the working directory, and terminal control.
+
+## Properties
+### stdout
+Standard output file handle.
+```luau tooltips
+-- @link: (9,13)[../objects/File]
+stdout: File
+```
+### stderr
+Standard error file handle.
+```luau tooltips
+-- @link: (9,13)[../objects/File]
+stderr: File
+```
+### stdin
+Standard input file handle.
+```luau tooltips
+-- @link: (8,12)[../objects/File]
+stdin: File
+```
+## Functions
+### cwd
+Get a `Dir` handle for the runtime's working directory.
+The handle is cached on first access and does not update if the working directory changes later.
+```luau tooltips
+-- @link: (8,11)[../objects/Dir]
+cwd(): Dir
+```
+
+### createPipe
+Create a connected pair of non-blocking pipe handles.
+Yields when called from a yieldable coroutine.
+```luau tooltips
+-- @link: (22,26)[../objects/File]
+-- @link: (16,20)[../objects/File]
+createPipe(): (File, File)
+```
+<details open>
+<summary>Returns</summary>
+- `read end: File{:luau}` - Pipe handle for reading.
+- `write end: File{:luau}` - Pipe handle for writing.
+</details>
+
+### createBufferArray
+Create a new growable `BufferArray`.
+```luau tooltips
+-- @hover: (25,43)[export type BufferArrayOptions = {
+    limit: number?,
+    size: number?,
+    with: buffer?, 
+}]
+-- @link: (47,58)[../objects/BufferArray]
+createBufferArray(opts: BufferArrayOptions?): BufferArray
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: BufferArrayOptions?{:luau}`
+  - `limit: number?{:luau}` - Maximum number of bytes the buffer is allowed to store.
+    - default: `9007199254740991{:luau}`
+  - `size: number?{:luau}` - Initial capacity to reserve, in bytes. `len` stays `0` unless `with` is given.
+    - default: `0{:luau}`
+  - `with: buffer?{:luau}` - Initial bytes to copy into the buffer. If `size` is also set, it must match the length of `with`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `size` or the length of `with` exceeds `limit`.
+
+</details>
+
+## Namespaces
+### terminal
+Terminal controls for the current process.
+
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### isTty
+Check whether `stdin`, `stdout`, and `stderr` are all TTYs.
+```luau tooltips
+terminal.isTty(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `is tty: boolean{:luau}` - `true` if all three standard streams are attached to a terminal.
+</details>
+
+#### getCurrentMode
+Get the currently saved terminal mode.
+```luau tooltips
+terminal.getCurrentMode(): "normal" | "raw"
+```
+<details open>
+<summary>Returns</summary>
+- `mode: "normal" | "raw"{:luau}` - `"normal"` or `"raw"`.
+</details>
+
+#### enableRawMode
+Switch the terminal into raw mode (termios on Unix, console mode on Windows).
+```luau tooltips
+terminal.enableRawMode(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `ok: boolean{:luau}` - `true` if the mode change succeeded.
+</details>
+
+#### restoreMode
+Restore the terminal to its original mode saved before entering raw mode.
+```luau tooltips
+terminal.restoreMode(): boolean
+```
+<details open>
+<summary>Returns</summary>
+- `ok: boolean{:luau}` - `true` if the mode was restored.
+</details>
+
+#### getSize
+Get the terminal size for `stdout`.
+```luau tooltips
+terminal.getSize(): (number, number)
+```
+<details open>
+<summary>Returns</summary>
+- `columns: number{:luau}` - Terminal width in columns.
+- `rows: number{:luau}` - Terminal height in rows.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Terminal Error</h4>
+
+</details>

@@ -1,0 +1,113 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# DateTime
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A point in time with calendar formatting and conversion methods.
+
+```luau
+local now = zune.time.date.now()
+print(now:toIsoDate())
+print(now:formatUniversalTime("%Y-%m-%d"))
+```
+
+## Properties
+### timestamp
+Unix timestamp in whole seconds.
+```luau tooltips
+timestamp: number
+```
+### timestamp_millis
+Unix timestamp in milliseconds.
+```luau tooltips
+timestamp_millis: number
+```
+## Methods
+### toLocalTime
+Convert this timestamp to calendar fields in the local time zone.
+```luau tooltips
+-- @hover: (17,31)[export type TimeDictionary = {
+    year: number,
+    month: number,
+    day: number,
+    hour: number,
+    minute: number,
+    second: number,
+    millisecond: number, 
+}]
+:toLocalTime(): TimeDictionary
+```
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+### toUniversalTime
+Convert this timestamp to calendar fields in UTC.
+```luau tooltips
+-- @hover: (21,35)[export type TimeDictionary = {
+    year: number,
+    month: number,
+    day: number,
+    hour: number,
+    minute: number,
+    second: number,
+    millisecond: number, 
+}]
+:toUniversalTime(): TimeDictionary
+```
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+### toIsoDate
+Format the stored clock fields as an ISO 8601 string ending in `Z` (without converting to UTC).
+Includes 9 nanosecond digits when the subsecond part is not `0`.
+```luau tooltips
+:toIsoDate(): string
+```
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+### formatLocalTime
+Format this timestamp in the local time zone using a `strftime`-style format string.
+```luau tooltips
+:formatLocalTime(format: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `format: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>
+
+### formatUniversalTime
+Format this timestamp in UTC using a `strftime`-style format string.
+```luau tooltips
+:formatUniversalTime(format: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `format: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>DateTime Error</h4>
+
+</details>

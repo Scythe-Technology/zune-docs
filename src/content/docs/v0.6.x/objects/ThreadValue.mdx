@@ -1,0 +1,50 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# ThreadValue
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A named shared value slot accessible across threads.
+
+```luau
+local counter = zune.thread.createValue("hits")
+counter:set(0)
+counter:update(function(n)
+    return n + 1
+end)
+print(counter:get()) -- 1
+```
+
+## Methods
+### set
+Store `value` in the slot safely across threads, yielding until it can write.
+```luau tooltips
+:set(value: any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `value: any{:luau}`
+</details>
+
+### get
+Get the current value stored in the slot without yielding.
+```luau tooltips
+:get(): any
+```
+
+### update
+Lock the slot (yielding if needed), call `callback` with the current value, and store what it returns.
+```luau tooltips
+:update(callback: (current: any) -> any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `callback: (current: any) -> any{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+</details>

@@ -1,0 +1,16 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# TlsCertBundle
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A collection of trusted CA certificates used to verify TLS peers.
+
+```luau
+local ca = zune.crypto.tls.bundleFromSystem()
+local tls = zune.crypto.tls.createClient({
+    host = "example.com",
+    ca = ca,
+})
+```

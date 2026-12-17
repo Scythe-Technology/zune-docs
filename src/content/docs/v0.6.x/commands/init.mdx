@@ -1,0 +1,56 @@
+# `init`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+import { FileTree } from 'nextra/components'
+
+Creates starter files for a new zune project in the current folder. When the zune standard library is installed, `init` also sets up `package.luau`, `.config.luau`, and `.zune` so `@zune/*` requires work right away.
+
+Existing `zune.toml` files are never overwritten.
+
+## Usage
+
+```bash
+zune init [template]
+```
+
+## Templates
+
+| Template | Description |
+| --- | --- |
+| *(none)* | Standard application layout with `src/main.luau`. |
+| `bare` | Config files only (`zune.toml`, `package.luau`, `.config.luau`). |
+| `module` | Library layout with `src/init.luau` and a `@zune/testing` starter in `tests/init.luau`. |
+
+### Project Layout
+
+**Default**
+<FileTree>
+  <FileTree.File name="package.luau" />
+  <FileTree.File name=".config.luau" />
+  <FileTree.File name="zune.toml" />
+  <FileTree.Folder name="src" defaultOpen>
+    <FileTree.File name="main.luau" />
+  </FileTree.Folder>
+</FileTree>
+
+**`bare`**
+<FileTree>
+  <FileTree.File name="package.luau" />
+  <FileTree.File name=".config.luau" />
+  <FileTree.File name="zune.toml" />
+</FileTree>
+
+**`module`**
+<FileTree>
+  <FileTree.File name="package.luau" />
+  <FileTree.File name=".config.luau" />
+  <FileTree.File name="zune.toml" />
+  <FileTree.Folder name="src" defaultOpen>
+    <FileTree.File name="init.luau" />
+  </FileTree.Folder>
+  <FileTree.Folder name="tests" defaultOpen>
+    <FileTree.File name="init.luau" />
+  </FileTree.Folder>
+</FileTree>

@@ -5,9 +5,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+
+html,
+body,
+p,
+li,
+table,
+a {
+    font-family: 'Quantico', sans-serif !important;
+    /* font-size: 16px; */
+    letter-spacing: 0.02em;
+    /* line-height: 1.4; */
+}
+
+h1,
+h2,
+h3,
+h4,
+.nx-font-bold {
+    font-family: 'Geo', sans-serif !important;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+span {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
 :root {
     --x-color-nextra-bg: #d9d9d9;
     --x-color-gray-100: #e0e0e0;
+    --x-radius-md: 0px;
 }
 
 .dark {
@@ -92,6 +120,22 @@ div.nextra-code {
     background-color: #070707;
 }
 
+.x\:rounded,
+.x\:rounded-lg {
+    border-radius: unset !important;
+}
+
+code.nextra-code {
+    :not(pre)>&:not([class*='twoslash-']) {
+        border-radius: unset;
+    }
+}
+
+.x\:list-disc {
+    list-style-type: square;
+}
+
+
 /* x:dark:nextra-border {
     border-color: rgb(0, 0, 0) !important;
 }
@@ -145,52 +189,145 @@ div.x\:sticky:nth-child(2) {
     width: 100vw;
     height: 100vh;
     position: absolute;
-    filter: contrast(10);
-    --mask: linear-gradient(rgba(0, 0, 0, 0.425), rgba(255, 0, 0, 0.8));
+    inset: 0;
+    overflow: hidden;
     z-index: -100;
-    overflow: visible;
-    animation: wave-pattern 8s ease-in-out 0s infinite alternate;
+    pointer-events: none;
+    filter: contrast(18);
 }
 
-.pattern-container::before {
+.particle {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    -webkit-mask: var(--mask);
-    mask: var(--mask);
-    content: "";
+    bottom: -10px;
+    border-radius: 0;
+    opacity: 0;
+    animation-name: float-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-.dark .pattern-container {
-    background-color: rgba(0, 0, 0, 1);
-    opacity: 0.025;
+.dark .particle {
+    background: #fff;
 }
 
-.dark .pattern-container::before {
-    background: linear-gradient(45deg, #fff, transparent) 0 0/1em 1em space;
-}
-
-.light .pattern-container {
-    background-color: rgba(255, 255, 255, 1);
-    opacity: 0.1;
-}
-
-.light .pattern-container::before {
-    background: linear-gradient(45deg, #000, transparent) 0 0/1em 1em space;
+.light .particle {
+    background: #000;
 }
 
 .nextra-nav-container-blur {
     opacity: 0;
 }
 
-@keyframes wave-pattern {
+.zune-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.zune-badges-inline {
+    display: inline-flex;
+    margin-top: 0;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.zune-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.18rem 0.45rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.zune-badge-builtin,
+.zune-badge-green {
+    color: #15803d;
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(22, 163, 74, 0.35);
+}
+
+.dark .zune-badge-builtin,
+.dark .zune-badge-green {
+    color: #4ade80;
+    background-color: rgba(34, 197, 94, 0.14);
+    border-color: rgba(74, 222, 128, 0.35);
+}
+
+.zune-badge-standard,
+.zune-badge-blue {
+    color: #2e4cc7;
+    background-color: rgba(80, 113, 234, 0.12);
+    border-color: rgba(80, 113, 234, 0.42);
+}
+
+.dark .zune-badge-standard,
+.dark .zune-badge-blue {
+    color: #7c96ff;
+    background-color: rgba(80, 113, 234, 0.16);
+    border-color: rgba(80, 113, 234, 0.45);
+}
+
+.zune-badge-amber {
+    color: #b45309;
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.42);
+}
+
+.dark .zune-badge-amber {
+    color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.38);
+}
+
+.zune-badge-red {
+    color: #b91c1c;
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.38);
+}
+
+.dark .zune-badge-red {
+    color: #f87171;
+    background-color: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.38);
+}
+
+.zune-badge-neutral {
+    color: #475569;
+    background-color: rgba(100, 116, 139, 0.12);
+    border-color: rgba(100, 116, 139, 0.35);
+}
+
+.dark .zune-badge-neutral {
+    color: #cbd5e1;
+    background-color: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.32);
+}
+
+@keyframes float-up {
     0% {
-        margin-top: 10rem;
+        transform: translateY(0) scale(0.9);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    75% {
+        opacity: 0.55;
     }
 
     100% {
-        margin-top: 6rem;
+        transform: translateY(-50vh) scale(1.35);
+        opacity: 0;
     }
 }

@@ -1,0 +1,1346 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Byte/Buffer Manipulation
+`zune.mem`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Low-level byte slice operations on strings, buffers, C pointers, and memory-mapped files.
+All offsets and returned search indexes are 0-based. Out-of-range accesses throw `access out of bounds`.
+
+## Properties
+### MAX_SIZE
+Maximum size of a single Luau buffer, in bytes.
+```luau tooltips
+MAX_SIZE: number
+```
+## Functions
+### len
+Get the length of `src` in bytes.
+```luau tooltips
+-- @hover: (10,26)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+len(src: MemReadableSlice): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `unknown pointer size` if `src` is a pointer with no known size.
+
+</details>
+
+### copy
+Copy bytes from `src` into `dest`.
+```luau tooltips
+-- @hover: (12,28)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+-- @hover: (55,71)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+copy(dest: MemWritableSlice, destOffset: number, src: MemReadableSlice, srcOffset: number, count: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `destOffset: number{:luau}`
+- `src: MemReadableSlice{:luau}`
+- `srcOffset: number{:luau}`
+- `count: number?{:luau}` - Number of bytes to copy. Copies up to the shorter remaining tail of `src` and `dest` when omitted.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if an explicit `count` extends past the end of `src` or `dest`.
+
+</details>
+
+### slice
+Slice a byte range of `src` as a buffer.
+```luau tooltips
+-- @hover: (12,28)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+slice(src: MemReadableSlice, offset: number, count: number?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `slice: buffer{:luau}` - Buffer slice, or `src` itself without copying when `src` is a buffer, `offset` is `0`, and the range covers the entire buffer.
+</details>
+
+### sliceCopy
+Copy a byte range of `src` into a newly allocated buffer.
+```luau tooltips
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+sliceCopy(src: MemReadableSlice, offset: number, count: number?): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `count: number?{:luau}`
+</details>
+
+### eqlSlice
+Compare a byte range of `a` with a byte range of `b`.
+Returns `false` if only one side is out of range.
+```luau tooltips
+-- @hover: (51,67)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (13,29)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+eqlSlice(a: MemReadableSlice, aOffset: number, b: MemReadableSlice, bOffset: number, count: number?): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `aOffset: number{:luau}`
+- `b: MemReadableSlice{:luau}`
+- `bOffset: number{:luau}`
+- `count: number?{:luau}` - Number of bytes to compare. Compares the remaining tails of both slices (including lengths) when omitted.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `access out of bounds` if both ranges are out of bounds.
+
+</details>
+
+### eql
+Check whether `a` and `b` have the same length and identical bytes.
+```luau tooltips
+-- @hover: (8,24)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (29,45)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+eql(a: MemReadableSlice, b: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `a: MemReadableSlice{:luau}`
+- `b: MemReadableSlice{:luau}`
+</details>
+
+### startsWith
+Check whether `slice` starts with `needle`.
+```luau tooltips
+-- @hover: (45,61)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (19,35)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+startsWith(slice: MemReadableSlice, needle: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+
+### endsWith
+Check whether `slice` ends with `needle`.
+```luau tooltips
+-- @hover: (43,59)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (17,33)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+endsWith(slice: MemReadableSlice, needle: MemReadableSlice): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `slice: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+
+### trim
+Trim any bytes in `values_to_strip` from both ends of `src` into a new buffer.
+```luau tooltips
+-- @hover: (11,27)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (46,62)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+trim(src: MemReadableSlice, values_to_strip: MemReadableSlice): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `values_to_strip: MemReadableSlice{:luau}`
+</details>
+
+### trimStart
+Trim leading bytes in `values_to_strip` from `src` into a new buffer.
+```luau tooltips
+-- @hover: (51,67)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+trimStart(src: MemReadableSlice, values_to_strip: MemReadableSlice): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `values_to_strip: MemReadableSlice{:luau}`
+</details>
+
+### trimEnd
+Trim trailing bytes in `values_to_strip` from `src` into a new buffer.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (49,65)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+trimEnd(src: MemReadableSlice, values_to_strip: MemReadableSlice): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `values_to_strip: MemReadableSlice{:luau}`
+</details>
+
+### find
+Find the first occurrence of `needle` in `src`.
+```luau tooltips
+-- @hover: (11,27)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (37,53)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+find(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}` - Bytes to search for. An empty `needle` matches at index `0`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if not found.
+</details>
+
+### findPos
+Search `src` starting at `offset` for `needle`.
+```luau tooltips
+-- @hover: (56,72)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findPos(src: MemReadableSlice, offset: number, needle: MemReadableSlice, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `needle: MemReadableSlice{:luau}` - Bytes to search for. An empty `needle` matches at `offset`.
+- `count: number?{:luau}` - Maximum bytes to search. Searches through the end of `src` when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index from the start of `src`, or `nil` if not found.
+</details>
+
+### findLast
+Find the last occurrence of `needle` in `src`.
+```luau tooltips
+-- @hover: (41,57)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (15,31)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findLast(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}` - Bytes to search for. An empty `needle` matches at the length of `src`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if not found.
+</details>
+
+### findScalar
+Find the first occurrence of byte `char` in `src`.
+```luau tooltips
+-- @hover: (17,33)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findScalar(src: MemReadableSlice, char: number): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `char: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if not found.
+</details>
+
+### findScalarPos
+Search `src` starting at `offset` for byte `char`.
+```luau tooltips
+-- @hover: (20,36)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findScalarPos(src: MemReadableSlice, offset: number, char: number, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `char: number{:luau}`
+- `count: number?{:luau}` - Maximum bytes to search. Searches through the end of `src` when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index from the start of `src`, or `nil` if not found.
+</details>
+
+### findScalarLast
+Find the last occurrence of byte `char` in `src`.
+```luau tooltips
+-- @hover: (21,37)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findScalarLast(src: MemReadableSlice, char: number): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `char: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if not found.
+</details>
+
+### findAny
+Find the first byte in `src` that appears in `needle`.
+```luau tooltips
+-- @hover: (40,56)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findAny(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if none match.
+</details>
+
+### findAnyPos
+Search `src` starting at `offset` for any byte in `needle`.
+```luau tooltips
+-- @hover: (17,33)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (59,75)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findAnyPos(src: MemReadableSlice, offset: number, needle: MemReadableSlice, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `needle: MemReadableSlice{:luau}`
+- `count: number?{:luau}` - Maximum bytes to search. Searches through the end of `src` when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index from the start of `src`, or `nil` if none match.
+</details>
+
+### findAnyLast
+Find the last byte in `src` that appears in `needle`.
+```luau tooltips
+-- @hover: (18,34)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (44,60)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findAnyLast(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the match, or `nil` if none match.
+</details>
+
+### findNone
+Find the first byte in `src` that does not appear in `needle`.
+```luau tooltips
+-- @hover: (41,57)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (15,31)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findNone(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the first non-matching byte, or `nil` if every byte matches.
+</details>
+
+### findNonePos
+Search `src` starting at `offset` for any byte not in `needle`.
+```luau tooltips
+-- @hover: (60,76)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (18,34)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findNonePos(src: MemReadableSlice, offset: number, needle: MemReadableSlice, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `needle: MemReadableSlice{:luau}`
+- `count: number?{:luau}` - Maximum bytes to search. Searches through the end of `src` when omitted.
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index from the start of `src`, or `nil` if every byte matches.
+</details>
+
+### findNoneLast
+Find the last byte in `src` that does not appear in `needle`.
+```luau tooltips
+-- @hover: (45,61)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (19,35)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findNoneLast(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the last non-matching byte, or `nil` if every byte matches.
+</details>
+
+### findDiff
+Find the first byte where `src` and `needle` differ.
+```luau tooltips
+-- @hover: (41,57)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (15,31)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findDiff(src: MemReadableSlice, needle: MemReadableSlice): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index of the first difference, the length of the shorter slice if one is a prefix of the other, or `nil` if equal.
+</details>
+
+### findDiffPos
+Find the first byte where the two byte ranges differ.
+```luau tooltips
+-- @hover: (60,76)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (18,34)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findDiffPos(src: MemReadableSlice, offset: number, needle: MemReadableSlice, needleOffset: number?, count: number?): number?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number{:luau}`
+- `needle: MemReadableSlice{:luau}`
+- `needleOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `index: number?{:luau}` - 0-based byte index in `src` of the first difference, or `nil` if equal.
+</details>
+
+### findMax
+Find the 0-based index of the largest byte in the slice range.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findMax(src: MemReadableSlice, offset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `cannot find max of empty slice` if the range is empty.
+
+</details>
+
+### findMin
+Find the 0-based index of the smallest byte in the slice range.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findMin(src: MemReadableSlice, offset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `cannot find min of empty slice` if the range is empty.
+
+</details>
+
+### findMinMax
+Find the indexes of the smallest and largest bytes in the slice range.
+```luau tooltips
+-- @hover: (17,33)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+findMinMax(src: MemReadableSlice, offset: number?, count: number?): (number, number)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `min index: number{:luau}` - 0-based index of the smallest byte.
+- `max index: number{:luau}` - 0-based index of the largest byte.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `cannot find min/max of empty slice` if the range is empty.
+
+</details>
+
+### cutPrefix
+Strip `prefix` from the start of `src`.
+```luau tooltips
+-- @hover: (42,58)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cutPrefix(src: MemReadableSlice, prefix: MemReadableSlice): buffer?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `prefix: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `rest: buffer?{:luau}` - Remaining bytes as a new buffer, or `nil` if `src` does not start with `prefix`.
+</details>
+
+### cutSuffix
+Strip `suffix` from the end of `src`.
+```luau tooltips
+-- @hover: (42,58)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cutSuffix(src: MemReadableSlice, suffix: MemReadableSlice): buffer?
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `suffix: MemReadableSlice{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `rest: buffer?{:luau}` - Remaining bytes as a new buffer, or `nil` if `src` does not end with `suffix`.
+</details>
+
+### cut
+Split `src` at the first occurrence of `needle`.
+```luau tooltips
+-- @hover: (10,26)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (36,52)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cut(src: MemReadableSlice, needle: MemReadableSlice): (buffer?, buffer?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}` - Separator bytes. An empty `needle` matches at index `0`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `before: buffer?{:luau}` - Bytes before `needle`, or `nil` if not found.
+- `after: buffer?{:luau}` - Bytes after `needle`, or `nil` if not found.
+</details>
+
+### cutLast
+Split `src` at the last occurrence of `needle`.
+```luau tooltips
+-- @hover: (40,56)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cutLast(src: MemReadableSlice, needle: MemReadableSlice): (buffer?, buffer?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `needle: MemReadableSlice{:luau}` - Separator bytes. An empty `needle` matches at the end of `src`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `before: buffer?{:luau}` - Bytes before `needle`, or `nil` if not found.
+- `after: buffer?{:luau}` - Bytes after `needle`, or `nil` if not found.
+</details>
+
+### cutScalar
+Split `src` at the first occurrence of byte `char`.
+```luau tooltips
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cutScalar(src: MemReadableSlice, char: number): (buffer?, buffer?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `char: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `before: buffer?{:luau}` - Bytes before `char`, or `nil` if not found.
+- `after: buffer?{:luau}` - Bytes after `char`, or `nil` if not found.
+</details>
+
+### cutScalarLast
+Split `src` at the last occurrence of byte `char`.
+```luau tooltips
+-- @hover: (20,36)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+cutScalarLast(src: MemReadableSlice, char: number): (buffer?, buffer?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `char: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `before: buffer?{:luau}` - Bytes before `char`, or `nil` if not found.
+- `after: buffer?{:luau}` - Bytes after `char`, or `nil` if not found.
+</details>
+
+### replaceScalar
+Replace every occurrence of byte `char` in the slice range with `replacement` in place.
+```luau tooltips
+-- @hover: (20,36)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+replaceScalar(src: MemWritableSlice, char: number, replacement: number, offset: number?, count: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemWritableSlice{:luau}`
+- `char: number{:luau}`
+- `replacement: number{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+
+### max
+Get the value of the largest byte (`0`-`255`) in the slice range.
+```luau tooltips
+-- @hover: (10,26)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+max(src: MemReadableSlice, offset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `cannot find max of empty slice` if the range is empty.
+
+</details>
+
+### min
+Get the value of the smallest byte (`0`-`255`) in the slice range.
+```luau tooltips
+-- @hover: (10,26)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+min(src: MemReadableSlice, offset: number?, count: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `cannot find min of empty slice` if the range is empty.
+
+</details>
+
+### reverse
+Reverse the bytes in the slice range in place.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+reverse(src: MemWritableSlice, offset: number?, count: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+
+### rotate
+Rotate the bytes in the slice range left by `amount` positions in place.
+```luau tooltips
+-- @hover: (13,29)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+rotate(src: MemWritableSlice, amount: number, offset: number?, count: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemWritableSlice{:luau}`
+- `amount: number{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+
+### set
+Fill the slice range with the byte `value`.
+```luau tooltips
+-- @hover: (11,27)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+set(dest: MemWritableSlice, value: number, offset: number?, count: number?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `value: number{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `count: number?{:luau}`
+</details>
+
+### readvectorf32x2
+Read two native-endian 32-bit floats (8 bytes) as a vector with `z = 0`.
+```luau tooltips
+-- @hover: (22,38)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readvectorf32x2(src: MemReadableSlice, offset: number?): vector
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### readvectorf32x3
+Read three native-endian 32-bit floats (12 bytes) as a vector.
+```luau tooltips
+-- @hover: (22,38)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readvectorf32x3(src: MemReadableSlice, offset: number?): vector
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### writevectorf32x2
+Write the `x` and `y` values of `vec` as two native-endian 32-bit floats (8 bytes).
+```luau tooltips
+-- @hover: (24,40)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writevectorf32x2(dest: MemWritableSlice, offset: number?, vec: vector): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `vec: vector{:luau}`
+</details>
+
+### writevectorf32x3
+Write the `x`, `y`, and `z` values of `vec` as three native-endian 32-bit floats (12 bytes).
+```luau tooltips
+-- @hover: (24,40)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writevectorf32x3(dest: MemWritableSlice, offset: number?, vec: vector): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `vec: vector{:luau}`
+</details>
+
+### readu64
+Read a little-endian unsigned 64-bit integer as a Luau number.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readu64(src: MemReadableSlice, offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `integer overflow` if the value exceeds Luau's exact 53-bit integer range.
+
+</details>
+
+### writeu64
+Write a little-endian unsigned 64-bit integer.
+```luau tooltips
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writeu64(dest: MemWritableSlice, offset: number?, value: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `value: number{:luau}` - Unsigned integer that fits within 53 bits.
+</details>
+
+### readi64
+Read a little-endian signed 64-bit integer as a Luau number.
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readi64(src: MemReadableSlice, offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws `integer overflow` if the value does not fit exactly in a Luau number.
+
+</details>
+
+### writei64
+Write a little-endian signed 64-bit integer.
+```luau tooltips
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writei64(dest: MemWritableSlice, offset: number?, value: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `value: number{:luau}` - Signed integer that fits exactly in a Luau number.
+</details>
+
+### readf16
+Read a little-endian 16-bit half-precision float (`f16`).
+```luau tooltips
+-- @hover: (14,30)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readf16(src: MemReadableSlice, offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### writef16
+Write a little-endian 16-bit half-precision float (`f16`).
+```luau tooltips
+-- @hover: (16,32)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writef16(dest: MemWritableSlice, offset: number?, value: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `value: number{:luau}`
+</details>
+
+### readbf16
+Read a little-endian bfloat16 float.
+```luau tooltips
+-- @hover: (15,31)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemReadableSlice = string | buffer | CPointer | FileMemoryMap]
+readbf16(src: MemReadableSlice, offset: number?): number
+```
+<details open>
+<summary>Parameters</summary>
+- `src: MemReadableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+</details>
+
+### writebf16
+Write a little-endian bfloat16 float.
+```luau tooltips
+-- @hover: (17,33)[-- references:
+-- @link: (8,16)[../objects/CPointer]
+-- (1) CPointer
+-- @link: (8,21)[../objects/FileMemoryMap]
+-- (2) FileMemoryMap
+
+export type MemWritableSlice = buffer | CPointer | FileMemoryMap]
+writebf16(dest: MemWritableSlice, offset: number?, value: number): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `dest: MemWritableSlice{:luau}`
+- `offset: number?{:luau}`
+  - default: `0{:luau}`
+- `value: number{:luau}`
+</details>

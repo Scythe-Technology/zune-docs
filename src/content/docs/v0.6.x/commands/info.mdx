@@ -1,0 +1,29 @@
+# `info`
+<Badges><Badge variant="builtin">BUILT-IN</Badge></Badges>
+
+---
+
+Shows zune's version, embedded Luau version, active async I/O backend (`io_uring`, `epoll`, `kqueue`, or `iocp`), target platform, thread pool info, library folder, and build mode.
+
+## Usage
+
+```bash
+zune info [all]
+zune --version [all]
+zune version [all]
+```
+
+Pass `all` to also print the support status (`native`, `supported`, `limited support`) of every built-in library.
+
+## Example
+
+```text
+$ zune info
+version:  0.6.0-dev
+luau:     0.750
+async:    io_uring
+platform: x86_64-linux-gnu
+threaded: true (16 threads)
+library:  (~/.zune/runtime/lib/)
+build:    fast
+```

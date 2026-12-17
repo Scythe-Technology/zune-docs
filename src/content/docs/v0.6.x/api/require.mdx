@@ -1,0 +1,46 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Require
+`zune.require`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Resolve module paths and inspect zune's require cache.
+
+## Functions
+### navigate
+Resolve a module path following zune's `require` rules.
+```luau tooltips
+navigate(path: string | buffer, from: (string | buffer)?, config: (number | any)?): string
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string | buffer{:luau}` - Module path starting with `@`, `./`, or `../`.
+- `from: (string | buffer)?{:luau}` - Base path to resolve from. Defaults to the calling file.
+- `config: (number | any)?{:luau}` - Pass `0` to ignore aliases, or a config table shaped like `{ luau = { aliases = ... } }`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `resolved path: string{:luau}` - Resolved file path.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Require Error</h4>
+
+</details>
+
+### getCached
+Get the cached module value for `resolvedPath`.
+```luau tooltips
+getCached(resolvedPath: string): any?
+```
+<details open>
+<summary>Parameters</summary>
+- `resolvedPath: string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `value: any?{:luau}` - Cached module return value, or `nil` if it has not been required yet.
+</details>

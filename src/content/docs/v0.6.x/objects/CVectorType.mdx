@@ -1,0 +1,33 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CVectorType
+extends [`CType{:luau}`](../objects/CType)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A packed 32-bit float (`f32`) vector type.
+
+```luau
+local vec3 = zune.c.types.vector3_32
+print(vec3:size(), vec3:offset(1)) -- 12, 4
+```
+
+## Methods
+### offset
+Get the byte offset of the element at 0-based `index`.
+```luau tooltips
+:offset(index: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `index: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `index` is out of bounds.
+
+</details>

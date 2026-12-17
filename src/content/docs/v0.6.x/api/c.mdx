@@ -1,0 +1,414 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# C
+`zune.c`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Foreign function interface (FFI) for calling external C functions, loading shared libraries, and working with raw memory and C types.
+
+## Properties
+### prefix
+Platform-specific shared library filename prefix:
+- Windows: `""` (none)
+- Linux: `"lib"`
+- macOS: `"lib"`
+```luau tooltips
+prefix: string
+```
+### suffix
+Platform-specific shared library filename suffix:
+- Windows: `"dll"`
+- Linux: `"so"`
+- macOS: `"dylib"`
+```luau tooltips
+suffix: string
+```
+### types
+Built-in C primitive and vector types for use with `struct`, `fn`, `closure`, and `create`.
+```luau tooltips
+-- @hover: (9,14)[<table> = {
+    void: CType,
+    bool: CType,
+    int8: CType,
+    uint8: CType,
+    int16: CType,
+    uint16: CType,
+    int32: CType,
+    uint32: CType,
+    int64: CType,
+    uint64: CType,
+    usize: CType,
+    isize: CType,
+    c_int: CType,
+    c_uint: CType,
+    c_long: CType,
+    c_ulong: CType,
+    float: CType,
+    double: CType,
+    pointer: CPointerType,
+    vector2_32: CVectorType,
+    vector3_32: CVectorType, 
+}]
+types: <table>
+```
+## Functions
+### null
+Create a null `CPointer`.
+```luau tooltips
+-- @link: (9,17)[../objects/CPointer]
+null(): CPointer
+```
+
+### ptr
+Allocate a pointer-sized slot and store the address of `src` in it (creating a pointer to `src`).
+```luau tooltips
+-- @link: (10,18)[../objects/CPointer]
+-- @link: (21,29)[../objects/CPointer]
+ptr(src: CPointer): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: CPointer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### ptrFromAddress
+Create a `CPointer` from a raw `usize` address stored at the start of `src`.
+```luau tooltips
+-- @link: (30,38)[../objects/CPointer]
+ptrFromAddress(src: buffer): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: buffer{:luau}` - Buffer whose first `usize` bytes hold the raw address.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `src` is shorter than `usize`.
+
+</details>
+
+### getLuaState
+Get a `CPointer` to the active `lua_State`.
+```luau tooltips
+-- @link: (36,44)[../objects/CPointer]
+getLuaState(mainthread: boolean?): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `mainthread: boolean?{:luau}` - Return the main state instead of the current thread when `true`.
+  - default: `false{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### getLuaApi
+Get a cached static `CPointer` to the runtime's read-only `LuauApi` C-ABI function table.
+Repeated calls return the same `CPointer` instance (`c.getLuaApi() == c.getLuaApi()`).
+```luau tooltips
+-- @link: (14,22)[../objects/CPointer]
+getLuaApi(): CPointer
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### loadLuaModule
+Call a native C module loader function with the current `lua_State` and `LuauApi` table.
+```luau tooltips
+-- @link: (23,31)[../objects/CPointer]
+loadLuaModule(srcPtr: CPointer, ...any): ...any
+```
+<details open>
+<summary>Parameters</summary>
+- `srcPtr: CPointer{:luau}` - Static/symbol `CPointer` (for example from `DynamicLibrary:getSymbol`) pointing to a C function with signature `int (*)(lua_State* L, const LuauApi* api)`.
+- `...any{:luau}` - Optional extra arguments forwarded to the loader starting at stack index `1`.
+</details>
+<details open>
+<summary>Returns</summary>
+- `values: ...any{:luau}` - Top values pushed onto the Luau stack by the loader.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `srcPtr` is not a valid callable static pointer or points to a null or freed address.
+
+<h4>Luau Error</h4>
+
+Throws if the stack overflows, the loader returns a negative value or invalid return count, or the loader raises a Luau error.
+
+</details>
+
+### alloc
+Allocate `size` zero-filled bytes with the given byte `alignment`.
+```luau tooltips
+-- @link: (42,50)[../objects/CPointer]
+alloc(size: number, alignment: number?): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `size: number{:luau}`
+- `alignment: number?{:luau}` - Byte alignment (power of two, greater than `0`).
+  - default: `1{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `alignment` is `0` or not a power of two.
+
+</details>
+
+### create
+Allocate zero-filled memory matching the size and alignment of `type`.
+If `type` is a tagged pointer type, copies its tag onto the returned pointer.
+```luau tooltips
+-- @hover: (14,22)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @link: (25,33)[../objects/CPointer]
+create(type: AnyCType): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `type: AnyCType{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### free
+Free memory allocated by `alloc`, `create`, or `dupe`.
+Static pointers can only be freed if their size has been set.
+```luau tooltips
+-- @link: (11,19)[../objects/CPointer]
+free(src: CPointer): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `src: CPointer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if the pointer has already been freed or cannot be freed.
+
+</details>
+
+### dupe
+Copy the contents of `src` into a new heap allocation and return a `CPointer` to it.
+```luau tooltips
+-- @link: (40,48)[../objects/CPointer]
+-- @link: (20,28)[../objects/CPointer]
+dupe(src: buffer | CPointer | vector): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `src: buffer | CPointer | vector{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `src` is a pointer without a live address or known size.
+
+</details>
+
+### tagName
+Get the registered name for pointer tag ID `tag`.
+```luau tooltips
+tagName(tag: number): string?
+```
+<details open>
+<summary>Parameters</summary>
+- `tag: number{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `name: string?{:luau}` - Registered tag name, or `nil` if `tag` is `0` or unknown.
+</details>
+
+### struct
+Build a C struct type from an ordered array of single-entry `{ name = type }` field tables.
+```luau tooltips
+-- @hover: (28,36)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @link: (61,75)[../objects/CStructureType]
+struct(fields: {{[string]: AnyCType}}, alignment: number?): CStructureType
+```
+<details open>
+<summary>Parameters</summary>
+- `fields: {{ [string]: AnyCType }}{:luau}`
+- `alignment: number?{:luau}` - Minimum struct alignment in bytes (must be a power of two).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if two fields share the same name.
+
+Throws if `alignment` is `0`, not a power of two, or smaller than any field's alignment.
+
+</details>
+
+### fn
+Wrap a static C function pointer as a callable Luau function with the given signature.
+```luau tooltips
+-- @hover: (30,38)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @hover: (13,21)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @link: (49,57)[../objects/CPointer]
+fn(returns: AnyCType, args: {AnyCType}, srcPtr: CPointer): ((...any) -> any)
+```
+<details open>
+<summary>Parameters</summary>
+- `returns: AnyCType{:luau}`
+- `args: { AnyCType }{:luau}`
+- `srcPtr: CPointer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `srcPtr` is an allocated (non-static) pointer.
+
+Throws if `args` contains `c.types.void`.
+
+</details>
+
+### closure
+Create a C function pointer that calls the Luau function `handler`.
+The returned closure can only be called from the main thread.
+```luau tooltips
+-- @hover: (18,26)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @hover: (35,43)[-- references:
+-- @link: (8,13)[../objects/CType]
+-- (1) CType
+-- @link: (8,22)[../objects/CStructureType]
+-- (2) CStructureType
+-- @link: (8,18)[../objects/CArrayType]
+-- (3) CArrayType
+-- @link: (8,20)[../objects/CPointerType]
+-- (4) CPointerType
+-- @link: (8,19)[../objects/CVectorType]
+-- (5) CVectorType
+
+export type AnyCType = CType | CStructureType | CArrayType | CPointerType | CVectorType]
+-- @link: (73,81)[../objects/CPointer]
+closure(returns: AnyCType, args: {AnyCType}, handler: (...any) -> any): CPointer
+```
+<details open>
+<summary>Parameters</summary>
+- `returns: AnyCType{:luau}`
+- `args: { AnyCType }{:luau}`
+- `handler: (...any) -> any{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### dlopen
+Load a shared library from `path`.
+```luau tooltips
+-- @link: (23,37)[../objects/DynamicLibrary]
+dlopen(path: string): DynamicLibrary
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+Throws if the library is missing or fails to load.
+
+</details>

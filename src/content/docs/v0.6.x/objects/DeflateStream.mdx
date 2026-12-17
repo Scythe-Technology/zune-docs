@@ -1,0 +1,64 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# DeflateStream
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A streaming compressor that writes compressed output into a `BufferArray`.
+
+```luau
+local out = zune.io.createBufferArray()
+local stream = zune.serde.gzip.createCompressor(out)
+stream:write("hello world")
+stream:finish()
+print(out.len)
+```
+
+## Properties
+### array
+Target `BufferArray` receiving compressed bytes.
+```luau tooltips
+-- @link: (8,19)[../objects/BufferArray]
+array: BufferArray
+```
+## Methods
+### write
+Compress bytes from `src` into the stream.
+```luau tooltips
+:write(src: string | buffer, srcOffset: number?, count: number?): (number, string?)
+```
+<details open>
+<summary>Parameters</summary>
+- `src: string | buffer{:luau}`
+- `srcOffset: number?{:luau}`
+- `count: number?{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `bytes read: number{:luau}` - Number of bytes read from `src`.
+- `error: string?{:luau}` - Error name on failure, or `nil` on success.
+</details>
+
+### finish
+Flush remaining compressed data and finish the stream.
+```luau tooltips
+:finish(): ()
+```
+
+### reset
+Reset the compressor state so it can be reused for a new stream.
+```luau tooltips
+:reset(): ()
+```
+
+### swapArray
+Switch the target `BufferArray` to `output`.
+```luau tooltips
+-- @link: (20,31)[../objects/BufferArray]
+:swapArray(output: BufferArray): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `output: BufferArray{:luau}`
+</details>

@@ -1,0 +1,198 @@
+# Configuration
+
+---
+
+import { Callout } from 'nextra/components'
+
+A `zune.toml` file in your project root configures zune's workspace paths, compiler options, formatter output, Luau fast flags, and enabled built-in libraries.
+
+When bundling an executable with [`zune bundle`](/docs/v0.6.x/commands/bundle), the active `zune.toml` settings are baked into the bundle header at build time (the `zune.toml` file itself is not embedded, and later edits to `zune.toml` do not affect an existing bundle).
+
+## Example `zune.toml`
+
+```toml copy
+[workspace]
+cwd = "."
+run_path = "cmds"
+
+[workspace.scripts]
+main = "cmds/main.luau"
+
+[runtime]
+use_detailed_error = true
+
+[runtime.luau]
+debug_level = 2
+optimization_level = 1
+coverage_level = 0
+default_ncg = true
+jit_enabled = true
+
+[format]
+enabled = true
+indent = 1
+max_depth = 4
+use_color = true
+table_address = true
+recursive_table = false
+sorted = false
+buffer_max_display = 48
+
+[runtime.luau.fflags]
+DebugCodegenOptSize = false
+
+[runtime.features]
+gpio = false
+```
+
+## Settings
+
+### `[workspace]`
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `cwd` | `string` | Working directory for the workspace (such as `"src"`). |
+| `run_path` | `string` | Base directory where [`zune run`](/docs/v0.6.x/commands/run) looks for scripts (such as `"cmds"`). |
+
+### `[workspace.scripts]`
+
+Maps short script names to file paths so you can run them with `zune run <name>` or `zune test <name>`.
+
+```toml
+[workspace.scripts]
+main = "cmds/main.luau"
+test = "tests/init.luau"
+```
+
+- Keys must be valid identifiers.
+- Values are paths relative to `workspace.cwd` (or absolute paths).
+
+### `[runtime]`
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `use_detailed_error` | `boolean` | `true` | Prints formatted error tracebacks with source lines instead of raw Luau stack traces. |
+
+<details>
+<summary>Preview: <code>use_detailed_error</code></summary>
+
+**`false`**
+```ansi
+[string "example_file.luau"]:2: Oops
+[C] function error
+[string "example_file.luau"]:2
+[string "example_file.luau"]:4
+```
+
+**`true`**
+```ansi
+[31merror:[0m Oops
+[1;4mexample_file.luau:2[0m
+  |
+2 |     error("Oops")
+  |     [31m^^^^^^^^^^^^^[0m
+[1;4mexample_file.luau:4[0m
+  |
+4 | main()
+  | [31m^^^^^^[0m
+```
+
+</details>
+
+### `[runtime.luau]`
+
+Compiler and codegen settings applied to all Luau code loaded by zune.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `debug_level` | `number` | `2` | Compiler debug info level (`0`–`2`). |
+| `optimization_level` | `number` | `1` | Compiler optimization level (`0`–`2`). |
+| `coverage_level` | `number` | `0` | Code coverage level (`0`–`2`). |
+| `default_ncg` | `boolean` | `true` | Enables native code generation by default when supported by the target. |
+| `jit_enabled` | `boolean` | `true` | Allows native codegen / JIT compilation in the runtime. |
+
+### `[runtime.luau.fflags]`
+
+Overrides [Luau](https://luau.org/) compiler and VM fast flags (`boolean` or integer `number`).
+
+Run [`zune luau list-fflags`](/docs/v0.6.x/commands/luau) to list visible flags and their current values. Flags without a default value are not listed, but can still be set here.
+
+### `[runtime.features]`
+
+Enables or disables individual built-in `zune.*` libraries (`boolean`, all `true` by default):
+
+`ascii`, `c`, `config`, `crypto`, `debug`, `fmt`, `fs`, `gpio`, `hash`, `io`, `luau`, `mem`, `net`, `platform`, `process`, `random`, `regex`, `require`, `serde`, `task`, `testing`, `thread`, `time`.
+
+<Callout type="info">
+Setting a library to `false` removes it from `zune.*` at runtime. You can also read the active config in code with [`zune.config.get()`](/docs/v0.6.x/api/config#get).
+</Callout>
+
+### `[format]`
+
+Configures pretty-printing for `print` and [`zune.fmt.format`](/docs/v0.6.x/api/fmt#format).
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | `boolean` | `true` | Enables formatted output for `print`. |
+| `indent` | `number` | `1` | Table indentation style: `0` two spaces, `1` four spaces, `2` tabs. |
+| `max_depth` | `number` | `4` | Maximum nesting depth shown when formatting tables. |
+| `use_color` | `boolean` | `true` | Enables ANSI colors in formatted output. |
+| `table_address` | `boolean` | `true` | Includes table memory addresses (`<table: 0x...>`) in output. |
+| `recursive_table` | `boolean` | `false` | Expands cyclic tables up to `max_depth` instead of stopping with `<recursive, ...>`. |
+| `sorted` | `boolean` | `false` | Prints table keys in sorted order. |
+| `buffer_max_display` | `number` | `48` | Maximum buffer bytes shown in previews (`0` shows only the address). |
+
+<details>
+<summary>Preview: formatter options</summary>
+
+**`max_depth = 1`**
+```ansi
+[2m<table: 0x0001> {[0m
+  [2m[[0;96m1[0m[2m] = [2m<table: 0x0002> {[0m
+    [2m[[0m{...}[0m[2m] = [0m{...}[0m[2m,
+  [2m}[0m
+[2m}[0m
+```
+
+**`use_color = false` vs `true`**
+```ansi
+<table> {
+  [1] = "Color",
+}
+```
+```ansi
+[2m<table> {[0m
+  [2m[[0;96m1[0m[2m] = [0;32m"Color"[0;2m,
+[2m}[0m
+```
+
+**`table_address = false` vs `true`**
+```ansi
+[2m<table> { }
+```
+```ansi
+[2m<table: 0x1235678> { }
+```
+
+**`recursive_table = false`**
+```ansi
+[2m<table: 0x0001> {[0m
+  [2m[[0;96m1[0m[2m] = [2m<table: 0x0002> {[0m
+    [2m[[0;96m1[0m[2m] = <recursive, table: 0x0001>,
+  [2m}[0m
+[2m}[0m
+```
+
+**`buffer_max_display = 4` vs `8`**
+```ansi
+[95m<buffer: 0x12345678 { 00 00 FF FF } ...4 truncated>
+```
+```ansi
+[95m<buffer: 0x12345678 { 00 00 FF FF 10 10 12 12 }>
+```
+
+</details>
+
+## Environment Variables
+
+- `NO_COLOR` — Disables ANSI color output when set to any value other than `"0"`, overriding `format.use_color` in `zune.toml`.

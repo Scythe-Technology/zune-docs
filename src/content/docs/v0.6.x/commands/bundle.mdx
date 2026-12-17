@@ -1,0 +1,71 @@
+# `bundle`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+import { FileTree, Callout } from 'nextra/components'
+
+Bundles Luau scripts and static files into a standalone executable.
+
+Your active [`zune.toml`](/docs/v0.6.x/configuration) settings (compiler, formatter, and enabled features) are baked into the bundle header at build time, without embedding `zune.toml` itself. All embedded paths are stored relative to the current directory.
+
+## Usage
+
+```bash
+zune bundle [flags] <script> [scripts...] [-f <file>...]
+```
+
+- The first script argument (direct path or glob match) becomes the bundle's entrypoint.
+- When flags are repeated, the last flag wins.
+- Glob patterns (`*`, `**`, `?`, `[...]`) are supported for both scripts and files.
+
+### Example
+
+```bash
+zune bundle src/main.luau "src/**/*.luau" -f "src/assets/**" --out=build/myproject
+```
+
+<FileTree>
+  <FileTree.File name="zune.toml" />
+  <FileTree.Folder name="build" active={true} defaultOpen>
+    <FileTree.File name="myproject" active={true} />
+  </FileTree.Folder>
+  <FileTree.Folder name="src" defaultOpen>
+    <FileTree.Folder name="assets" defaultOpen>
+      <FileTree.File name="icon.png" />
+      <FileTree.File name="page.html" />
+    </FileTree.Folder>
+    <FileTree.Folder name="modules" defaultOpen>
+      <FileTree.File name="a.luau" />
+      <FileTree.File name="b.luau" />
+    </FileTree.Folder>
+    <FileTree.File name="main.luau" />
+    <FileTree.File name="utils.luau" />
+  </FileTree.Folder>
+</FileTree>
+
+## Flags
+
+| Flag | Description |
+| --- | --- |
+| `-s`, `--scripts` | Treat the following arguments as Luau scripts (default). Glob patterns only match `.luau` / `.lua` files. |
+| `-f`, `--files` | Treat the following arguments as embedded static files (readable with [`zune.fs.embedFile`](/docs/v0.6.x/api/fs#embedfile)). |
+| `--out=<file>` | Output executable path (creates missing folders and overwrites existing files). Defaults to the entrypoint filename. |
+| `--exe=<file>` | Base `zune` executable to bundle into instead of the current binary (useful for cross-platform builds). |
+| `--release` | Embed pre-compiled Luau bytecode instead of source code. |
+| `--debug` | Embed Luau source code for detailed error traces (default). |
+| `-O<N>` | Compiler optimization level (`0`–`2`). |
+| `-g<N>` | Compiler debug info level (`0`–`2`). |
+| `--native` | Enable native code generation by default. |
+| `--no-native` | Disable native code generation by default. |
+| `--no-jit` | Disable JIT / native code generation completely. |
+| `--limbo` | Disable all built-in `zune.*` libraries in the bundle. |
+| `--no-fmt` | Disable pretty formatting for `print` in the bundle. |
+| `--home=<dir>` | Override the home path embedded relative to the workspace (used for `~` aliases). |
+| `--no_home` | Do not embed a relative home path in the bundle. |
+| `--compression=<kind>` | Compression algorithm for embedded sections (currently only `none` is supported). |
+| `--verbose` | Print detailed bundling progress, header flags, and matched files. |
+
+<Callout type="info">
+To inspect an existing bundled executable (replacing `zune bundle --read` from `0.5.x`), use [`zune bdump`](/docs/v0.6.x/commands/bdump).
+</Callout>

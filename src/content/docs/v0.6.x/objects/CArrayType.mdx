@@ -1,0 +1,51 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CArrayType
+extends [`CType{:luau}`](../objects/CType)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A fixed-length C array layout type.
+
+```luau
+local ints = zune.c.types.int32:array(3)
+local buf = ints:new({ 10, 20, 30 })
+print(buffer.readi32(buf, ints:offset(2))) -- 30
+```
+
+## Methods
+### offset
+Get the byte offset of the element at 0-based `index`.
+```luau tooltips
+:offset(index: number): number
+```
+<details open>
+<summary>Parameters</summary>
+- `index: number{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if `index` is out of bounds.
+
+</details>
+
+### new
+Allocate a buffer sized for this array and fill it from 1-based entries in `values`.
+```luau tooltips
+-- @link: (43,51)[../objects/CPointer]
+:new(values: {[number]: buffer | number | CPointer | vector}): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `values: { [number]: buffer | number | CPointer | vector }{:luau}` - 1-based array of element values. Omitted slots default to zero.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>

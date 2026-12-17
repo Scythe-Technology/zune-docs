@@ -1,0 +1,170 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Multi Threading
+`zune.thread`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Run parallel Luau worker threads and share data with messages, mutexes, lanes, and shared values.
+
+## Properties
+### isThread
+`true` when running inside a worker thread, or `false` on the main thread.
+```luau tooltips
+isThread: boolean
+```
+## Functions
+### fromModule
+Create a new worker `Thread` in the `"ready"` state from a Luau module.
+```luau tooltips
+-- @link: (29,35)[../objects/Thread]
+fromModule(module: string): Thread
+```
+<details open>
+<summary>Parameters</summary>
+- `module: string{:luau}` - Module path resolved relative to the calling file (following `require` rules).
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+<h4>Require Error</h4>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### fromBytecode
+Create a new worker `Thread` in the `"ready"` state from compiled Luau bytecode.
+```luau tooltips
+-- @hover: (47,64)[export type ThreadLoadOptions = {
+    chunk_name: string?,
+    native_code_gen: boolean?, 
+}]
+-- @link: (68,74)[../objects/Thread]
+fromBytecode(bytecode: string | buffer, opts: ThreadLoadOptions?): Thread
+```
+<details open>
+<summary>Parameters</summary>
+- `bytecode: string | buffer{:luau}`
+- `opts: ThreadLoadOptions?{:luau}`
+  - `chunk_name: string?{:luau}` - Chunk name shown in worker stack traces and debug info.
+    - default: `"(thread)"{:luau}`
+  - `native_code_gen: boolean?{:luau}` - Enable native codegen when supported and both JIT and the runtime default are enabled.
+    - default: `true{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Luau Error</h4>
+
+Throws if the bytecode is invalid.
+
+</details>
+
+### receive
+Receive values sent by the parent thread to this worker, yielding if no message is waiting.
+```luau tooltips
+receive(): ...any
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws `current context is not a thread` when called on the main thread.
+
+</details>
+
+### tryReceive
+Try to receive values from the parent thread without yielding.
+```luau tooltips
+tryReceive(): (boolean, ...any)
+```
+<details open>
+<summary>Returns</summary>
+- `ok: boolean{:luau}` - `true` if a message was waiting, or `false` otherwise.
+- `values: ...any{:luau}` - Received values when `ok` is `true`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws `current context is not a thread` when called on the main thread.
+
+</details>
+
+### send
+Send one or more values from this worker thread back to its parent thread.
+```luau tooltips
+send(...any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `...any{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws `current context is not a thread` when called on the main thread.
+
+</details>
+
+### getCpuCount
+Get the number of logical CPU cores visible to the runtime.
+```luau tooltips
+getCpuCount(): number
+```
+<details open>
+<summary>Returns</summary>
+- `count: number{:luau}` - Logical CPU core count, or `1` if it cannot be determined.
+</details>
+
+### createMutex
+Get or create a named async mutex shared across threads.
+```luau tooltips
+-- @link: (28,39)[../objects/ThreadMutex]
+createMutex(name: string): ThreadMutex
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+</details>
+
+### createHardMutex
+Get or create a named blocking OS mutex shared across threads.
+```luau tooltips
+-- @link: (32,43)[../objects/ThreadMutex]
+createHardMutex(name: string): ThreadMutex
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+</details>
+
+### createLane
+Get or create a named message lane shared across threads.
+```luau tooltips
+-- @link: (27,37)[../objects/ThreadLane]
+createLane(name: string): ThreadLane
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+</details>
+
+### createValue
+Get or create a named shared value slot across threads.
+```luau tooltips
+-- @link: (28,39)[../objects/ThreadValue]
+createValue(name: string): ThreadValue
+```
+<details open>
+<summary>Parameters</summary>
+- `name: string{:luau}`
+</details>

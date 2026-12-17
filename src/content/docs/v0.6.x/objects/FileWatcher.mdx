@@ -1,0 +1,93 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# FileWatcher
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Watches registered file system paths and delivers change events.
+
+```luau
+local watcher = zune.fs.createWatcher()
+watcher:add("src", true)
+local path, event = watcher:next()
+print(path, event)
+watcher:stop()
+```
+
+## Methods
+### add
+Register `path` with the watcher.
+```luau tooltips
+:add(path: string, recursive: boolean?): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+- `recursive: boolean?{:luau}` - Watch subdirectories recursively when `true`.
+  - default: `false{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### remove
+Stop watching `path`.
+```luau tooltips
+:remove(path: string): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### drain
+Check the OS for pending watch events and add them to the queue.
+```luau tooltips
+:drain(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### next
+Get the next watch event from the queue, yielding if none are pending.
+```luau tooltips
+-- @hover: (20,34)[export type FileWatchEvent = 
+    | "created"
+    | "deleted"
+    | "modified"
+    | "renamed"
+    | "moved"
+    | "metadata"]
+:next(): (string?, FileWatchEvent?)
+```
+<details open>
+<summary>Returns</summary>
+- `path: string?{:luau}` - Changed file or directory path, or `nil` once stopped with `stop`.
+- `event: FileWatchEvent?{:luau}` - Watch event kind, or `nil` once stopped with `stop`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### stop
+Stop the watcher and wake any thread waiting in `next`.
+```luau tooltips
+:stop(): ()
+```

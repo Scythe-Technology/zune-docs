@@ -3,16 +3,18 @@ import { importPage } from 'nextra/pages'
 import { getPageMap } from 'nextra/page-map';
 import { useMDXComponents } from '../../../../mdx-components'
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     const pages = await getPageMap("/guides/");
     var result: { mdxPath: string[] }[] = [];
     const scanPage = (page: PageMapItem) => {
-        if ("route" in page) {
+        if ("children" in page) {
+            page.children.forEach(scanPage);
+        } else if ("route" in page) {
             const mdxPath = page.route.split('/').filter((s) => s !== '');
             mdxPath.splice(0, 1);
             result.push({ mdxPath: mdxPath });
-            if ("children" in page)
-                page.children.forEach(scanPage);
         }
     }
     pages.forEach(scanPage);
@@ -32,6 +34,7 @@ export default async function Page(props) {
     const { default: MDXContent, toc, metadata } = await importPage(["guides", ...(params.mdxPath ? params.mdxPath : [])]);
     return (
         <Wrapper toc={toc} metadata={metadata}>
+            <div data-pagefind-filter={`section:guides`} style={{ display: 'none' }} />
             <MDXContent {...props} params={params} />
         </Wrapper>
     )

@@ -1,0 +1,62 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# ThreadLane
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A named message queue shared across threads (multiple senders and receivers).
+
+```luau
+local lane = zune.thread.createLane("jobs")
+lane:send("task-1")
+print(lane:receive()) -- "task-1"
+```
+
+## Methods
+### send
+Push one or more values into the lane.
+```luau tooltips
+:send(...any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `...any{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+</details>
+
+### receive
+Take the next message from the lane, yielding until one is available.
+```luau tooltips
+:receive(): ...any
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+</details>
+
+### tryReceive
+Try to take a message from the lane without yielding.
+```luau tooltips
+:tryReceive(): (boolean, ...any)
+```
+<details open>
+<summary>Returns</summary>
+- `ok: boolean{:luau}` - `true` if a message was available, or `false` otherwise.
+- `values: ...any{:luau}` - Received values when `ok` is `true`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+<h4>Memory Error</h4>
+
+</details>

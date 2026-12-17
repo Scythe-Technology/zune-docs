@@ -1,0 +1,29 @@
+# `repl`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Starts an interactive Luau Read-Eval-Print Loop (REPL) with command history saved to `~/.zune/.history`.
+
+## Usage
+
+```bash
+zune repl
+```
+
+## Session Notes
+
+- Each input is compiled as its own chunk in a shared environment, so global variables persist across inputs while `local` variables are scoped to that input.
+- Returned values are formatted automatically with [`zune.fmt.format`](/docs/v0.6.x/api/fmt#format).
+- Press `Ctrl+C` twice while at the input prompt to exit.
+
+## Example
+
+```bash
+$ zune repl
+zune 0.6.0-dev+0.750
+ctrl-c twice to exit
+› x = 21
+› return x * 2
+42
+```

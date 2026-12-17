@@ -1,0 +1,42 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# CPointerType
+extends [`CType{:luau}`](../objects/CType)
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A C pointer type that can optionally carry a runtime type tag.
+
+```luau
+local Handle = zune.c.types.pointer:newTag("Handle")
+local ptr = zune.c.create(Handle)
+print(Handle:tag(), zune.c.tagName(ptr:tag()))
+zune.c.free(ptr)
+```
+
+## Methods
+### tag
+Get the numeric tag ID of this pointer type (`0` means untagged).
+```luau tooltips
+:tag(): number
+```
+
+### newTag
+Register a new pointer type tagged with `tag`.
+```luau tooltips
+-- @link: (32,44)[../objects/CPointerType]
+:newTag(tag: string | buffer): CPointerType
+```
+<details open>
+<summary>Parameters</summary>
+- `tag: string | buffer{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+Throws if this pointer type is already tagged.
+
+</details>

@@ -1,0 +1,95 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# Thread
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+A worker OS thread running an isolated Luau VM state.
+
+```luau
+local worker = zune.thread.fromModule("./worker.luau")
+worker:start()
+worker:send("ping")
+print(worker:receive())
+worker:join()
+```
+
+## Methods
+### start
+Start running the worker thread.
+```luau tooltips
+:start(): ()
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+Throws `thread running or dead` unless the thread's status is `"ready"`.
+
+</details>
+
+### join
+Yield until the worker thread finishes.
+Returns immediately if the thread is still `"ready"` or already `"dead"`.
+```luau tooltips
+:join(): ()
+```
+
+### status
+Get the current status of the worker thread.
+```luau tooltips
+:status(): "ready" | "running" | "dead"
+```
+
+### receive
+Receive values sent by the worker thread, yielding until a message is available.
+```luau tooltips
+:receive(): ...any
+```
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### tryReceive
+Try to receive values sent by the worker thread without yielding.
+```luau tooltips
+:tryReceive(): (boolean, ...any)
+```
+<details open>
+<summary>Returns</summary>
+- `ok: boolean{:luau}` - `true` if a message was waiting, or `false` otherwise.
+- `values: ...any{:luau}` - Received values when `ok` is `true`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### send
+Send one or more values to the worker thread.
+```luau tooltips
+:send(...any): ()
+```
+<details open>
+<summary>Parameters</summary>
+- `...any{:luau}` - Values to send to the worker thread.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Thread Error</h4>
+
+<h4>Memory Error</h4>
+
+</details>

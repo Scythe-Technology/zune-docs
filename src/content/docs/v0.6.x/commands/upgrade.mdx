@@ -1,0 +1,23 @@
+# `upgrade`
+<Badges><Badge variant="standard">STANDARD</Badge></Badges>
+
+---
+
+Upgrades or reverts a managed zune installation located in `~/.zune/runtime`.
+
+Before replacing the runtime, `upgrade` backs up the current installation to `~/.zune/.runtime.bak` so you can roll back with `--revert`.
+
+## Usage
+
+```bash
+zune upgrade [--canary | --stable | --revert]
+```
+
+## Flags
+
+| Flag | Description |
+| --- | --- |
+| *(none)* | Stay on your current release channel (stable stays on stable, canary tracks prereleases). |
+| `--stable` | Switch to or update to the latest stable release. |
+| `--canary` | Switch to or update to the latest prerelease (canary) build. |
+| `--revert` | Restore the previous runtime backup from `~/.zune/.runtime.bak`. |

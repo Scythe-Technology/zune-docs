@@ -1,0 +1,258 @@
+{/* This file was auto-generated with "zune-docs" */}
+
+# File System
+`zune.fs`
+
+---
+import { Callout, Tabs } from 'nextra/components'
+
+Access the file system, path utilities, embedded assets, and file watchers.
+
+## Functions
+### embedFile
+Read an embedded asset bundled with the script, or read it relative to the calling file when running unbundled.
+In a bundled executable, only embedded files are loaded.
+```luau tooltips
+embedFile(path: string): buffer
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### embeddedFiles
+List the file paths embedded in the current bundle.
+```luau tooltips
+embeddedFiles(): {string}
+```
+<details open>
+<summary>Returns</summary>
+- `paths: { string }{:luau}` - Embedded file paths, or an empty table when running unbundled.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### embeddedScripts
+List the script paths embedded in the current bundle.
+```luau tooltips
+embeddedScripts(): {string}
+```
+<details open>
+<summary>Returns</summary>
+- `paths: { string }{:luau}` - Embedded script paths, or an empty table when running unbundled.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>Memory Error</h4>
+
+</details>
+
+### createTempDir
+Create a unique directory in the system temporary folder and return a `Dir` handle to it.
+```luau tooltips
+-- @hover: (21,41)[export type CreateTempDirOptions = {
+    cleanup: boolean?,
+    iterate: boolean?, 
+}]
+-- @link: (45,48)[../objects/Dir]
+createTempDir(opts: CreateTempDirOptions?): Dir
+```
+<details open>
+<summary>Parameters</summary>
+- `opts: CreateTempDirOptions?{:luau}`
+  - `cleanup: boolean?{:luau}` - Automatically remove the temporary directory when the handle is closed.
+  - `iterate: boolean?{:luau}` - Enable iterating entries with `Dir:iterate`.
+</details>
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+### createWatcher
+Create a new `FileWatcher` for monitoring file and directory changes.
+```luau tooltips
+-- @link: (18,29)[../objects/FileWatcher]
+createWatcher(): FileWatcher
+```
+<details>
+<summary>Throws</summary>
+
+<h4>IO Error</h4>
+
+</details>
+
+## Namespaces
+### path
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`PROPERTIES`</u></h4>
+#### max_path_bytes
+Maximum path length accepted by the current platform, in bytes.
+```luau tooltips
+path.max_path_bytes: number
+```
+---
+<h4 className="x:text-slate-900 x:dark:text-slate-100 x:mt-8 x:text-xl"><u>`FUNCTIONS`</u></h4>
+#### join
+Join path segments using the platform's path separator.
+<Tabs items={['Unix', 'Windows']}>
+  <Tabs.Tab>
+  - (`lib`, `main.luau`) -> `lib/main.luau`
+  - (`lib`, `lib/main.luau`) -> `lib/lib/main.luau`
+  </Tabs.Tab>
+  <Tabs.Tab>
+  - (`lib`, `main.luau`) -> `lib\main.luau`
+  - (`lib`, `lib\main.luau`) -> `lib\lib\main.luau`
+  </Tabs.Tab>
+</Tabs>
+```luau tooltips
+path.join(...string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `...string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `path: string{:luau}` - Joined path, or `nil` when called with no arguments.
+</details>
+
+#### relative
+Get the relative path from `from` to `to`.
+<Tabs items={['Unix', 'Windows']}>
+  <Tabs.Tab>
+  - (`lib`, `lib/main.luau`) -> `main.luau`
+  - (`lib`, `main.luau`) -> `../main.luau`
+  </Tabs.Tab>
+  <Tabs.Tab>
+  - (`lib`, `lib/main.luau`) -> `main.luau`
+  - (`lib`, `main.luau`) -> `..\main.luau`
+  </Tabs.Tab>
+</Tabs>
+```luau tooltips
+path.relative(from: string, to: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `from: string{:luau}`
+- `to: string{:luau}`
+</details>
+
+#### resolve
+Join path segments and normalize `.` and `..` segments.
+<Tabs items={['Unix', 'Windows']}>
+  <Tabs.Tab>
+  - (`lib`, `main.luau`) -> `lib/main.luau`
+  - (`lib`, `../main.luau`) -> `main.luau`
+  </Tabs.Tab>
+  <Tabs.Tab>
+  - (`lib`, `main.luau`) -> `lib\main.luau`
+  - (`lib`, `../main.luau`) -> `main.luau`
+  </Tabs.Tab>
+</Tabs>
+```luau tooltips
+path.resolve(...string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `...string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `path: string{:luau}` - Normalized path, or `nil` when called with no arguments.
+</details>
+
+#### dirname
+Get the parent directory of `path`.
+```luau tooltips
+path.dirname(path: string): string?
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `directory: string?{:luau}` - Parent directory path, or `nil` if `path` has no directory part.
+</details>
+
+#### basename
+Get the last part of `path`, including its file extension.
+```luau tooltips
+path.basename(path: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+
+#### stem
+Get the last part of `path` without its file extension.
+```luau tooltips
+path.stem(path: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+
+#### extension
+Get the file extension of `path`, including the leading dot.
+```luau tooltips
+path.extension(path: string): string
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `extension: string{:luau}` - Extension with leading dot, or `""` if none is present.
+</details>
+
+#### isAbsolute
+Check whether `path` is an absolute path for the current platform.
+```luau tooltips
+path.isAbsolute(path: string): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+
+#### globMatch
+Check whether `path` matches the glob `pattern`.
+```luau tooltips
+path.globMatch(path: string, pattern: string): boolean
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+- `pattern: string{:luau}`
+</details>
+
+#### parse
+Split `path` into an array of path segments.
+```luau tooltips
+path.parse(path: string): {disk: string?, [number]: string}
+```
+<details open>
+<summary>Parameters</summary>
+- `path: string{:luau}`
+</details>
+<details open>
+<summary>Returns</summary>
+- `segments: { disk: string?, [number]: string }{:luau}` - Array of path segments. On Windows, `disk` is set to the drive letter when present.
+</details>
