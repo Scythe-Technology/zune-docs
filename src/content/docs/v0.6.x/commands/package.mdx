@@ -15,10 +15,10 @@ zune package <subcommand> [flags]
 
 | Subcommand | Description |
 | --- | --- |
-| `package install [--yes] [--target <triple>] [<options>]` | Fetch dependencies and set up `.config.luau` and `.zune` from `package.luau`. |
+| `package install [--yes] [--vendor] [--target <triple>] [<options>]` | Fetch dependencies and set up `.config.luau` and `.zune` from `package.luau`. |
 | `package add <url>` | Fetch a dependency URL and print the `package.luau` snippet to add inside `build`. |
 | `package why [hash]` | Show why a package (or all packages) is in your dependency tree. |
-| `package build [--yes] [--target <triple>] [--zune-bin <file>] [--out <dir>] [--debug] [<options>]` | Run the build steps defined in `package.luau`. |
+| `package build [--yes] [--vendor] [--target <triple>] [--zune-bin <file>] [--out <dir>] [--debug] [<options>]` | Run the build steps defined in `package.luau`. |
 | `package clean [--unused] [--cache] [--cache-system] [--env] [--reset]` | Clean local or cached package files. |
 
 ## Flags
@@ -28,6 +28,7 @@ zune package <subcommand> [flags]
 | Flag | Applies To | Description |
 | --- | --- | --- |
 | `--yes` | `install`, `build` | Skip confirmation prompts. |
+| `--vendor` | `install`, `build` | Copy the standard library into `.zune/std` instead of symlinking it (replacing an existing symlink with a vendored copy). |
 | `--target <arch>-<os>[-<abi>]` | `install`, `build` | Target platform (for example `x86_64-linux-gnu`). |
 | `--out <dir>` | `build` | Output folder for build files. |
 | `--zune-bin <file>` | `build` | Path to a specific `zune` binary to use when bundling. |
