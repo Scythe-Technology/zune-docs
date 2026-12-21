@@ -15,11 +15,11 @@ zune package <subcommand> [flags]
 
 | Subcommand | Description |
 | --- | --- |
-| `package install [--yes] [--vendor] [--target <triple>] [<options>]` | Fetch dependencies and set up `.config.luau` and `.zune` from `package.luau`. |
+| `package install [--yes] [--no-exec] [--offline] [--dry-run] [--vendor] [--target <triple>] [<options>]` | Fetch dependencies and set up `.config.luau` and `.zune` from `package.luau`. |
 | `package add <url>` | Fetch a dependency URL and print the `package.luau` snippet to add inside `build`. |
 | `package why [hash]` | Show why a package (or all packages) is in your dependency tree. |
-| `package build [--yes] [--vendor] [--target <triple>] [--zune-bin <file>] [--out <dir>] [--debug] [<options>]` | Run the build steps defined in `package.luau`. |
-| `package clean [--unused] [--cache] [--cache-system] [--env] [--reset]` | Clean local or cached package files. |
+| `package build [--yes] [--no-exec] [--offline] [--dry-run] [--vendor] [--target <triple>] [--zune-bin <file>] [--out <dir>] [--debug] [<options>]` | Run the build steps defined in `package.luau`. |
+| `package clean [--unused] [--cache] [--cache-system] [--env] [--reset] [--dry-run]` | Clean local or cached package files. |
 
 ## Flags
 
@@ -27,7 +27,10 @@ zune package <subcommand> [flags]
 
 | Flag | Applies To | Description |
 | --- | --- | --- |
-| `--yes` | `install`, `build` | Skip confirmation prompts. |
+| `--yes` | `install`, `build` | Skip confirmation prompts. Overridden by `--no-exec` for uncached `b.command`/`b.execute` steps. |
+| `--no-exec` | `install`, `build` | Refuse all uncached `b.command` and `b.execute` steps across the dependency graph (overrides `--yes`, also enforced in `--dry-run`), listing every blocked `<pkg>: <command/script>` before running anything. Already-cached steps still pass. |
+| `--offline` | `install`, `build` | Disable network fetching and unpack dependencies from the local archive cache when present. Fails with `offline: missing cached dependencies:` if any URL dependency is uncached or unhashed. |
+| `--dry-run` | `install`, `build`, `clean` | Print planned actions without modifying files, downloading, or executing steps. |
 | `--vendor` | `install`, `build` | Copy the standard library into `.zune/std` instead of symlinking it (replacing an existing symlink with a vendored copy). |
 | `--target <arch>-<os>[-<abi>]` | `install`, `build` | Target platform (for example `x86_64-linux-gnu`). |
 | `--out <dir>` | `build` | Output folder for build files. |
@@ -41,8 +44,9 @@ zune package <subcommand> [flags]
 | `--unused` | Remove unused cached packages. |
 | `--cache` | Clear the project package cache. |
 | `--cache-system` | Clear the system-wide package cache. |
-| `--env` | Clean the generated `.zune` environment directory. |
-| `--reset` | Reset generated package state. |
+| `--env` | Remove the entire generated `.zune/` directory. |
+| `--reset` | Remove only managed entries inside `.zune/` (`artifacts`, `cache`, `out`, `pkg`, `std`, `work`), preserving `.zune/` and any unmanaged files or folders. |
+| `--dry-run` | Preview what would be cleaned or reset without deleting anything. |
 
 ### User Build Options (`<options>`)
 
